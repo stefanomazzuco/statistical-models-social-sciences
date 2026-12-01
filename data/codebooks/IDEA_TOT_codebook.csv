@@ -1,0 +1,524 @@
+variable,question,section,description,values,n_valid
+keystrng,,Survey design and identification,Record key (municipality code + interview number),free text,3083
+numint,,Survey design and identification,Interview number,number,3083
+num_int2,,Survey design and identification,Interview number (second version),number,3083
+login,,Survey design and identification,Interviewer login,free text,3083
+id_inter,,Survey design and identification,Interviewer identifier,number,3083
+durata,,Survey design and identification,Interview duration (hh:mm:ss),free text,3083
+oggi,,Survey design and identification,Reference date of the interview (SPSS date: seconds since 14 Oct 1582; February 2004 for everybody),number,3083
+cleta,,Survey design and identification,Birth cohort (sampling cohort),1 Born 1976-80 (aged 23-27); 2 Born 1966-70 (aged 33-37),3083
+rip_geo,,Survey design and identification,Geographical area of residence,1 North-West; 2 North-East; 3 Centre; 4 South; 5 Islands (ISTAT),3083
+rip_geo1,,Survey design and identification,"Sampling stratum: area x size of municipality (codes 5-8 are large cities such as Milan, Rome, Naples)","1 North-West; 2 North-East; 3 Centre; 4 South and Islands; 5-8 same areas, large cities",3083
+cod_reg,,Survey design and identification,"Region of residence (ISTAT code, 1 Piemonte ... 20 Sardegna)",number,3083
+cod_prov,,Survey design and identification,Province of residence (ISTAT code),number,3083
+cod_com,,Survey design and identification,Municipality of residence (ISTAT code),number,3083
+nome_com,,Survey design and identification,Municipality of residence (name),free text,3083
+capoluo,,Survey design and identification,Municipality of residence is a provincial capital,1 Provincial capital; 0 Other municipality,3083
+popres,,Survey design and identification,Resident population of the municipality,number,3083
+sesso,1,Personal data,Sex,1 Male; 2 Female,3083
+datanasc,2,Personal data,"Date of birth (DDMMYYYY, stored as a number)",number,3083
+day1,,Personal data,Day of birth (from datanasc),number,3083
+mo1,,Personal data,Month of birth (from datanasc),1-12 (month),3083
+yr1,,Personal data,Year of birth (from datanasc),year (4 digits),3083
+nascita,,Personal data,Date of birth (SPSS date),number,3083
+compiuti,,Personal data,"Age at the interview (years, with decimals)",number,3083
+italeste,2a,Personal data,Born in Italy or abroad,1 Italy; 2 Abroad,3083
+natoprov,3,Personal data,Italian province of birth,free text,2956
+comuprov,3bis,Personal data,Municipality of birth is a provincial capital,1 Yes; 2 No,2956
+natostat,3a,Personal data,Foreign country of birth,free text,127
+statociv,4,Personal data,Current marital status,1 Single (never married); 2 Married; 3 Legally separated; 4 Divorced; 5 Widowed,3083
+staciv1,,Personal data,Marital status in two classes (from statociv),"1 Never married; 2 Ever married (married, separated, divorced, widowed)",3083
+compfam,5,Personal data,"Number of household members, respondent included",number,3083
+chiabi00,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",3079
+chiabi01,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",2332
+chiabi02,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",747
+chiabi03,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",56
+chiabi04,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",7
+chiabi05,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",2
+chiabi06,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",0
+chiabi07,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",0
+chiabi08,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",0
+chiabi09,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",0
+chiabi10,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",0
+chiabi11,9,Personal data,"Who the respondent lives with (one variable per mentioned member, up to 12)","1 Spouse/partner; 2 Own children; 3 Partner's children; 4 Mother; 5 Father; 6 Brothers/sisters; 7 Grandparent; 8 Uncle/aunt; 9 Father-in-law; 10 Mother-in-law; 11 Brothers/sisters-in-law; 12 Other relatives; 13 Alone; 14 Fellow students, soldiers, workmates; 15 Other persons",0
+specpare,9_1,Personal data,Other relatives lived with: specify,free text,14
+specper,9_2,Personal data,Other persons lived with: specify,free text,7
+livistr,10,Education,Highest educational qualification,"1 Post-graduate (PhD, master, specialisation); 2 Degree (4-6 years); 3 Short university diploma (2-3 years); 4 Upper secondary diploma (4-5 years); 5 Upper secondary vocational qualification (2-3 years); 6 Lower secondary; 7 Primary or less",3083
+studio,11,Education,Currently studying,1 Yes; 2 No,3083
+etastud,12,Education,Age at the end of studies,age in years,2352
+freqcors,13,Education,Current course of study,"1 Upper secondary school; 2 Post-secondary vocational course; 3 First-level degree; 4 Second-level or old-system degree; 5 Post-graduate course (master, PhD); 6 Other",727
+freqlau,14,Education,To attend university / post-graduate course the respondent,1 Lives in another dwelling near the place of work/study; 2 Daily commuter; 3 Goes there now and then; 4 Lives in the same town (code not numbered in the questionnaire),632
+condprof,15,Work: current condition,Current labour-market condition,"1 Employed; 2 Looking for first job; 3 Unemployed; 4 Student; 5 Unable to work; 6 Military or civil service; 7 Inactive (housewife, retired, etc.)",3082
+lavoro0,16,Work: employed respondents (condprof = 1),Current job: type,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",2060
+lavdip0,17,Work: employed respondents (condprof = 1),Current job: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",1630
+specdip0,17_1,Work: employed respondents (condprof = 1),"Current job: other employee, specify",free text,40
+lavauto0,18,Work: employed respondents (condprof = 1),Current job: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",407
+specaut0,18_1,Work: employed respondents (condprof = 1),"Current job: other self-employed, specify",free text,14
+contrat0,19,Work: employed respondents (condprof = 1),Current job: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",1651
+abitilav,20,Work: employed respondents (condprof = 1),During work periods the respondent,1 Lives in another dwelling near the place of work/study; 2 Daily commuter; 3 Goes there now and then; 4 Lives in the same town (code not numbered in the questionnaire),2059
+orelav,21,Work: employed respondents (condprof = 1),Hours worked in the last week,number,2044
+tipoora,22,Work: employed respondents (condprof = 1),Working hours,1 Fixed; 2 Flexible,2059
+attanno,23,Work: employed respondents (condprof = 1),Current job: start year (if not remembered: atteta),year (4 digits),2030
+attmese,24,Work: employed respondents (condprof = 1),Current job: start month,1-12 (month),1832
+atteta,25,Work: employed respondents (condprof = 1),Current job: age at start,age in years,27
+primola0,26,Work: employed respondents (condprof = 1),Current job is the first job (excluding small jobs during studies),1 Yes; 2 No,2058
+primola1,27,Work: employed respondents (condprof = 1),First job: type,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",917
+prlavdi0,28,Work: employed respondents (condprof = 1),First job: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",841
+specdip1,28_1,Work: employed respondents (condprof = 1),"First job: other employee, specify",free text,25
+prlavau0,29,Work: employed respondents (condprof = 1),First job: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",65
+specaut1,29_1,Work: employed respondents (condprof = 1),"First job: other self-employed, specify",free text,8
+contrpa0,30,Work: employed respondents (condprof = 1),First job: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",837
+inizann0,31,Work: employed respondents (condprof = 1),First job: start year (if not remembered: inizeta0),year (4 digits),836
+inizmes0,32,Work: employed respondents (condprof = 1),First job: start month,1-12 (month),651
+inizeta0,33,Work: employed respondents (condprof = 1),First job: age at start,age in years,73
+fineann0,34,Work: employed respondents (condprof = 1),First job: end year (if not remembered: fineeta0),year (4 digits),835
+finemes0,35,Work: employed respondents (condprof = 1),First job: end month,1-12 (month),686
+fineeta0,36,Work: employed respondents (condprof = 1),First job: age at end,age in years,62
+motfine0,37,Work: employed respondents (condprof = 1),Why the first job ended,1 End of contract; 2 Dismissed / firm closed; 3 Left the job,912
+motlasc0,38,Work: employed respondents (condprof = 1),Why the respondent left the first job,1 Did not like it; 2 For another job or other means of living; 3 Moved to another municipality; 4 Study / military service; 5 Birth of / caring for a child; 6 Own health problems; 7 Health problems of / caring for a family member; 8 Other,673
+cercalav,39,Work: employed respondents (condprof = 1),Currently looking for a new job,1 Yes; 2 No,2060
+trasdimo,40,Work: employed respondents (condprof = 1),Willing to move permanently to improve own job,"1 Yes, even abroad; 2 Yes, anywhere in Italy; 3 Yes, but only in own or neighbouring regions; 4 No",2010
+stablav,41_1,Work: employed respondents (condprof = 1),Satisfaction with job stability,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2048
+remune,41_2,Work: employed respondents (condprof = 1),Satisfaction with earnings,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2041
+flessib,41_3,Work: employed respondents (condprof = 1),Satisfaction with flexibility of working hours,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2048
+adeguato,41_4,Work: employed respondents (condprof = 1),Satisfaction with match between job and education/skills,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2044
+soddlav,42,Work: employed respondents (condprof = 1),Overall job satisfaction,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2056
+soddfin,43,Work: employed respondents (condprof = 1),Satisfaction with financial situation,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2050
+soddabit,44,Work: employed respondents (condprof = 1),Satisfaction with housing situation,1 Not at all satisfied; 2 Slightly satisfied; 3 Very satisfied; 4 Extremely satisfied,2057
+lavpass,45,Work: respondents not employed (condprof > 1),Has ever worked (excluding small jobs during studies),1 Yes; 2 No,904
+primola2,46,Work: respondents not employed (condprof > 1),First job: type,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",434
+prlavdi1,47,Work: respondents not employed (condprof > 1),First job: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",397
+specdip2,47_1,Work: respondents not employed (condprof > 1),"First job: other employee, specify (the questionnaire wrongly labels it prlavdi1)",free text,14
+prlavau1,48,Work: respondents not employed (condprof > 1),First job: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",32
+specaut2,48_1,Work: respondents not employed (condprof > 1),"First job: other self-employed, specify",free text,2
+contrpa1,49,Work: respondents not employed (condprof > 1),First job: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",398
+inizann1,50,Work: respondents not employed (condprof > 1),First job: start year (if not remembered: inizeta1),year (4 digits),384
+inizmes1,51,Work: respondents not employed (condprof > 1),First job: start month,1-12 (month),301
+inizeta1,52,Work: respondents not employed (condprof > 1),First job: age at start,age in years,45
+fineann1,53,Work: respondents not employed (condprof > 1),First job: end year (if not remembered: fineeta1),year (4 digits),381
+finemes1,54,Work: respondents not employed (condprof > 1),First job: end month,1-12 (month),310
+fineeta1,55,Work: respondents not employed (condprof > 1),First job: age at end,age in years,40
+motfine1,56,Work: respondents not employed (condprof > 1),Why the first job ended,1 End of contract; 2 Dismissed / firm closed; 3 Left the job,430
+motlasc1,57,Work: respondents not employed (condprof > 1),Why the respondent left the first job,1 Did not like it; 2 For another job or other means of living; 3 Moved to another municipality; 4 Study / military service; 5 Birth of / caring for a child; 6 Own health problems; 7 Health problems of / caring for a family member; 8 Other,259
+recelav,58,Work: respondents not employed (condprof > 1),Worked in the last 12 months,1 Yes; 2 No,434
+nolav,59,Work: respondents not employed (condprof > 1),Months since last worked,number,240
+primlav,60,Work: respondents not employed (condprof > 1),The job of the last 12 months was the first job,1 Yes; 2 No,186
+lavoro1,61,Work: respondents not employed (condprof > 1),Job of the last 12 months: type,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",146
+lavdip1,62,Work: respondents not employed (condprof > 1),Job of the last 12 months: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",121
+specdip3,62_1,Work: respondents not employed (condprof > 1),"Job of the last 12 months: other employee, specify",free text,7
+lavauto1,63,Work: respondents not employed (condprof > 1),Job of the last 12 months: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",19
+specaut3,63_1,Work: respondents not employed (condprof > 1),"Job of the last 12 months: other self-employed, specify",free text,3
+contrat1,64,Work: respondents not employed (condprof > 1),Job of the last 12 months: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",126
+oresett,65,Work: respondents not employed (condprof > 1),Job of the last 12 months: usual weekly hours,number,143
+oratip,66,Work: respondents not employed (condprof > 1),Job of the last 12 months: working hours,1 Fixed; 2 Flexible,145
+annoiniz,67,Work: respondents not employed (condprof > 1),Job of the last 12 months: start year (if not remembered: etainiz),year (4 digits),142
+meseiniz,68,Work: respondents not employed (condprof > 1),Job of the last 12 months: start month,1-12 (month),133
+etainiz,69,Work: respondents not employed (condprof > 1),Job of the last 12 months: age at start,age in years,3
+annofin,70,Work: respondents not employed (condprof > 1),Job of the last 12 months: end year (if not remembered: etadis),year (4 digits); 3000 = has not ended / never happened,136
+mesedis,71,Work: respondents not employed (condprof > 1),Job of the last 12 months: end month,1-12 (month),111
+etadis,72,Work: respondents not employed (condprof > 1),Job of the last 12 months: age at end,age in years,6
+cercadis,73,Work: respondents not employed (condprof > 1),Currently looking for a job,1 Yes; 2 No,902
+dimcamb,74,Work: respondents not employed (condprof > 1),Willing to move permanently to improve own job,"1 Yes, even abroad; 2 Yes, anywhere in Italy; 3 Yes, but only in own or neighbouring regions; 4 No",996
+guadames,75,Income,Employed: average monthly net earnings,Monthly euros: 1 Less than 500; 2 500 to less than 1000; 3 1000 to 2400; 4 More than 2400; 5 Nothing,1988
+gualavsa,76,Income,"Not employed: average monthly earnings from any paid work (odd jobs, baby-sitting, tutoring)",Monthly euros: 1 Less than 500; 2 500 to less than 1000; 3 1000 to 2400; 4 More than 2400; 5 Nothing,1008
+guadaren,77,Income,"Monthly income from other sources (rents, annuities)",Monthly euros: 1 Less than 500; 2 500 to less than 1000; 3 1000 to 2400; 4 More than 2400; 5 Nothing,3060
+aiutgeni,78,Income,Receives economic help from relatives or partner for personal expenses,"1 Yes, from parents; 2 Yes, from partner; 3 Yes, from other relatives; 4 No",3079
+gensold,79,Income,Amount of help received per month,Monthly euros: 1 Less than 240; 2 240 to less than 300; 3 300 to less than 500; 4 More than 500,936
+soldigen,80,Income,Money given per month to parents or other relatives,Monthly euros: 1 Less than 240; 2 240 to less than 300; 3 300 to less than 500; 4 More than 500; 5 Nothing,2566
+lasccasa,81,Leaving the parental home,Has left the parental home (asked only to those currently living with a parent),1 Yes; 2 No,1343
+annolasc,82,Leaving the parental home,First exit: year (if not remembered: etalasc; 3000 = never left),year (4 digits); 3000 = has not ended / never happened,1939
+meselasc,83,Leaving the parental home,First exit: month,1-12 (month),1738
+etalasc,84,Leaving the parental home,First exit: age,age in years,73
+motlasc2,85,Leaving the parental home,First exit: reason,1 Marriage; 2 Cohabitation; 3 Work; 4 Study; 5 To be independent; 6 Other,1983
+ritogeni,86,Leaving the parental home,Has returned to live with parents for more than six months,"1 Yes, once; 2 Yes, this time but less than six months ago; 3 Yes, several times; 4 No",1984
+motrito,87,Leaving the parental home,Last return: reason,1 End of marriage; 2 End of cohabitation; 3 End of work period; 4 End of study period; 5 Economic difficulties; 6 Other,421
+annorito,88,Leaving the parental home,Last return: year (if not remembered: etarito),year (4 digits),392
+meserito,89,Leaving the parental home,Last return: month,1-12 (month),323
+etarito,90,Leaving the parental home,Last return: age,age in years,20
+anvivgen,91,Leaving the parental home,Last exit: year (if not remembered: etvivgen),year (4 digits),174
+mevivgen,92,Leaving the parental home,Last exit: month,1-12 (month),157
+etvivgen,93,Leaving the parental home,Last exit: age,age in years,5
+motvivge,94,Leaving the parental home,Last exit: reason,1 Marriage; 2 Cohabitation; 3 Work; 4 Study; 5 To be independent; 6 Parents left (or died); 7 Other,222
+annomatr,95,"Unions: case A, married respondents",Marriage: year (if not remembered: etamatr),year (4 digits),1342
+mesematr,96,"Unions: case A, married respondents",Marriage: month,1-12 (month),1334
+etamatr,97,"Unions: case A, married respondents",Marriage: age,age in years,1
+annoconi,98,"Unions: case A, married respondents",Spouse: year of birth (if not remembered: etaconiu),year (4 digits),1326
+meseconi,99,"Unions: case A, married respondents",Spouse: month of birth,1-12 (month),1296
+etaconiu,100,"Unions: case A, married respondents",Spouse: age,age in years,6
+titconiu,101,"Unions: case A, married respondents",Spouse: educational qualification,"1 Post-graduate (PhD, master, specialisation); 2 Degree (4-6 years); 3 Short university diploma (2-3 years); 4 Upper secondary diploma (4-5 years); 5 Upper secondary vocational qualification (2-3 years); 6 Lower secondary; 7 Primary or less",1337
+condconi,102,"Unions: case A, married respondents",Spouse: labour-market condition,"1 Employed; 2 Looking for first job; 3 Unemployed; 4 Student; 5 Unable to work; 6 Military or civil service; 7 Inactive (housewife, retired, etc.)",1337
+lavoro2,103,"Unions: case A, married respondents",Spouse: type of job,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",1085
+lavdip2,104,"Unions: case A, married respondents",Spouse: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",782
+specdip4,104_1,"Unions: case A, married respondents","Spouse: other employee, specify",free text,10
+lavauto2,105,"Unions: case A, married respondents",Spouse: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",296
+specaut4,105_1,"Unions: case A, married respondents","Spouse: other self-employed, specify",free text,2
+contrat2,106,"Unions: case A, married respondents",Spouse: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",776
+annosent,107,"Unions: case A, married respondents",Relationship with spouse: start year (if not remembered: etasent),year (4 digits),1289
+mesesent,108,"Unions: case A, married respondents",Relationship with spouse: start month,1-12 (month),1080
+etasent,109,"Unions: case A, married respondents",Relationship with spouse: age at start,age in years,34
+statopat,110,"Unions: case A, married respondents",Marital status of the spouse at the start of the relationship,1 Single (never married); 2 Married; 3 Legally separated; 4 Divorced; 5 Widowed,1344
+convcon,111,"Unions: case A, married respondents",Cohabited with the spouse before marriage,1 Yes; 2 No,1343
+annoconv,112,"Unions: case A, married respondents",Premarital cohabitation: start year (if not remembered: etaconv),year (4 digits),197
+meseconv,113,"Unions: case A, married respondents",Premarital cohabitation: start month,1-12 (month),167
+etaconv,114,"Unions: case A, married respondents",Premarital cohabitation: age at start,age in years,2
+espmatr,115,"Unions: case A, married respondents",Has had previous marriages that ended,1 Yes; 2 No,1344
+inizann2,116,"Unions: case A, married respondents",First marriage: year (if not remembered: inizeta2),year (4 digits),8
+inizmes2,117,"Unions: case A, married respondents",First marriage: month,1-12 (month),8
+inizeta2,118,"Unions: case A, married respondents",First marriage: age,age in years,1
+fineann2,119,"Unions: case A, married respondents",End of first marriage (legal separation): year,year (4 digits),9
+finemes2,120,"Unions: case A, married respondents",End of first marriage: month,1-12 (month),6
+fineeta2,121,"Unions: case A, married respondents",End of first marriage: age,age in years,1
+preccoa0,122,"Unions: case A, married respondents",First marriage preceded by cohabitation with the same partner,1 Yes; 2 No,10
+mesicoa0,123,"Unions: case A, married respondents",Duration of that cohabitation (months),number,1
+espconv,124,"Unions: case A, married respondents",Has had cohabitations that ended without marriage,1 No; 2 Yes,1344
+convian0,125,"Unions: case A, married respondents",First cohabitation ended without marriage: start year,year (4 digits),26
+convime0,126,"Unions: case A, married respondents",First cohabitation ended without marriage: start month,1-12 (month),17
+conviet0,127,"Unions: case A, married respondents",First cohabitation ended without marriage: age at start,age in years,8
+finacon0,128,"Unions: case A, married respondents",First cohabitation ended without marriage: end year,year (4 digits),25
+finmcon0,129,"Unions: case A, married respondents",First cohabitation ended without marriage: end month,1-12 (month),14
+finecon0,130,"Unions: case A, married respondents",First cohabitation ended without marriage: age at end,age in years,7
+relsenti,131,"Unions: case A, married respondents","Has had significant relationships (more than one year, without cohabitation)",1 No; 2 Yes,1339
+quanrel,132,"Unions: case A, married respondents",Number of such relationships,number,430
+etarel,133,"Unions: case A, married respondents",Age at the first such relationship,age in years,425
+relapart,134,"Unions: case B, never-married respondents",Has a stable relationship with a partner,1 Yes; 2 No,1549
+annapar0,135,"Unions: case B, never-married respondents",Partner: year of birth (if not remembered: etapart0),year (4 digits),940
+menapar0,136,"Unions: case B, never-married respondents",Partner: month of birth,1-12 (month),917
+etapart0,137,"Unions: case B, never-married respondents",Partner: age,age in years,10
+titpart0,138,"Unions: case B, never-married respondents",Partner: educational qualification,"1 Post-graduate (PhD, master, specialisation); 2 Degree (4-6 years); 3 Short university diploma (2-3 years); 4 Upper secondary diploma (4-5 years); 5 Upper secondary vocational qualification (2-3 years); 6 Lower secondary; 7 Primary or less",945
+condpar0,139,"Unions: case B, never-married respondents",Partner: labour-market condition,"1 Employed; 2 Looking for first job; 3 Unemployed; 4 Student; 5 Unable to work; 6 Military or civil service; 7 Inactive (housewife, retired, etc.)",957
+lavoro3,140,"Unions: case B, never-married respondents",Partner: type of job,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",602
+lavdip3,141,"Unions: case B, never-married respondents",Partner: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",467
+specdip5,141_1,"Unions: case B, never-married respondents","Partner: other employee, specify",free text,9
+lavauto3,142,"Unions: case B, never-married respondents",Partner: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",120
+specaut5,142_1,"Unions: case B, never-married respondents","Partner: other self-employed, specify",free text,4
+contrat3,143,"Unions: case B, never-married respondents",Partner: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",425
+annopar0,144,"Unions: case B, never-married respondents",Relationship: start year (if not remembered: etpart0),year (4 digits),942
+mesepar0,145,"Unions: case B, never-married respondents",Relationship: start month,1-12 (month),870
+etpart0,146,"Unions: case B, never-married respondents",Relationship: age at start,age in years,8
+statpat0,147,"Unions: case B, never-married respondents",Marital status of the partner at the start of the relationship,1 Single (never married); 2 Married; 3 Legally separated; 4 Divorced; 5 Widowed,955
+convpart,148,"Unions: case B, never-married respondents",Currently cohabiting with the partner,1 Yes; 2 No,960
+anconvpa,149,"Unions: case B, never-married respondents",Cohabitation: start year (if not remembered: etconvpa),year (4 digits),129
+meconvpa,150,"Unions: case B, never-married respondents",Cohabitation: start month,1-12 (month),118
+etconvpa,151,"Unions: case B, never-married respondents",Cohabitation: age at start,age in years,2
+espnubi,152,"Unions: case B, never-married respondents",Has had cohabitations that ended without marriage,1 No; 2 Yes,1671
+convian1,,"Unions: case B, never-married respondents","First cohabitation ended without marriage: start year (missing page of the questionnaire, same as Q125)",year (4 digits),131
+convime1,,"Unions: case B, never-married respondents",First cohabitation ended without marriage: start month (as Q126),1-12 (month),100
+conviet1,,"Unions: case B, never-married respondents",First cohabitation ended without marriage: age at start (as Q127),age in years,6
+finacon1,,"Unions: case B, never-married respondents",First cohabitation ended without marriage: end year (as Q128),year (4 digits),130
+finmcon1,,"Unions: case B, never-married respondents",First cohabitation ended without marriage: end month (as Q129),1-12 (month),108
+finecon1,,"Unions: case B, never-married respondents",First cohabitation ended without marriage: age at end (as Q130),age in years,8
+relcel,153,"Unions: case B, never-married respondents","Has had significant relationships (more than one year, without cohabitation)",1 No; 2 Yes,1669
+quancel,154,"Unions: case B, never-married respondents",Number of such relationships,number,872
+etacel,155,"Unions: case B, never-married respondents",Age at the first such relationship,age in years,858
+relasepa,156,"Unions: case C, separated, divorced or widowed respondents",Has a stable relationship with a partner,1 Yes; 2 No,59
+annapar1,157,"Unions: case C, separated, divorced or widowed respondents",Partner: year of birth (if not remembered: etapart1),year (4 digits),31
+menapar1,158,"Unions: case C, separated, divorced or widowed respondents",Partner: month of birth,1-12 (month),31
+etapart1,159,"Unions: case C, separated, divorced or widowed respondents",Partner: age,age in years,0
+titpart1,160,"Unions: case C, separated, divorced or widowed respondents",Partner: educational qualification,"1 Post-graduate (PhD, master, specialisation); 2 Degree (4-6 years); 3 Short university diploma (2-3 years); 4 Upper secondary diploma (4-5 years); 5 Upper secondary vocational qualification (2-3 years); 6 Lower secondary; 7 Primary or less",32
+condpar1,161,"Unions: case C, separated, divorced or widowed respondents",Partner: labour-market condition,"1 Employed; 2 Looking for first job; 3 Unemployed; 4 Student; 5 Unable to work; 6 Military or civil service; 7 Inactive (housewife, retired, etc.)",32
+lavoro4,162,"Unions: case C, separated, divorced or widowed respondents",Partner: type of job,"1 Employee; 2 Self-employed; 3 Other (research grants, fellowships)",28
+lavdip4,163,"Unions: case C, separated, divorced or widowed respondents",Partner: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",23
+specdip6,163_1,"Unions: case C, separated, divorced or widowed respondents","Partner: other employee, specify",free text,0
+lavauto4,164,"Unions: case C, separated, divorced or widowed respondents",Partner: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",4
+specaut6,164_1,"Unions: case C, separated, divorced or widowed respondents","Partner: other self-employed, specify",free text,0
+contrat4,164bis,"Unions: case C, separated, divorced or widowed respondents",Partner: type of contract,"1 Permanent employee; 2 Fixed-term employee; 3 Training-work contract (CFL); 4 Co.co.co./project collaboration; 5 Other atypical (occasional collaboration, temporary agency work); 6 No contract",22
+annopar1,165,"Unions: case C, separated, divorced or widowed respondents",Relationship: start year (if not remembered: etpart1),year (4 digits),29
+mesepar1,166,"Unions: case C, separated, divorced or widowed respondents",Relationship: start month,1-12 (month),24
+etpart1,167,"Unions: case C, separated, divorced or widowed respondents",Relationship: age at start,age in years,0
+statpat1,168,"Unions: case C, separated, divorced or widowed respondents",Marital status of the partner at the start of the relationship,1 Single (never married); 2 Married; 3 Legally separated; 4 Divorced; 5 Widowed,31
+inizann3,169,"Unions: case C, separated, divorced or widowed respondents",First marriage: year (if not remembered: inizeta3),year (4 digits),31
+inizmes3,170,"Unions: case C, separated, divorced or widowed respondents",First marriage: month,1-12 (month),31
+inizeta3,171,"Unions: case C, separated, divorced or widowed respondents",First marriage: age,age in years,0
+fineann3,172,"Unions: case C, separated, divorced or widowed respondents",End of first marriage (legal separation): year,year (4 digits),31
+finemes3,173,"Unions: case C, separated, divorced or widowed respondents",End of first marriage: month,1-12 (month),28
+fineeta3,174,"Unions: case C, separated, divorced or widowed respondents",End of first marriage: age,age in years,0
+preccoa1,175,"Unions: case C, separated, divorced or widowed respondents",First marriage preceded by cohabitation with the same partner,1 Yes; 2 No,32
+mesicoa1,176,"Unions: case C, separated, divorced or widowed respondents",Duration of that cohabitation (months),number,5
+convsepa,177,"Unions: case C, separated, divorced or widowed respondents",Currently cohabiting with the partner,1 Yes; 2 No,32
+anconvse,178,"Unions: case C, separated, divorced or widowed respondents",Cohabitation: start year (if not remembered: etconvse),year (4 digits),10
+meconvse,179,"Unions: case C, separated, divorced or widowed respondents",Cohabitation: start month,1-12 (month),8
+etconvse,180,"Unions: case C, separated, divorced or widowed respondents",Cohabitation: age at start,age in years,0
+espsepa,181,"Unions: case C, separated, divorced or widowed respondents",Has had cohabitations that ended without marriage,1 No; 2 Yes,66
+convian2,182,"Unions: case C, separated, divorced or widowed respondents",First cohabitation ended without marriage: start year,year (4 digits),7
+convime2,183,"Unions: case C, separated, divorced or widowed respondents",First cohabitation ended without marriage: start month,1-12 (month),6
+conviet2,184,"Unions: case C, separated, divorced or widowed respondents",First cohabitation ended without marriage: age at start,age in years,0
+finacon2,185,"Unions: case C, separated, divorced or widowed respondents",First cohabitation ended without marriage: end year,year (4 digits),7
+finmcon2,186,"Unions: case C, separated, divorced or widowed respondents",First cohabitation ended without marriage: end month,1-12 (month),7
+finecon2,187,"Unions: case C, separated, divorced or widowed respondents",First cohabitation ended without marriage: age at end,age in years,0
+relsepa,188,"Unions: case C, separated, divorced or widowed respondents","Has had significant relationships (more than one year, without cohabitation)",1 No; 2 Yes,66
+quansepa,189,"Unions: case C, separated, divorced or widowed respondents",Number of such relationships,number,34
+etasepa,190,"Unions: case C, separated, divorced or widowed respondents",Age at the first such relationship,age in years,33
+aspfigl,191,Fertility,Currently expecting a child,1 Yes; 2 No,3082
+quanfigl,192,Fertility,Number of own living children,number,3083
+mesefig0,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),1201
+mesefig1,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),608
+mesefig2,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),86
+mesefig3,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),7
+mesefig4,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),0
+mesefig5,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),0
+mesefig6,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),0
+mesefig7,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),0
+mesefig8,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),0
+mesefig9,193,Fertility,"Month of birth of the 1st, ..., 10th child",1-12 (month),0
+annonas0,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),1213
+annonas1,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),613
+annonas2,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),87
+annonas3,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),7
+annonas4,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),0
+annonas5,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),0
+annonas6,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),0
+annonas7,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),0
+annonas8,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),0
+annonas9,194,Fertility,"Year of birth of the 1st, ..., 10th child",year (4 digits),0
+altrfigl,195,Fertility,"Has other children (adopted, foster, partner's)",1 No; 2 Yes,2303
+quanti,196,Fertility,Number of such children,number,34
+oppocasa,197_1,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: making decisions on one's own,1 Yes; 2 No,1308
+nocontr,197_2,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: no longer being controlled,1 Yes; 2 No,1321
+dovfam,197_3,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: fewer duties towards the family,1 Yes; 2 No,1320
+liti,197_4,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: no more quarrels,1 Yes; 2 No,1335
+stapart,197_5,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: being with the partner,1 Yes; 2 No,1303
+prova,197_6,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: putting oneself to the test,1 Yes; 2 No,1328
+pesofam,197_7,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be an advantage: no longer feeling a burden for the family,1 Yes; 2 No,1332
+diffcasa,198_1,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: having to pay attention to money matters,1 Yes; 2 No,1332
+lavdome,198_2,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: doing housework,1 Yes; 2 No,1341
+mancaaff,198_3,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: missing parents' and siblings' affection,1 Yes; 2 No,1326
+decsolo,198_4,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: making decisions on one's own,1 Yes; 2 No,1331
+templib,198_5,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: giving up part of one's free time,1 Yes; 2 No,1337
+sostfam,198_6,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: still having to give money or care to parents,1 Yes; 2 No,1332
+soligen,198_7,Perceived advantages and disadvantages of leaving home: still at home,Leaving home would be a disadvantage: leaving parents alone,1 Yes; 2 No,1326
+solostud,199_1,Perceived advantages and disadvantages of leaving home: still at home,Importance for living alone: having completed education,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1313
+solomant,199_2,Perceived advantages and disadvantages of leaving home: still at home,Importance for living alone: having a job that pays one's living,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1336
+soloinde,199_3,Perceived advantages and disadvantages of leaving home: still at home,Importance for living alone: having a permanent job,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1336
+soloabi,199_4,Perceived advantages and disadvantages of leaving home: still at home,Importance for living alone: having found suitable housing,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1334
+solopart,199_5,Perceived advantages and disadvantages of leaving home: still at home,Importance for living alone: having found the right partner,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1329
+convstud,199bis_1,Perceived advantages and disadvantages of leaving home: still at home,Importance for cohabiting: having completed education,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1312
+convmant,199bis_2,Perceived advantages and disadvantages of leaving home: still at home,Importance for cohabiting: having a job that pays one's living,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1329
+convinde,199bis_3,Perceived advantages and disadvantages of leaving home: still at home,Importance for cohabiting: having a permanent job,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1323
+convabi,199bis_4,Perceived advantages and disadvantages of leaving home: still at home,Importance for cohabiting: having found suitable housing,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1330
+conpart,199bis_5,Perceived advantages and disadvantages of leaving home: still at home,Importance for cohabiting: having found the right partner,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1329
+sposstud,200_1,Perceived advantages and disadvantages of leaving home: still at home,Importance for marrying: having completed education,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1314
+sposmant,200_2,Perceived advantages and disadvantages of leaving home: still at home,Importance for marrying: having a job that pays one's living,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1328
+sposinde,200_3,Perceived advantages and disadvantages of leaving home: still at home,Importance for marrying: having a permanent job,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1325
+sposabi,200_4,Perceived advantages and disadvantages of leaving home: still at home,Importance for marrying: having found suitable housing,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1328
+spospart,200_5,Perceived advantages and disadvantages of leaving home: still at home,Importance for marrying: having found the right partner,1 Not at all important; 2 Slightly important; 3 Very important; 4 Extremely important,1329
+reddnoca,201,Perceived advantages and disadvantages of leaving home: still at home,Minimum monthly income needed to live on one's own,Monthly euros: 1 Less than 500; 2 500 to less than 1000; 3 1000 to less than 1500; 4 More than 1500,1329
+parlvia,202,Perceived advantages and disadvantages of leaving home: still at home,Has the family ever discussed the respondent leaving home,1 Yes; 2 No,1342
+chiiniz,203,Perceived advantages and disadvantages of leaving home: still at home,Who started the discussion,1 Respondent; 2 Parents; 3 Parents and respondent; 4 Other relatives,745
+opincasa,204,Perceived advantages and disadvantages of leaving home: still at home,How the parents feel about the respondent still living at home,1 A problem; 2 A normal fact; 3 A pleasure,1333
+oppsolo,205_1,Leaving home: those who have left,Leaving home was an advantage: making decisions on one's own,1 Yes; 2 No,1682
+noncontr,205_2,Leaving home: those who have left,Leaving home was an advantage: no longer being controlled,1 Yes; 2 No,1679
+dovefam,205_3,Leaving home: those who have left,Leaving home was an advantage: fewer duties towards the family,1 Yes; 2 No,1681
+litidisc,205_4,Leaving home: those who have left,Leaving home was an advantage: no more quarrels,1 Yes; 2 No,1687
+starpart,205_5,Leaving home: those who have left,Leaving home was an advantage: being with the partner,1 Yes; 2 No,1686
+metprova,205_6,Leaving home: those who have left,Leaving home was an advantage: putting oneself to the test,1 Yes; 2 No,1696
+pesofami,205_7,Leaving home: those who have left,Leaving home was an advantage: no longer feeling a burden for the family,1 Yes; 2 No,1685
+diffsolo,206_1,Leaving home: those who have left,Leaving home was a disadvantage: having to pay attention to money matters,1 Yes; 2 No,1690
+lavodome,206_2,Leaving home: those who have left,Leaving home was a disadvantage: doing housework,1 Yes; 2 No,1700
+mancaff,206_3,Leaving home: those who have left,Leaving home was a disadvantage: missing parents' and siblings' affection,1 Yes; 2 No,1694
+decisolo,206_4,Leaving home: those who have left,Leaving home was a disadvantage: making decisions on one's own,1 Yes; 2 No,1694
+tempolib,206_5,Leaving home: those who have left,Leaving home was a disadvantage: giving up part of one's free time,1 Yes; 2 No,1695
+sostfami,206_6,Leaving home: those who have left,Leaving home was a disadvantage: still having to give money or care to parents,1 Yes; 2 No,1692
+soligeni,206_7,Leaving home: those who have left,Leaving home was a disadvantage: leaving parents alone,1 Yes; 2 No,1683
+aiutcasa,207_1,Leaving home: those who have left,"When the respondent left home, parents helped to get a house",1 Yes; 2 No,1700
+ecoreg,207_2,Leaving home: those who have left,"When the respondent left home, parents gave regular economic help",1 Yes; 2 No,1701
+ecoocc,207_3,Leaving home: those who have left,"When the respondent left home, parents gave occasional economic help",1 Yes; 2 No,1701
+aiutfacc,207_4,Leaving home: those who have left,"When the respondent left home, parents helped with everyday chores",1 Yes; 2 No,1702
+aiutfigl,207_5,Leaving home: those who have left,"When the respondent left home, parents helped with childcare",1 Yes; 2 No,1658
+consig,207_6,Leaving home: those who have left,"When the respondent left home, parents gave advice, moral support",1 Yes; 2 No,1701
+distgeni,208,Leaving home: those who have left,Distance between own dwelling and parents' dwelling,"1 Same building; 2 Same municipality, less than 1 km; 3 Elsewhere in the municipality; 4 Another municipality; 5 Not stated; 6 Has no parents",1702
+genicomu,209,Leaving home: those who have left,"Distance from parents, if in another municipality",1 Less than 16 km; 2 16 to 50 km; 3 More than 50 km,590
+distconi,210,Leaving home: those who have left,Distance between own dwelling and the partner's parents' dwelling,"1 Same building; 2 Same municipality, less than 1 km; 3 Elsewhere in the municipality; 4 Another municipality; 5 Not stated; 6 Has no parents",1534
+conicomu,211,Leaving home: those who have left,"Distance from the partner's parents, if in another municipality",1 Less than 16 km; 2 16 to 50 km; 3 More than 50 km,546
+genieco,212_1,Leaving home: those who have left,Received in the last month from own parents: economic help,1 Yes; 2 No,1469
+genibam,212_2,Leaving home: those who have left,Received in the last month from own parents: childcare,1 Yes; 2 No,1449
+genidome,212_3,Leaving home: those who have left,Received in the last month from own parents: help with housework,1 Yes; 2 No,1472
+geniburo,212_4,Leaving home: those who have left,"Received in the last month from own parents: help with paperwork (post office, bank)",1 Yes; 2 No,1471
+geniext,212_5,Leaving home: those who have left,Received in the last month from own parents: help with work outside the home,1 Yes; 2 No,1472
+parteco,213_1,Leaving home: those who have left,Received in the last month from partner's parents: economic help,1 Yes; 2 No,1462
+partbam,213_2,Leaving home: those who have left,Received in the last month from partner's parents: childcare,1 Yes; 2 No,1441
+partdome,213_3,Leaving home: those who have left,Received in the last month from partner's parents: help with housework,1 Yes; 2 No,1464
+partburo,213_4,Leaving home: those who have left,"Received in the last month from partner's parents: help with paperwork (post office, bank)",1 Yes; 2 No,1463
+partext,213_5,Leaving home: those who have left,Received in the last month from partner's parents: help with work outside the home,1 Yes; 2 No,1463
+prevspos,214,Intentions,Expects to marry in the next 3 years (unmarried with a partner),1 Almost certainly; 2 Thinks so; 3 Thinks not; 4 Rules it out,950
+migllav,215_1,Intentions,Decision to marry depends on improvements in work,1 Not at all; 2 A little; 3 Much; 4 Very much,700
+miglecon,215_2,Intentions,Decision to marry depends on improvements in the economic situation,1 Not at all; 2 A little; 3 Much; 4 Very much,700
+miglabit,215_3,Intentions,Decision to marry depends on finding suitable housing,1 Not at all; 2 A little; 3 Much; 4 Very much,700
+miglrapp,215_4,Intentions,Decision to marry depends on consolidating the relationship,1 Not at all; 2 A little; 3 Much; 4 Very much,701
+partspos,216,Intentions,Partner thinks you should marry in the next 3 years,1 Yes; 2 Thinks so; 3 Thinks not; 4 No,945
+sposcasa,217_1,Intentions,"If the respondent married, parents would help to get a house",1 Thinks so; 2 Thinks not,955
+sposrego,217_2,Intentions,"If the respondent married, parents would give regular economic help",1 Thinks so; 2 Thinks not,949
+sposocca,217_3,Intentions,"If the respondent married, parents would give occasional economic help",1 Thinks so; 2 Thinks not,965
+sposfacc,217_4,Intentions,"If the respondent married, parents would help with everyday chores",1 Thinks so; 2 Thinks not,960
+sposfigl,217_5,Intentions,"If the respondent married, parents would help with childcare",1 Thinks so; 2 Thinks not,970
+prevconv,218,Intentions,"Expects to start cohabiting in the next 3 years (neither married nor cohabiting, with a partner)",1 Almost certainly; 2 Thinks so; 3 Thinks not; 4 Rules it out,814
+migecopa,219_1,Intentions,Decision to cohabit depends on improvements in work (questionnaire wording; the variable names of 219_1 and 219_2 suggest the two items may be swapped),1 Not at all; 2 A little; 3 Much; 4 Very much,455
+miglavpa,219_2,Intentions,Decision to cohabit depends on improvements in the economic situation (see migecopa),1 Not at all; 2 A little; 3 Much; 4 Very much,454
+migabipa,219_3,Intentions,Decision to cohabit depends on finding suitable housing,1 Not at all; 2 A little; 3 Much; 4 Very much,454
+migrappa,219_4,Intentions,Decision to cohabit depends on consolidating the relationship,1 Not at all; 2 A little; 3 Much; 4 Very much,452
+partconv,220,Intentions,Partner thinks you should cohabit in the next 3 years,1 Yes; 2 Thinks so; 3 Thinks not; 4 No,806
+convcasa,221_1,Intentions,"If the respondent started cohabiting, parents would help to get a house",1 Thinks so; 2 Thinks not,798
+convrego,221_2,Intentions,"If the respondent started cohabiting, parents would give regular economic help",1 Thinks so; 2 Thinks not,810
+convocca,221_3,Intentions,"If the respondent started cohabiting, parents would give occasional economic help",1 Thinks so; 2 Thinks not,820
+convfacc,221_4,Intentions,"If the respondent started cohabiting, parents would help with everyday chores",1 Thinks so; 2 Thinks not,814
+convfigl,221_5,Intentions,"If the respondent started cohabiting, parents would help with childcare",1 Thinks so; 2 Thinks not,821
+prevsolo,222,Intentions,"Expects to live alone or with friends in the next 3 years (living with parents, not in a union)",1 Almost certainly; 2 Thinks so; 3 Thinks not; 4 Rules it out,1267
+migecoso,223_1,Intentions,Decision to live alone depends on improvements in the economic situation,1 Not at all; 2 A little; 3 Much; 4 Very much,659
+miglavso,223_2,Intentions,Decision to live alone depends on improvements in work,1 Not at all; 2 A little; 3 Much; 4 Very much,658
+migabiso,223_3,Intentions,Decision to live alone depends on availability of a house,1 Not at all; 2 A little; 3 Much; 4 Very much,659
+partami,224,Intentions,Partner would favour the respondent living alone or with friends,1 Yes; 2 Thinks so; 3 Thinks not; 4 No,696
+solocasa,225_1,Intentions,"If the respondent lived alone or with friends, parents would help to get a house",1 Thinks so; 2 Thinks not,1272
+solorego,225_2,Intentions,"If the respondent lived alone or with friends, parents would give regular economic help",1 Thinks so; 2 Thinks not,1274
+soloocca,225_3,Intentions,"If the respondent lived alone or with friends, parents would give occasional economic help",1 Thinks so; 2 Thinks not,1286
+solofacc,225_4,Intentions,"If the respondent lived alone or with friends, parents would help with everyday chores",1 Thinks so; 2 Thinks not,1282
+prevfigl,226,Intentions,Expects to have a(nother) child in the next 3 years (with a partner),1 Almost certainly; 2 Thinks so; 3 Thinks not; 4 Rules it out,2235
+migllavf,227_1,Intentions,Decision to have a child depends on improvements in work,1 Not at all; 2 A little; 3 Much; 4 Very much,1335
+miglecof,227_2,Intentions,Decision to have a child depends on improvements in the economic situation,1 Not at all; 2 A little; 3 Much; 4 Very much,1334
+miglabif,227_3,Intentions,Decision to have a child depends on availability of a house,1 Not at all; 2 A little; 3 Much; 4 Very much,1336
+miglcopf,227_4,Intentions,Decision to have a child depends on consolidating the relationship,1 Not at all; 2 A little; 3 Much; 4 Very much,1330
+partfigl,228,Intentions,Partner would like a(nother) child in the next 3 years,1 Yes; 2 Thinks so; 3 Thinks not; 4 No,2243
+totfigl,229,Intentions,Number of children wanted without constraints,number,3012
+realfig,230,Intentions,Number of children realistically expected,number,2881
+solpart,231_1,Attitudes and religiosity,"Opinion on living apart while in a stable relationship (not cohabiting, not married)",1 Agree; 2 Disagree,1575
+provconv,231_2,Attitudes and religiosity,Opinion on cohabiting as a trial for marriage,1 Agree; 2 Disagree,1592
+nomatr,231_3,Attitudes and religiosity,Opinion on cohabiting without thinking of marriage,1 Agree; 2 Disagree,1582
+madrvive,234,Attitudes and religiosity,Mother is alive,1 Yes; 2 No,1597
+madrconv,235,Attitudes and religiosity,Mother's reaction to cohabitation before marriage,1 Accepts without opposing; 2 Opposes at first but then accepts; 3 Firmly opposes; 4 Indifferent,1495
+madnomat,236,Attitudes and religiosity,Mother's reaction to cohabitation instead of marriage,1 Accepts without opposing; 2 Opposes at first but then accepts; 3 Firmly opposes; 4 Indifferent,1487
+padrvive,237,Attitudes and religiosity,Father is alive,1 Yes; 2 No,1597
+padrconv,238,Attitudes and religiosity,Father's reaction to cohabitation before marriage,1 Accepts without opposing; 2 Opposes at first but then accepts; 3 Firmly opposes; 4 Indifferent,1356
+padnomat,239,Attitudes and religiosity,Father's reaction to cohabitation instead of marriage,1 Accepts without opposing; 2 Opposes at first but then accepts; 3 Firmly opposes; 4 Indifferent,1355
+ritirel,240,Attitudes and religiosity,Current attendance of religious services,1 At least once a week; 2 At least once a month; 3 Sometimes during the year; 4 Only on special occasions; 5 Never,3079
+rel16an,241,Attitudes and religiosity,Attendance of religious services at age 16,1 At least once a week; 2 At least once a month; 3 Sometimes during the year; 4 Only on special occasions; 5 Never,3060
+mad16an,242,Attitudes and religiosity,Mother's attendance of religious services when the respondent was 16,1 At least once a week; 2 At least once a month; 3 Sometimes during the year; 4 Only on special occasions; 5 Never,2958
+padan,243,Attitudes and religiosity,Father's attendance of religious services when the respondent was 16,1 At least once a week; 2 At least once a month; 3 Sometimes during the year; 4 Only on special occasions; 5 Never,2926
+gentfid,244_1,Attitudes and religiosity,Most people can be trusted,1 Not at all agree; 2 Slightly agree; 3 Very much agree; 4 Extremely agree,3061
+riscfut,244_2,Attitudes and religiosity,When I think of my future I see it full of risks and unknowns,1 Not at all agree; 2 Slightly agree; 3 Very much agree; 4 Extremely agree,3062
+esppres,244_3,Attitudes and religiosity,Experiencing things now is more important than planning the future,1 Not at all agree; 2 Slightly agree; 3 Very much agree; 4 Extremely agree,3048
+scelsemp,244_4,Attitudes and religiosity,"No choice in life is forever, one can always go back",1 Not at all agree; 2 Slightly agree; 3 Very much agree; 4 Extremely agree,3054
+propcasa,245,Current family and family of origin,Tenure of the current dwelling,"1 Owned by respondent or partner; 2 Owned by own or partner's family; 3 Rented; 4 Other (free use, usufruct)",3073
+fratsore,246,Current family and family of origin,Has living brothers and/or sisters,1 Yes; 2 No,3082
+quanfrat,246bis,Current family and family of origin,Number of living brothers and sisters,number,2537
+sesfra00,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,2529
+sesfra01,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,1150
+sesfra02,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,401
+sesfra03,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,170
+sesfra04,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,70
+sesfra05,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,39
+sesfra06,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,23
+sesfra07,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,12
+sesfra08,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,6
+sesfra09,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,1
+sesfra10,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra11,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra12,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra13,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra14,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra15,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra16,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra17,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra18,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+sesfra19,247,Current family and family of origin,"Sex of the 1st, ..., 20th sibling",1 Male; 2 Female,0
+anno00,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),2444
+anno01,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),1083
+anno02,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),363
+anno03,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),140
+anno04,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),54
+anno05,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),27
+anno06,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),15
+anno07,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),9
+anno08,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),3
+anno09,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),1
+anno10,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno11,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno12,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno13,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno14,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno15,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno16,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno17,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno18,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+anno19,248,Current family and family of origin,"Year of birth of the 1st, ..., 20th sibling",year (4 digits),0
+uscito00,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,2514
+uscito01,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,1136
+uscito02,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,394
+uscito03,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,166
+uscito04,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,68
+uscito05,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,38
+uscito06,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,22
+uscito07,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,12
+uscito08,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,6
+uscito09,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,1
+uscito10,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito11,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito12,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito13,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito14,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito15,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito16,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito17,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito18,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+uscito19,249,Current family and family of origin,Sibling lives with the parents,1 Yes; 2 No,0
+annous00,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),1262
+annous01,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),580
+annous02,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),208
+annous03,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),86
+annous04,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),25
+annous05,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),18
+annous06,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),6
+annous07,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),4
+annous08,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),1
+annous09,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous10,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous11,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous12,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous13,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous14,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous15,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous16,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous17,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous18,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+annous19,250,Current family and family of origin,Year since the sibling no longer lives with the parents,year (4 digits),0
+motivo00,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,1441
+motivo01,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,676
+motivo02,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,261
+motivo03,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,123
+motivo04,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,42
+motivo05,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,31
+motivo06,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,14
+motivo07,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,7
+motivo08,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,4
+motivo09,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo10,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo11,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo12,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo13,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo14,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo15,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo16,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo17,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo18,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+motivo19,251,Current family and family of origin,Why the sibling stopped living with the parents,1 Study; 2 Work; 3 Marriage; 4 Cohabitation; 5 Other,0
+vivi16an,252,Current family and family of origin,Province or country of residence at age 16,free text,3083
+gensep,253,Current family and family of origin,Parents have separated,1 Yes; 2 No; 3 Has no parents,3082
+annosep,254,Current family and family of origin,Year of the parents' separation,year (4 digits),146
+condpadr,255,Current family and family of origin,Father's condition when the respondent was 16,1 Employed; 2 Unemployed; 3 Retired; 4 Deceased; 5 Housewife/inactive; 6 Looking for first job; 7 Student; 8 Unable to work; 9 Military or civil service,3003
+condmadr,256,Current family and family of origin,Mother's condition when the respondent was 16,1 Employed; 2 Unemployed; 3 Retired; 4 Deceased; 5 Housewife/inactive; 6 Looking for first job; 7 Student; 8 Unable to work; 9 Military or civil service,3017
+lavpadre,257,Current family and family of origin,Father's job when the respondent was 16: type,1 Employee; 2 Self-employed; 3 Other,2921
+dippadr,258,Current family and family of origin,Father: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",2037
+dippspec,258_1,Current family and family of origin,"Father: other employee, specify",free text,17
+autopadr,259,Current family and family of origin,Father: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",843
+autpspec,259_1,Current family and family of origin,"Father: other self-employed, specify",free text,5
+lavmadre,260,Current family and family of origin,Mother's job when the respondent was 16: type,1 Employee; 2 Self-employed; 3 Other,1322
+dipmadr,261,Current family and family of origin,Mother: position as employee,"1 Manager, executive; 2 Middle manager (quadro); 3 Secondary-school teacher; 4 Clerk, primary teacher (social worker, nurse); 5 Blue-collar worker, foreman; 6 Other employee (shop assistant, home worker for a firm); 7 Military, police; 8 University professor/researcher; 9 Other employee (specified in the text variable)",1026
+dipmspec,261_1,Current family and family of origin,"Mother: other employee, specify",free text,5
+automadr,262,Current family and family of origin,Mother: type of self-employment,"1 Entrepreneur with employees; 2 Entrepreneur without employees; 3 Professional (lawyer, notary, doctor, journalist); 4 Shopkeeper; 5 Artisan (plumber, carpenter, hairdresser); 6 Sales representative; 7 Farmer; 8 Member of a cooperative; 9 Unpaid family helper; 10 Other self-employed (specified in the text variable)",276
+autmspec,262_1,Current family and family of origin,"Mother: other self-employed, specify",free text,3
+titpadre,263,Current family and family of origin,Father's educational qualification,"1 Post-graduate specialisation; 2 Degree; 3 University diploma; 4 Upper secondary diploma (4-5 years); 5 Upper secondary vocational qualification (2-3 years); 6 Lower secondary; 7 Primary; 8 No qualification, can read and write; 9 No qualification, cannot read and/or write",2922
+titmadre,264,Current family and family of origin,Mother's educational qualification,"1 Post-graduate specialisation; 2 Degree; 3 University diploma; 4 Upper secondary diploma (4-5 years); 5 Upper secondary vocational qualification (2-3 years); 6 Lower secondary; 7 Primary; 8 No qualification, can read and write; 9 No qualification, cannot read and/or write",2955
+nascpadr,265,Current family and family of origin,Father's year of birth,year (4 digits),2905
+nascmadr,266,Current family and family of origin,Mother's year of birth,year (4 digits),2922
+dovepadr,267,Current family and family of origin,Father's province or country of birth,free text,3042
+dovemadr,268,Current family and family of origin,Mother's province or country of birth,free text,3042
+rappsess,269,Sexuality,Has ever had complete sexual intercourse,1 Yes; 2 No,1481
+etasess,270,Sexuality,Age at first complete sexual intercourse,age in years,2580
+genpar,271,Sexuality,Sex of the current partner,1 Male; 2 Female,2245
