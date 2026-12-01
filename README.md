@@ -1,6 +1,6 @@
 # Statistical Models for Social Sciences
 
-Data, code and lab handouts for the course *Statistical Models for Social Sciences*.
+Data, code and lab handouts for the book *Statistical Models for Social Sciences*.
 
 ## Structure
 
@@ -9,9 +9,13 @@ statistical-models-social-sciences/
 ├── data/
 │   ├── raw/                         original data files (never modified)
 │   │   └── IDEA_TOT.csv
-│   └── processed/                   clean data sets, created by analysis/*/01-import.R
-│       ├── idea_jobs_clean.rds
-│       └── idea_leaving_home_clean.rds
+│   ├── processed/                   clean data sets, created by analysis/*/01-import.R
+│   │   ├── idea_jobs_clean.rds
+│   │   └── idea_leaving_home_clean.rds
+│   ├── codebooks/                   questionnaires and variable descriptions
+│   │   ├── IDEA_TOT_codebook.md / .csv
+│   │   └── IDEA_questionnaire_it.pdf
+│   └── README.md                    overview of the data and of the processed variables
 │
 ├── R/                               shared functions
 │   ├── clean_data.R                 reading and cleaning (one section per data set)
@@ -41,9 +45,11 @@ statistical-models-social-sciences/
 
 ## Data
 
-| Data set | Raw file | Processed files | Source |
-|----------|----------|-----------------|--------|
-| IDEA Giovani (2004) | `IDEA_TOT.csv` | `idea_jobs_clean.rds`, `idea_leaving_home_clean.rds` | Mazzuco, Mencarini and Rettaroli (2006), *Demographic Research* 15(5), [link](https://www.demographic-research.org/articles/volume/15/5) |
+| Data set | Raw file | Codebook | Processed files | Source |
+|----------|----------|----------|-----------------|--------|
+| IDEA Giovani (2004) | `IDEA_TOT.csv` | [codebook](data/codebooks/IDEA_TOT_codebook.md), [questionnaire](data/codebooks/IDEA_questionnaire_it.pdf) | `idea_jobs_clean.rds`, `idea_leaving_home_clean.rds` | Mazzuco, Mencarini and Rettaroli (2006), *Demographic Research* 15(5), [link](https://www.demographic-research.org/articles/volume/15/5) |
+
+The variables of the processed data sets are described in [`data/README.md`](data/README.md).
 
 ## How to run
 
@@ -68,7 +74,8 @@ Lab 3 reads `data/processed/idea_leaving_home_clean.rds`, so run
 
 ## Adding a new data set
 
-1. Put the original file in `data/raw/` (do not edit it afterwards).
+1. Put the original file in `data/raw/` (do not edit it afterwards) and its
+   questionnaire/codebook in `data/codebooks/`; add a section to `data/README.md`.
 2. Add a section with its cleaning functions to `R/clean_data.R`.
 3. Create the next numbered chapter, e.g. `analysis/04-<data>-data/01-import.R`,
    saving the clean data as `data/processed/<data>_*_clean.rds`.
