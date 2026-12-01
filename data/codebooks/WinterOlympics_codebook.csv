@@ -1,0 +1,22 @@
+variable,description,values
+ID,Athlete identifier,"5-135,571"
+Name,"Athlete's name (diacritics are lost: e.g. ""Armin Zggeler"" for Zöggeler)",text
+Sex,Sex,"F, M"
+Age,Age at the Games (years),11-55; 54 missing
+Height,Height (cm),"142-206; 2,685 missing"
+Weight,Weight (kg),"32-127; 3,021 missing"
+Team,"Team name (may include a team number, e.g. ""Canada-1"" in bobsleigh)",text
+NOC,"National Olympic Committee (3-letter code); historical codes are kept: URS (Soviet Union), EUN (Unified Team 1992), GDR/FRG (East/West Germany), TCH, YUG",101 codes
+Games,Edition,"""1968 Winter"", ..., ""2014 Winter"""
+Year,Year of the Games,"1968, 1972, ..., 1992, 1994, 1998, ..., 2014"
+Season,Season,"always ""Winter"""
+City,Host city,13 cities
+Sport,Sport,"15 sports (Alpine Skiing, Biathlon, Bobsleigh, ...)"
+Event,Event,114 events
+Medal,Medal won,"Gold, Silver, Bronze; empty (NA) if no medal"
+Nation,NOC of the host nation of the Games,"FRA, JPN, AUT, USA, BIH, CAN, NOR, ITA, RUS (see note on 1984)"
+AtHome,The athlete competes for the host nation (NOC == Nation),"1 yes, 0 no"
+NameEvent,Athlete name x event (Name:Event): identifier of the athlete-event spell in the original code,text
+appearances,"Number of the athlete's appearance in that event, counted on all the Games since 1924 (1 = first participation in the event)",1-6
+Winner,Gold medal won,"1 yes, 0 no"
+Year2,Year − 1900,68-114

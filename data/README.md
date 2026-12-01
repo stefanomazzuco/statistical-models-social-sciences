@@ -4,13 +4,15 @@
 data/
 ├── raw/          original files, never modified
 ├── processed/    clean data sets, created by analysis/*/01-import.R
-└── codebooks/    questionnaires and descriptions of the variables
+└── codebooks/    descriptions of the variables
 ```
 
 | Data set | Raw file | Codebook | Processed files |
 |----------|----------|----------|-----------------|
 | NLSY79 marriage durations | `raw/divorce_NLSY.csv` | [`codebooks/NLSY_divorce_codebook.md`](codebooks/NLSY_divorce_codebook.md) (also [`.csv`](codebooks/NLSY_divorce_codebook.csv)) | `processed/nlsy_divorce_clean.rds` |
-| IDEA Giovani (2004) | `raw/IDEA_TOT.csv` | [`codebooks/IDEA_TOT_codebook.md`](codebooks/IDEA_TOT_codebook.md) (also [`.csv`](codebooks/IDEA_TOT_codebook.csv)); original questionnaire [`codebooks/IDEA_questionnaire_it.pdf`](codebooks/IDEA_questionnaire_it.pdf) | `processed/idea_jobs_clean.rds`, `processed/idea_leaving_home_clean.rds` |
+| Winter Olympics 1968-2014 | `raw/WinterOlympics.csv` | [`codebooks/WinterOlympics_codebook.md`](codebooks/WinterOlympics_codebook.md) (also [`.csv`](codebooks/WinterOlympics_codebook.csv)) | `processed/olympics_first_gold_clean.rds`, `processed/olympics_spells_clean.rds` |
+| Zenica penalty takers (2026) | `raw/zenica_penalties.csv` | [`codebooks/zenica_penalties_codebook.md`](codebooks/zenica_penalties_codebook.md) | `processed/zenica_penalties_clean.rds` |
+| IDEA Giovani (2004) | `raw/IDEA_TOT.csv` | [`codebooks/IDEA_TOT_codebook.md`](codebooks/IDEA_TOT_codebook.md) (also [`.csv`](codebooks/IDEA_TOT_codebook.csv)) | `processed/idea_jobs_clean.rds`, `processed/idea_leaving_home_clean.rds` |
 
 ---
 
@@ -98,3 +100,42 @@ reason or date of leaving or a date not before the interview, 34 because
 they left home before age 14, and 118 for missing mother's education or
 number of siblings. Observation stops at age 28 (administrative censoring:
 382 who left after 28 and 161 still at home at 28 are censored at 28).
+
+---
+
+## Winter Olympics 1968-2014
+
+Athletes' participations in the events of the 13 Winter Games from Grenoble
+1968 to Sochi 2014 (39,809 records, 14,680 athletes), derived from the
+"120 years of Olympic history" data scraped from www.sports-reference.com.
+Used for the time to the first gold medal in an event: descriptive analysis,
+discrete-time regression and frailty models.
+
+- **Raw data:** `raw/WinterOlympics.csv`, one row per athlete x event x
+  Games (person-period format); see the
+  [codebook](codebooks/WinterOlympics_codebook.md), which also lists the
+  known problems (empty rows, host nation of Sarajevo 1984, namesakes, left
+  truncation).
+- **Processed data:** created by `analysis/06-olympics-data/01-import.R` with
+  `build_olympics_first_gold()`: `processed/olympics_first_gold_clean.rds`
+  (person-period data up to the first gold medal) and
+  `processed/olympics_spells_clean.rds` (one row per athlete-event spell).
+
+---
+
+## Zenica penalty takers (2026)
+
+Career penalty records, before the match, of the 16 Italian players involved
+in the World Cup play-off final lost on penalties to Bosnia and Herzegovina
+(Zenica, 31 March 2026), collected from several sources (Transfermarkt,
+FBref, FootyStats, Goal.com, Datasport, 7M Sports). Used for a multiple
+estimation problem: the probability that each player scores a penalty,
+estimated with the James-Stein estimator, a hierarchical model and a
+Bayesian Beta-binomial model.
+
+- **Raw data:** `raw/zenica_penalties.csv`, one row per player; see the
+  [codebook](codebooks/zenica_penalties_codebook.md) for the sources and the
+  caveats (senior and youth records mixed, players without data).
+- **Processed data:** `processed/zenica_penalties_clean.rds`, created by
+  `analysis/10-zenica-data/01-import.R` with `build_zenica()`.
+
