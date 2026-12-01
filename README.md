@@ -13,8 +13,7 @@ statistical-models-social-sciences/
 │   │   ├── idea_jobs_clean.rds
 │   │   └── idea_leaving_home_clean.rds
 │   ├── codebooks/                   questionnaires and variable descriptions
-│   │   ├── IDEA_TOT_codebook.md / .csv
-│   │   └── IDEA_questionnaire_it.pdf
+│   │   └── IDEA_TOT_codebook.md / .csv
 │   └── README.md                    overview of the data and of the processed variables
 │
 ├── R/                               shared functions
@@ -47,7 +46,7 @@ statistical-models-social-sciences/
 
 | Data set | Raw file | Codebook | Processed files | Source |
 |----------|----------|----------|-----------------|--------|
-| IDEA Giovani (2004) | `IDEA_TOT.csv` | [codebook](data/codebooks/IDEA_TOT_codebook.md), [questionnaire](data/codebooks/IDEA_questionnaire_it.pdf) | `idea_jobs_clean.rds`, `idea_leaving_home_clean.rds` | Mazzuco, Mencarini and Rettaroli (2006), *Demographic Research* 15(5), [link](https://www.demographic-research.org/articles/volume/15/5) |
+| IDEA Giovani (2004) | `IDEA_TOT.csv` | [codebook](data/codebooks/IDEA_TOT_codebook.md) | `idea_jobs_clean.rds`, `idea_leaving_home_clean.rds` | Mazzuco, Mencarini and Rettaroli (2006), *Demographic Research* 15(5), [link](https://www.demographic-research.org/articles/volume/15/5) |
 
 The variables of the processed data sets are described in [`data/README.md`](data/README.md).
 
