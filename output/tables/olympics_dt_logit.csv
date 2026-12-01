@@ -1,0 +1,23 @@
+"term","OR","lower","upper","p"
+"(Intercept)",0.014,0.012,0.018,0
+"app2",1.253,1.093,1.437,0.001
+"app3",1.209,0.961,1.522,0.105
+"app4+",1.049,0.67,1.644,0.834
+"female",1.244,1.096,1.413,0.001
+"age10",1.33,1.124,1.575,0.001
+"I(age10^2)",0.664,0.546,0.809,0
+"AtHome",1.75,1.467,2.088,0
+"SportBiathlon",1.415,1.075,1.863,0.013
+"SportBobsleigh",2.272,1.664,3.102,0
+"SportCross Country Skiing",1.448,1.128,1.859,0.004
+"SportCurling",6.668,4.5,9.88,0
+"SportFigure Skating",3.224,2.385,4.358,0
+"SportFreestyle Skiing",2.279,1.528,3.398,0
+"SportIce Hockey",4.85,3.837,6.13,0
+"SportLuge",2.238,1.571,3.188,0
+"SportNordic Combined",2.777,1.907,4.044,0
+"SportShort Track Speed Skating",3.584,2.662,4.826,0
+"SportSkeleton",2.849,1.356,5.985,0.006
+"SportSki Jumping",1.952,1.389,2.743,0
+"SportSnowboarding",1.833,1.191,2.823,0.006
+"SportSpeed Skating",1.932,1.484,2.515,0

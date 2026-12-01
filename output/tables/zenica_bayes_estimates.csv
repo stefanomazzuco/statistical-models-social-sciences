@@ -1,0 +1,17 @@
+"player","status","scored","taken","training","mu","mle","js","w","post","lo","hi"
+"Retegui","on the pitch",24,28,"excellent",0.88,0.857,0.827,0.583,0.867,0.779,0.937
+"Frattesi","on the pitch",2,2,"good",0.82,1,0.895,0.091,0.836,0.694,0.944
+"Esposito","on the pitch",11,13,"good",0.82,0.846,0.822,0.394,0.83,0.714,0.924
+"Mancini","on the pitch",3,3,"fair",0.75,1,0.895,0.13,0.783,0.631,0.906
+"Tonali","on the pitch",0,1,"good",0.82,0,0.418,0.048,0.781,0.622,0.909
+"Spinazzola","on the pitch",0,0,"fair",0.75,NA,0.8,0,0.75,0.581,0.89
+"Calafiori","on the pitch",0,0,"fair",0.75,NA,0.8,0,0.75,0.581,0.89
+"Cristante","on the pitch",0,2,"fair",0.75,0,0.418,0.091,0.682,0.513,0.832
+"Palestra","on the pitch",0,0,"poor",0.65,NA,0.8,0,0.65,0.47,0.812
+"Donnarumma","on the pitch",0,0,"poor",0.65,NA,0.8,0,0.65,0.47,0.812
+"Locatelli","substituted",8,9,"excellent",0.88,0.889,0.842,0.31,0.883,0.773,0.962
+"Kean","substituted",5,6,"good",0.82,0.833,0.816,0.231,0.823,0.689,0.928
+"Barella","substituted",4,5,"good",0.82,0.8,0.8,0.2,0.816,0.678,0.925
+"Dimarco","substituted",9,12,"good",0.82,0.75,0.776,0.375,0.794,0.668,0.898
+"Bastoni","sent off",0,0,"fair",0.75,NA,0.8,0,0.75,0.581,0.89
+"Politano","substituted",10,14,"fair",0.75,0.714,0.759,0.412,0.735,0.605,0.85

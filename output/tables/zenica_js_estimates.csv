@@ -1,0 +1,17 @@
+"player","status","scored","taken","mle","js","shootout_order","shootout_scored"
+"Mancini","on the pitch",3,3,1,0.895,NA,NA
+"Frattesi","on the pitch",2,2,1,0.895,NA,NA
+"Retegui","on the pitch",24,28,0.857,0.827,NA,NA
+"Esposito","on the pitch",11,13,0.846,0.822,1,0
+"Spinazzola","on the pitch",0,0,NA,0.8,NA,NA
+"Calafiori","on the pitch",0,0,NA,0.8,NA,NA
+"Palestra","on the pitch",0,0,NA,0.8,NA,NA
+"Donnarumma","on the pitch",0,0,NA,0.8,NA,NA
+"Cristante","on the pitch",0,2,0,0.418,3,0
+"Tonali","on the pitch",0,1,0,0.418,2,1
+"Locatelli","substituted",8,9,0.889,0.842,NA,NA
+"Kean","substituted",5,6,0.833,0.816,NA,NA
+"Barella","substituted",4,5,0.8,0.8,NA,NA
+"Bastoni","sent off",0,0,NA,0.8,NA,NA
+"Dimarco","substituted",9,12,0.75,0.776,NA,NA
+"Politano","substituted",10,14,0.714,0.759,NA,NA

@@ -1,0 +1,17 @@
+"player","name","status","scored","taken","mle","shootout_order","shootout_scored"
+"Retegui","Mateo Retegui","on the pitch",24,28,0.857142857142857,NA,NA
+"Esposito","Francesco Pio Esposito","on the pitch",11,13,0.846153846153846,1,0
+"Mancini","Gianluca Mancini","on the pitch",3,3,1,NA,NA
+"Frattesi","Davide Frattesi","on the pitch",2,2,1,NA,NA
+"Tonali","Sandro Tonali","on the pitch",0,1,0,2,1
+"Cristante","Bryan Cristante","on the pitch",0,2,0,3,0
+"Spinazzola","Leonardo Spinazzola","on the pitch",0,0,NA,NA,NA
+"Calafiori","Riccardo Calafiori","on the pitch",0,0,NA,NA,NA
+"Palestra","Marco Palestra","on the pitch",0,0,NA,NA,NA
+"Donnarumma","Gianluigi Donnarumma","on the pitch",0,0,NA,NA,NA
+"Locatelli","Manuel Locatelli","substituted",8,9,0.888888888888889,NA,NA
+"Kean","Moise Kean","substituted",5,6,0.833333333333333,NA,NA
+"Barella","Nicolò Barella","substituted",4,5,0.8,NA,NA
+"Dimarco","Federico Dimarco","substituted",9,12,0.75,NA,NA
+"Politano","Matteo Politano","substituted",10,14,0.714285714285714,NA,NA
+"Bastoni","Alessandro Bastoni","sent off",0,0,NA,NA,NA
