@@ -1,0 +1,20 @@
+---
+title: "Statistical Models for Social Sciences"
+subtitle: "Lab material"
+format:
+  html:
+    toc: true
+---
+
+This folder collects the lab handouts of the course. Each handout is a
+self-contained knitr (`.Rnw`) document that reads the data from
+`../data/raw` or `../data/processed` and is compiled from this folder.
+
+## IDEA Giovani survey (2004)
+
+| Handout | Topic | Data | Analysis scripts |
+|---------|-------|------|------------------|
+| [Lab 2](Lab2-IDEA-jobs-knitr.pdf) | Work histories: Cox model, Schoenfeld and martingale residuals, stratification | `data/raw/IDEA_TOT.csv` | `analysis/02-idea-jobs-cox/` |
+| [Lab 3](Lab3-IDEA-competing-risks-knitr.pdf) | Leaving the parental home: cause-specific hazards, stacked data, CIFs, Gray's test, Fine and Gray model | `data/processed/idea_leaving_home_clean.rds` | `analysis/03-idea-leaving-home/` |
+
+<!-- Add a section for each new data set / group of labs. -->

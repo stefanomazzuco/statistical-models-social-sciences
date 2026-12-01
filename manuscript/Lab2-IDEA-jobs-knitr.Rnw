@@ -1,0 +1,256 @@
+
+\documentclass[a4paper, 11pt]{article}
+ \usepackage[usenames,dvipsnames]{pstricks}
+ \usepackage{epsfig}
+ \usepackage{pst-grad} % For gradients
+ \usepackage{pst-plot} % For axes
+ \usepackage[space]{grffile} % For spaces in paths
+ \usepackage{etoolbox} % For spaces in paths
+ \makeatletter % For spaces in paths
+ \patchcmd\Gread@eps{\@inputcheck#1 }{\@inputcheck"#1"\relax}{}{}
+ \makeatother
+
+\usepackage[english]{babel}
+\usepackage{t1enc}
+\usepackage{url}
+\usepackage{tensor}
+\usepackage{amssymb,amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{psfrag}
+ \renewcommand{\headrulewidth}{0.6pt}
+ \renewcommand{\footrulewidth}{0.6pt}
+%\pagestyle{plain}
+\fancyhead{} % Clear all header fields
+\setlength{\headheight}{0.6in}
+\setlength{\headwidth}{\textwidth}
+%\addtolength{\headheight}{2.5mm}
+\fancypagestyle{content}{
+%\lhead{\leftmark}
+%\fancyhead[C]{\includegraphics[width=0.15\textwidth]{unipd-logo.eps}}
+\chead{\includegraphics[width=0.10\textwidth]{unipd-logo.eps}}%
+\fancyfoot{}
+}
+%\fancypagestyle{plain}{\fancyhf}
+\title{Statistical Models for Social Sciences}
+\author{Lab 2 -- Work histories in the IDEA Giovani survey}
+\date{October 2026}
+%\headheight = 60pt
+%\addtolength{\textwidth}{1cm}
+%\addtolength{\hoffset}{-2cm}
+\addtolength{\textheight}{-2.5mm}
+%\addtolength{\voffset}{-2.5cm}
+\usepackage[hmargin=2.8cm,vmargin=2.5cm]{geometry}
+
+
+\begin{document}
+\maketitle
+
+<<setup, include=FALSE>>=
+knitr::opts_chunk$set(fig.width=7, fig.height=4.5, out.width="0.85\\textwidth",
+                      fig.align="center", fig.pos="htbp")
+@
+
+\section{Data: the IDEA Giovani survey}
+The data come from IDEA, a CATI survey carried out in the first half of 2004 on a national sample of 3,083 young Italians belonging to two cohorts: those born in 1966-70 and those born in 1976-80. The survey is described in \cite{Mazzuco2006}. The questionnaire reconstructs the main steps of the transition to adulthood: first job, leaving the parental home, first union, first and second child.\\
+This analysis is inspired by a similar one conducted on the German Life History Study data by \cite{Blossfeld2002}. Here we have to build the job episodes ourselves from the answers to the questionnaire.
+<<>>=
+# raw data file of the repository (data/raw)
+idea <- read.csv("../data/raw/IDEA_TOT.csv", header=TRUE, sep=",")
+dim(idea)
+@
+The questionnaire collects information on (at most) two job episodes per person:
+\begin{itemize}
+\item \textbf{Employed respondents} (\verb@condprof@ = 1): start date of the current job (\verb@attanno@, \verb@attmese@ or, if the date is not remembered, the age \verb@atteta@) and whether this is the first job (\verb@primola0@). If it is not, start and end of the first job (\verb@inizann0@, \verb@inizmes0@, \verb@inizeta0@, \verb@fineann0@, \verb@finemes0@, \verb@fineeta0@).
+\item \textbf{Respondents not currently employed who have worked in the past} (\verb@lavpass@ = 1): start and end of the first job (\verb@inizann1@, \dots, \verb@fineeta1@); if they worked in the last 12 months (\verb@recelav@ = 1) and that job was not the first one (\verb@primlav@ = 2), also start and end of that job (\verb@annoiniz@, \dots, \verb@etadis@; \verb@annofin@ = 3000 denotes a job that has not ended).
+\end{itemize}
+For each episode the questionnaire also records the type of contract (\verb@contrat0@, \verb@contrpa0@, \verb@contrpa1@, \verb@contrat1@) and whether the job was as an employee or self-employed.\\
+Dates are measured in \emph{months since January 1900} (``century months''). When the month is missing we impute June; when the year is missing we use the reported age (date of birth + age + 6 months). The reference date of the interview is the one stored in the variable \verb@oggi@ (February 2004), which is the same for everybody.
+<<>>=
+cm <- function(year, month) (year-1900)*12 + month
+idea$id <- 1:nrow(idea)
+idea$TB <- cm(as.numeric(idea$yr1), as.numeric(idea$mo1))              # date of birth
+today <- as.Date(idea$oggi[1]/86400, origin="1582-10-14")  # SPSS date
+TI <- cm(as.numeric(format(today,"%Y")), as.numeric(format(today,"%m")))
+today; TI
+# date in century months from year, month and age (used if the year is missing)
+date_cm <- function(year, month, age, tb){
+  year[!is.na(year) & year>=3000] <- NA
+  out <- cm(year, ifelse(is.na(month), 6, month))
+  ifelse(is.na(out), tb + round(age*12) + 6, out)
+}
+# type of contract: type = 1 employee, 2 self-employed; contr = contract code
+contract_type <- function(type, contr){
+  ifelse(!is.na(contr) & contr==1, "permanent",
+  ifelse(!is.na(contr) & contr %in% 2:5, "atypical",
+  ifelse((!is.na(type) & type==2) | (!is.na(contr) & contr==6),
+         "selfemp/none", NA)))
+}
+@
+We now build a file with one record per episode, with the some variables: \verb@TSTART@ (start), \verb@TFIN@ (end or interview), an event indicator (1 = the episode ended, 0 = censored) and the order number of the episode. Employed respondents whose current job is their first job have a single episode, censored at the interview; employed respondents who changed job have the first job (ended) and the current job (censored); respondents not currently employed have the first job (ended) and possibly the job held in the last 12 months.
+<<>>=
+occ <- with(idea, !is.na(condprof) & condprof==1)              # employed
+non <- with(idea, !is.na(condprof) & condprof!=1 & lavpass %in% 1) # not empl.
+cur.s <- with(idea, date_cm(attanno, attmese, atteta, TB))   # current job
+f0.s <- with(idea, date_cm(inizann0, inizmes0, inizeta0, TB)) # first job
+f0.f <- with(idea, date_cm(fineann0, finemes0, fineeta0, TB)) #  (employed)
+f1.s <- with(idea, date_cm(inizann1, inizmes1, inizeta1, TB)) # first job
+f1.f <- with(idea, date_cm(fineann1, finemes1, fineeta1, TB)) #  (not empl.)
+rec.s <- with(idea, date_cm(annoiniz, meseiniz, etainiz, TB)) # last 12 months
+rec.f <- with(idea, date_cm(annofin, mesedis, etadis, TB))
+rec.open <- !is.na(idea$annofin) & idea$annofin>=3000
+rec.f[rec.open] <- TI
+episode <- function(sel, ts, tf, ev, noj, ctr)
+  data.frame(id=idea$id[sel], TSTART=ts[sel], TFIN=tf[sel], EVENT=ev[sel],
+             NOJ=noj, contract=ctr[sel])
+n <- nrow(idea)
+c.cur <- contract_type(idea$lavoro0, idea$contrat0)
+dat <- rbind(
+  # employed, current job = first job (censored)
+  episode(occ & idea$primola0 %in% 1, cur.s, rep(TI,n), rep(0,n), 1, c.cur),
+  # employed who changed job: first job (ended)
+  episode(occ & idea$primola0 %in% 2, f0.s, f0.f, rep(1,n), 1,
+          contract_type(idea$primola1, idea$contrpa0)),
+  # ... and current job (censored)
+  episode(occ & idea$primola0 %in% 2, cur.s, rep(TI,n), rep(0,n), 2, c.cur),
+  # not employed: first job (ended)
+  episode(non, f1.s, f1.f, rep(1,n), 1,
+          contract_type(idea$primola2, idea$contrpa1)),
+  # not employed: job in the last 12 months, if different from the first
+  episode(non & idea$recelav %in% 1 & idea$primlav %in% 2, rec.s, rec.f,
+          as.numeric(!rec.open), 2, contract_type(idea$lavoro1, idea$contrat1)))
+dat <- dat[order(dat$id, dat$NOJ), ]
+nrow(dat)
+@
+Entry into the labour market is the start of the first job. We add the individual characteristics and drop episodes with missing or inconsistent dates (end before start, second job starting before the first one).
+<<>>=
+TE <- with(subset(dat, NOJ==1), setNames(TSTART, id))
+dat$TE <- TE[as.character(dat$id)]
+dat <- merge(dat, idea[, c("id","sesso","livistr","cleta","rip_geo","TB")],
+             by="id")
+dat <- subset(dat, !is.na(TSTART) & !is.na(TFIN) & !is.na(TE) &
+                   TFIN>=TSTART & TSTART>=TE & (TE - TB)/12 >= 14)
+nrow(dat); length(unique(dat$id))
+table(dat$NOJ, dat$EVENT)
+@
+Our aim is to understand what determines the end of a job episode. We consider the following factors
+\begin{itemize}
+\item Sex (control variable)
+\item Education, measured in years of schooling derived from the highest qualification (\verb@livistr@)
+  \item Birth cohort (control variable)
+  \item Geographical area
+    \item Labour market experience (time elapsed from entry into the labour market to the start of the episode)
+      \item Age at the start of the episode
+        \item Type of contract
+\end{itemize}
+<<>>=
+dat$DUR <- dat$TFIN - dat$TSTART + 1
+dat$female <- as.numeric(dat$sesso==2)
+dat$EDU <- c(19,18,16,13,11,8,5)[dat$livistr]
+dat$cohort <- factor(dat$cleta, levels=2:1, labels=c("1966-70","1976-80"))
+dat$area <- factor(c("North","North","Centre","South","South")[dat$rip_geo],
+                   levels=c("North","Centre","South"))
+dat$lfx <- dat$TSTART - dat$TE
+dat$age0 <- (dat$TSTART - dat$TB)/12
+dat$contract <- relevel(factor(dat$contract), ref="permanent")
+dat <- subset(dat, !is.na(EDU) & !is.na(contract))
+nrow(dat); sum(dat$EVENT)
+summary(dat$DUR)
+summary(dat$lfx)
+table(dat$lfx==0, dat$NOJ)
+@
+Two important remarks before going on. First: \cite{Blossfeld2002} considered all the episodes and could count the previous jobs (\verb@pnoj@); here any intermediate jobs between the first and the last one are not recorded, and indeed experience is zero practically only for first jobs: \verb@lfx@ = 0 is (almost) equivalent to \verb@NOJ@ = 1, so we do not include the episode number in the model as well. Second: education is the qualification held at the interview, which for some respondents may have been obtained after the start of the episode.
+
+\section{The Cox model}
+We can now estimate a Cox model with the \verb@coxph@ command:
+<<>>=
+library(survival)
+cox1 <- coxph(Surv(DUR,EVENT)~
+                  female+EDU+cohort+area+lfx+age0+contract, data=dat)
+summary(cox1)
+@
+As usual, R reports 3 test statistics (LR, Wald, Score) comparing the model with the null model, which give a \emph{relative} measure of goodness of fit, and the concordance index, an \emph{absolute} measure.\\
+By far the most important factor is the type of contract: an atypical contract (fixed-term, training contract, freelance collaborations) multiplies the hazard of ending the episode by about \Sexpr{round(exp(coef(cox1)["contractatypical"]),1)} compared with a permanent contract. The younger cohort also has shorter episodes, while labour market experience reduces the hazard. Before confirming these conclusions, however, we need to check whether the model is adequate, with an appropriate residual analysis.
+
+\section{Schoenfeld residuals and stratification}
+<<>>=
+res1 <- cox.zph(cox1)
+res1
+@
+The analysis of Schoenfeld residuals (Figure \ref{fig:Schoenfeld}) shows that education, cohort, area and age at the start of the episode satisfy the proportional hazards assumption. Sex, labour market experience and type of contract do not.
+<<label=Schoenfeld,include=TRUE,fig.height=6,fig.cap="Schoenfeld residuals (scaled)">>=
+par(mfrow=c(3,3))
+plot(res1)
+@
+
+Sex is not one of the variables whose effect we wanted to estimate but a ``control'' variable, so we can safely use stratification: we estimate a separate baseline hazard for men and women. We will not get an estimate of the effect of sex on the end of the episode, but this is not too high a price. To stratify we use the \verb@strata@ option within the \verb@coxph@ command
+<<>>=
+cox2 <- coxph(Surv(DUR,EVENT)~
+                  strata(female)+EDU+cohort+area+lfx+age0+contract, data=dat)
+summary(cox2)
+@
+We can now look again at the Schoenfeld residuals of the stratified model
+<<>>=
+res2 <- cox.zph(cox2)
+res2
+@
+The problem with sex is solved. For experience and contract type, on the other hand, stratification is not the right solution: these are variables whose effect we want to estimate. For experience, however, it is worth first checking the \emph{functional form}: a continuous covariate entered in the wrong way can produce Schoenfeld residuals with a systematic pattern.
+
+\section{Martingale residuals and functional form}
+With martingale residuals we can check whether some of the continuous variables have a non-linear effect. For example, labour market experience (see Figure \ref{fig:martingale}).
+<<label=martingale,include=TRUE,fig.cap="Martingale residuals against labour market experience">>=
+library(ggplot2)
+cox3 <- coxph(Surv(DUR,EVENT)~
+                  strata(female)+EDU+cohort+area+age0+contract, data=dat)
+
+dat$resid_mart <- residuals(cox3, type = "martingale")
+dat$resid_mart0 <- dat$resid_mart   # we keep them for later
+
+# smoothing only for lfx>0; the red dot is the mean residual for lfx=0
+ggplot(data = dat, mapping = aes(x = lfx, y = resid_mart)) +
+    geom_point(alpha = 0.3) +
+    geom_smooth(data = subset(dat, lfx>0)) +
+    stat_summary(data = subset(dat, lfx==0), fun = mean, geom = "point",
+                 colour = "red", size = 4) +
+    labs(title = "Labour market experience", x = "Experience (months)",
+         y = "Martingale residuals") +
+    theme_bw() + theme(legend.key = element_blank())
+@
+The same can be done for age at the start of the episode (see Figure \ref{fig:martingale2})
+<<label=martingale2,include=TRUE,fig.cap="Martingale residuals against age at the start of the episode">>=
+cox4 <- coxph(Surv(DUR,EVENT)~
+                  strata(female)+EDU+cohort+area+lfx+contract, data=dat)
+
+dat$resid_mart <- residuals(cox4, type = "martingale")
+
+ggplot(data = dat, mapping = aes(x = age0, y = resid_mart)) +
+    geom_point(alpha = 0.3) +
+    geom_smooth() +
+    labs(title = "Age at the start of the episode", x = "Age (years)",
+         y = "Martingale residuals") +
+    theme_bw() + theme(legend.key = element_blank())
+@
+For labour market experience we can notice a very large number of zeros (first jobs), with positive mean residuals (the red dot in Figure \ref{fig:martingale}: mean \Sexpr{round(mean(dat$resid_mart0[dat$lfx==0]),2)}), whereas as soon as experience is positive the residuals become negative and then gradually increase. A linear effect cannot represent this jump: it is convenient to categorise, at least to distinguish the zeros from the other values. Age at the start of the episode shows instead an ``inverted U'' pattern: the hazard increases up to age 16-17 and then decreases (those who start working very young often do so in unstable jobs), and it can be represented with a quadratic term. For example, we could use the following specification
+<<>>=
+cox5 <- coxph(Surv(DUR,EVENT)~
+                  strata(female)+EDU+cohort+area+I(lfx>0&lfx<=24)+
+                  I(lfx>24&lfx<=72)+I(lfx>72)+age0+I(age0^2)+contract,
+              data=dat)
+summary(cox5)
+AIC(cox2, cox5)
+@
+Indeed, the effect of $lfx$ changes considerably from one category to another, and the new model has a markedly lower AIC. Compared with the first job, later episodes have a much lower hazard of ending (hazard ratio \Sexpr{round(exp(coef(cox5)[5]),2)} with less than two years of experience), which however rises with experience (\Sexpr{round(exp(coef(cox5)[7]),2)} beyond six years). The quadratic term in age at the start of the episode, instead, is very small (coefficient \Sexpr{signif(coef(cox5)["I(age0^2)"],2)}): over the observed range (\Sexpr{round(min(dat$age0))}--\Sexpr{round(max(dat$age0))} years) the fitted effect is practically linear and decreasing, and the parabola does not capture the mild hump at ages 16-18 visible in Figure \ref{fig:martingale2}. A more flexible specification, such as a penalised spline (\texttt{pspline(age0)}), can be tried as an exercise.\\
+These results must be read with caution, because of the way the data are constructed. The second episode is always the \emph{last} known job, which for employed respondents is still ongoing at the interview: someone who had a second job that ended and then a third one appears with the third one, while the intermediate jobs that ended are not observed. Ended episodes following the first one are therefore under-represented, and the jump between $lfx=0$ and $lfx>0$ partly reflects this selection mechanism, in addition to the greater instability of first jobs.\\
+Finally, we check proportionality again:
+<<>>=
+cox.zph(cox5)
+@
+The new specification does not solve the non-proportionality of experience (for the categories beyond two years) and of contract type, and it also brings out some non-proportionality for age at the start of the episode: their effect changes with the duration of the episode (for example, atypical contracts are concentrated at short durations, when the contract expires).\\
+\textbf{Exercise: Model the time-varying effect of contract type, for example by splitting the episode duration into intervals with \texttt{survSplit} (before and after 24 months) and interacting contract type with the interval, or by using the \texttt{tt()} argument of \texttt{coxph}. Since each person contributes up to two episodes, also try adding \texttt{cluster(id)} to the model and compare the standard errors. Finally, try interacting cohort with some of the other variables.}
+
+\begin{thebibliography}{9}
+\bibitem{Blossfeld2002} Blossfeld, H.-P. and Rohwer, G. (2002). \emph{Techniques of Event History Modeling: New Approaches to Causal Analysis}, 2nd edition. Mahwah, NJ: Lawrence Erlbaum Associates.
+\bibitem{Mazzuco2006} Mazzuco, S., Mencarini, L. and Rettaroli, R. (2006). Similarities and differences between two cohorts of young adults in Italy: Results of a CATI survey on transition to adulthood. \emph{Demographic Research}, 15(5), 105--146. \url{https://www.demographic-research.org/articles/volume/15/5}
+\end{thebibliography}
+\end{document}

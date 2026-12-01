@@ -1,0 +1,407 @@
+
+\documentclass[a4paper, 11pt]{article}
+ \usepackage[usenames,dvipsnames]{pstricks}
+ \usepackage{epsfig}
+ \usepackage{pst-grad} % For gradients
+ \usepackage{pst-plot} % For axes
+ \usepackage[space]{grffile} % For spaces in paths
+ \usepackage{etoolbox} % For spaces in paths
+ \makeatletter % For spaces in paths
+ \patchcmd\Gread@eps{\@inputcheck#1 }{\@inputcheck"#1"\relax}{}{}
+ \makeatother
+
+\usepackage[english]{babel}
+\usepackage{t1enc}
+\usepackage{url}
+\usepackage{tensor}
+\usepackage{amssymb,amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{psfrag}
+ \renewcommand{\headrulewidth}{0.6pt}
+ \renewcommand{\footrulewidth}{0.6pt}
+%\pagestyle{plain}
+\fancyhead{} % Clear all header fields
+\setlength{\headheight}{0.6in}
+\setlength{\headwidth}{\textwidth}
+%\addtolength{\headheight}{2.5mm}
+\fancypagestyle{content}{
+%\lhead{\leftmark}
+%\fancyhead[C]{\includegraphics[width=0.15\textwidth]{unipd-logo.eps}}
+\chead{\includegraphics[width=0.10\textwidth]{unipd-logo.eps}}%
+\fancyfoot{}
+}
+%\fancypagestyle{plain}{\fancyhf}
+% Number of the case study: change it here, it is used in the title and
+% in the numbering of figures and tables (e.g. Figure 3.1)
+\newcommand{\casenum}{3}
+\renewcommand{\thefigure}{\casenum.\arabic{figure}}
+\renewcommand{\thetable}{\casenum.\arabic{table}}
+% title for each block of R code
+\newcommand{\Rtitle}[1]{\par\medskip\noindent\textbf{\small R: #1}\par\nopagebreak}
+\title{Statistical Models for Social Sciences}
+\author{Case study \casenum: Analysing the leaving of parental home:\\ determinants and destinations}
+\date{November 2026}
+%\headheight = 60pt
+%\addtolength{\textwidth}{1cm}
+%\addtolength{\hoffset}{-2cm}
+\addtolength{\textheight}{-2.5mm}
+%\addtolength{\voffset}{-2.5cm}
+\usepackage[hmargin=2.8cm,vmargin=2.5cm]{geometry}
+
+
+\begin{document}
+\maketitle
+
+<<setup, include=FALSE>>=
+knitr::opts_chunk$set(fig.width=7, fig.height=4.5, out.width="0.85\\textwidth",
+                      fig.align="center", fig.pos="htbp")
+@
+
+\section{Data and research question}
+We use again the IDEA Giovani survey, a CATI survey carried out in the first half of 2004 on a national sample of 3,083 young Italians born in 1966-70 and in 1976-80 \cite{Mazzuco2006}. This time we study \emph{leaving the parental home}: we are interested in the determinants and in the reasons of leaving.\\
+The questionnaire asks whether the respondent has ever left the parental home for more than six months (military or civil service excluded), when this happened for the first time and why: marriage, cohabitation, work, study, to be independent, other. The time scale is the age at leaving; respondents who have never left are censored at the interview. Note that the reason for leaving defines the \emph{destination} of the transition: we are in a competing risks setting, in which a young person living with the parents is exposed to several mutually exclusive ways of leaving, and the first one that occurs removes him or her from the risk set of all the others.\\
+As regards the covariates, we use sex, cohort, area of residence, mother's education and the number of siblings. Mother's education and number of siblings describe the family of origin and are measured before the event. The area, instead, is the area of residence at the interview, which may be the consequence of leaving home (think of young people who moved from the South to the North for work): we keep it as a control, but its effects must be read with caution (it is intrinsically a time-varying covariate, which we observe only at the end of the observation period).\\
+The data set used in this case study is described in the Appendix. With respect to the original survey, the sample is reduced and the observation period is shortened, for two reasons.
+\begin{enumerate}
+\item 34 respondents report having left home before age 14. These exits (boarding schools, being raised by other relatives\dots) have little to do with the transition to adulthood and we drop them.
+\item The younger cohort was interviewed at age 23-27, so we know nothing about what happens to them after age 28. To compare the two cohorts on the same age range, we stop the observation at age 28: respondents who left home after age 28, or who were still living with their parents at that age, are censored at age 28 (\emph{administrative censoring}). In practice, this concerns only the older cohort.
+\end{enumerate}
+After also dropping the respondents with missing information on the covariates, the final data set contains 2,916 respondents and 9 variables.
+
+\Rtitle{reading the data and distribution of the reasons for leaving by cohort}
+<<>>=
+# processed data set (see the Appendix)
+dat <- readRDS("../data/processed/idea_leaving_home_clean.rds")
+dat$cohort <- factor(dat$cohort)
+dat$area   <- factor(dat$area, levels=c("North","Centre","South"))
+dat$medu   <- factor(dat$medu, levels=c("low","medium","high"))
+dat$reason <- factor(dat$reason, levels=c("censored","marriage","cohabitation",
+                                          "work","study","independence","other"))
+nrow(dat)
+addmargins(table(dat$reason, dat$cohort))
+round(prop.table(table(dat$reason, dat$cohort)[-1,], 2), 3)  # among those who left
+@
+Among those who left home by age 28, marriage is by far the most common reason in the older cohort, while in the younger one leaving for study and for cohabitation have gained weight. The least frequent reason is ``other''.
+
+\section{Estimating cause-specific hazard ratios with an ordinary Cox model}
+The \emph{cause-specific hazard} of destination $k$ is the instantaneous rate of leaving home for reason $k$ among those who are still living with their parents:
+\[
+h_k(t)=\lim_{\Delta t\to 0}\frac{\Pr(t\le T<t+\Delta t, D=k\mid T\ge t)}{\Delta t}.
+\]
+
+\Rtitle{one Cox model for each destination (exits for the other reasons are treated as censored)}
+<<>>=
+library(survival)
+reasons <- levels(dat$reason)[-1]
+cs <- lapply(1:6, function(k)
+  coxph(Surv(age, cause==k) ~ female+cohort+area+medu+nsib, data=dat))
+names(cs) <- reasons
+# cause-specific hazard ratios
+round(sapply(cs, function(m) exp(coef(m))), 2)
+# p-values
+round(sapply(cs, function(m) summary(m)$coef[,5]), 3)
+@
+The table shows why distinguishing destinations matters: the same covariate can push in opposite directions. Women leave home earlier than men for marriage and cohabitation, but later for work and to be independent. The younger cohort has a lower hazard of leaving for marriage and work, but a higher one for cohabitation and study. Having a highly educated mother reduces the hazard of leaving for marriage and strongly increases the hazard of leaving for study. A model for ``leaving home'' tout court would average these effects.
+
+\section{Moving to a more parsimonious Cox model}
+\subsection{Merging some destinations}
+Six destinations are many, and some of them have few events (``other'' has only \Sexpr{sum(dat$cause==6)}). Can we aggregate some of them? Two destinations can be merged into a single absorbing state without losing information if
+\begin{itemize}
+\item the covariates have the same effect on both cause-specific hazards, and
+\item the two baseline hazards are proportional.
+\end{itemize}
+Both hypotheses can be tested by estimating the cause-specific models \emph{jointly}, in the \emph{stacked} (or ``duplicated'') data format proposed by \cite{Lunn1995}. In this format the data set is replicated once for each destination: if there are six destinations, each respondent appears in six rows, one for each possible reason of leaving. All the rows of a respondent have the same age at leaving (or at censoring) and the same covariates; they differ only in two variables: \verb@k@, which says to which destination the row refers, and the event indicator \verb@status@, which is equal to 1 only in the row of the destination actually experienced, and 0 in all the others. A respondent who has never left has \verb@status@ = 0 in all six rows.
+
+\Rtitle{building the stacked data set}
+<<>>=
+stack <- do.call(rbind, lapply(1:6, function(k) {
+  x <- dat; x$k <- k; x$status <- as.numeric(dat$cause==k); x }))
+stack$k <- factor(stack$k, labels=reasons)
+nrow(stack)   # 6 x number of respondents
+# the six rows of a respondent who left home for study
+id.study <- dat$id[dat$reason=="study"][1]
+stack[stack$id==id.study, c("id","age","female","cohort","k","status")]
+@
+On the stacked data, a Cox model with \verb@strata(k)@ gives each destination its own baseline hazard. If we also interact the covariates with \verb@k@, each destination has its own covariate effects, and the model is equivalent to the six separate models estimated above. If we omit the interaction, we constrain the covariate effects to be the same for the destinations considered. Comparing the two models with a likelihood ratio test we can test whether the effects are equal. Let us start with the two least frequent destinations, ``independence'' and ``other''.
+
+\subsubsection*{Check for equal effects of the covariates on the destinations to be merged}
+\Rtitle{independence and other: destination-specific vs common effects}
+<<>>=
+two <- droplevels(subset(stack, k %in% c("independence","other")))
+m.spec <- coxph(Surv(age,status) ~ strata(k) +
+                  (female+cohort+area+medu+nsib):k, data=two)
+m.comm <- coxph(Surv(age,status) ~ strata(k) +
+                  female+cohort+area+medu+nsib, data=two)
+anova(m.comm, m.spec)
+@
+The likelihood ratio test does not reject the hypothesis of equal effects.
+
+\subsubsection*{Check the proportionality of the baseline hazards}
+We replace \verb@strata(k)@ with \verb@k@ as a covariate, so that the two baseline hazards differ only by a constant, and check proportionality with the Schoenfeld residuals.
+
+\Rtitle{independence and other: proportional baseline hazards}
+<<>>=
+m.prop <- coxph(Surv(age,status) ~ k + female+cohort+area+medu+nsib, data=two)
+summary(m.prop)$coef["kother",]
+cox.zph(m.prop)
+@
+Neither hypothesis is rejected (the test on \verb@k@ is the one that matters here): leaving home for ``independence'' and for ``other'' reasons follow the same process, apart from a constant (leaving for ``other'' reasons is about \Sexpr{round(1/exp(coef(m.prop)["kother"]),0)} times less frequent), and we can merge them in a single destination.\\
+Let us examine what happens if we try to aggregate ``marriage'' and ``cohabitation'' in a single ``union'' destination, which would seem natural. Is the hypothesis of equal effects confirmed?
+
+\Rtitle{marriage and cohabitation: destination-specific vs common effects}
+<<>>=
+two <- droplevels(subset(stack, k %in% c("marriage","cohabitation")))
+m.spec <- coxph(Surv(age,status) ~ strata(k) +
+                  (female+cohort+area+medu+nsib):k, data=two)
+m.comm <- coxph(Surv(age,status) ~ strata(k) +
+                  female+cohort+area+medu+nsib, data=two)
+anova(m.comm, m.spec)
+@
+Here the hypothesis of equal effects is clearly rejected: the cohort effect has opposite signs, and living in the South strongly discourages cohabitation but not marriage. Merging the two destinations would hide the substitution of marriage with cohabitation, which emerges as one of the main changes in the transition to adulthood for this sample of young Italians.\\
+From now on we use five destinations: marriage, cohabitation, work, study and independence/other (\Sexpr{sum(dat$cause %in% 5:6)} cases).
+<<>>=
+dat$dest <- c(0,1,2,3,4,5,5)[dat$cause+1]
+dest.lab <- c("marriage","cohabitation","work","study","indep/other")
+dat$fdest <- factor(dat$dest, levels=0:5, labels=c("censored", dest.lab))
+@
+
+\subsection{Search for covariates with common effects across all destinations}
+The stacked format also allows for \emph{common parameters}: some covariates can have a destination-specific effect and others an effect common to all destinations. Looking at the table of cause-specific hazards, the effect of the number of siblings is always positive and of similar size. Let us test whether it can be the same for all five destinations.
+
+\Rtitle{five destinations: common effect of the number of siblings}
+<<>>=
+stack5 <- do.call(rbind, lapply(1:5, function(k) {
+  x <- dat; x$k <- k; x$status <- as.numeric(dat$dest==k); x }))
+stack5$k <- factor(stack5$k, labels=dest.lab)
+m.spec5 <- coxph(Surv(age,status) ~ strata(k) +
+                   (female+cohort+area+medu+nsib):k, data=stack5)
+m.comm5 <- coxph(Surv(age,status) ~ strata(k) +
+                   (female+cohort+area+medu):k + nsib, data=stack5)
+anova(m.comm5, m.spec5)
+@
+The restriction is not rejected: each additional sibling increases the hazard of leaving home by about \Sexpr{round(100*(exp(coef(m.comm5)["nsib"])-1))}\%, whatever the destination, presumably because of the competition for space and resources in larger families. The more parsimonious model estimates one parameter instead of five. Its estimates are reported below: one column of hazard ratios for each destination, with the effect of the number of siblings common to all.
+
+\Rtitle{the parsimonious model: hazard ratios by destination}
+<<>>=
+hr <- exp(coef(m.comm5))
+se <- sqrt(diag(vcov(m.comm5)))
+# split names such as "female:kmarriage" or "kwork:cohort1976-80"
+spec  <- names(hr) != "nsib"                 # destination-specific effects
+parts <- strsplit(names(hr)[spec], ":")
+is.k  <- lapply(parts, function(p) p %in% paste0("k", dest.lab))
+dst <- factor(sapply(seq_along(parts), function(i) sub("^k", "", parts[[i]][is.k[[i]]])),
+              levels=dest.lab)
+var <- sapply(seq_along(parts), function(i) parts[[i]][!is.k[[i]]])
+round(tapply(hr[spec], list(factor(var, levels=unique(var)), dst), c), 2)
+# common effect of the number of siblings, with 95% confidence interval
+round(unname(exp(coef(m.comm5)["nsib"] + c(0, -1.96, 1.96)*se["nsib"])), 3)
+@
+The other estimates are very close to those of the separate models. The same is not true for all covariates: as an exercise, try to constrain the effect of area to be common to all destinations (the restriction is strongly rejected).
+
+\section{Estimating the probability of leaving for each destination}
+Cause-specific hazards tell us about the \emph{intensity} of each transition, but not directly about the \emph{probability} of leaving home for a given reason by a given age. This is the \emph{cumulative incidence function} (CIF):
+\[
+F_k(t)=\Pr(T\le t, D=k)=\int_0^t h_k(u)\,S(u)\,du,
+\]
+where $S(u)$ is the overall survival function, i.e.\ the probability of still living with the parents at age $u$. The formula has a simple interpretation: to leave home for reason $k$ at age $u$, a young person must first be still living with the parents at that age (probability $S(u)$), and then leave for reason $k$ (hazard $h_k(u)$); the CIF sums these contributions over all ages up to $t$. Since $S(u)$ depends on \emph{all} cause-specific hazards, the CIF of a destination depends also on the hazards of the other destinations. Suppose, for example, that the hazard of leaving for study increases while the hazard of leaving for marriage stays the same: more young people leave home early for study, fewer are still at home at the ages when marriage typically occurs, and therefore the probability of leaving home for marriage decreases, even though the propensity to marry of those still at home is unchanged. Finally, at every age the CIFs of the destinations and $S(t)$ sum to one.
+
+\subsection{Estimate of probabilities at specific ages for the whole sample}
+The non-parametric estimator of the CIFs is the Aalen-Johansen estimator, which we obtain with \verb@survfit@ when the status variable is a factor.
+
+\Rtitle{Aalen-Johansen estimates of the CIFs at ages 20, 24 and 28}
+<<>>=
+aj <- survfit(Surv(age, fdest) ~ 1, data=dat)
+pst <- summary(aj, times=c(20,24,28))$pstate
+colnames(pst) <- c("at home", dest.lab)
+rownames(pst) <- c("age 20","age 24","age 28")
+round(pst, 3)
+@
+The first column is the probability of still being in the parental home, the others are the CIFs of the five destinations; each row sums to one. By age 28, \Sexpr{round(100*pst[3,2])}\% of the young people in the sample have left the parental home for marriage, \Sexpr{round(100*pst[3,5])}\% for study and \Sexpr{round(100*pst[3,1])}\% still live with their parents. Figure \ref{fig:cif} shows the CIFs stacked on top of each other: at every age the vertical distance between two curves is the probability of having left home for that destination.
+
+\Rtitle{stacked CIFs (Figure \ref{fig:cif})}
+<<label=cif,include=TRUE,fig.cap="Stacked cumulative incidence functions of leaving the parental home">>=
+P <- summary(aj, times=seq(14, 28, by=0.25))
+cum <- t(apply(P$pstate[, 6:2], 1, cumsum))      # stack the five CIFs
+cols <- c("grey70","orange","darkgreen","steelblue","firebrick")
+plot(NA, xlim=c(14,28), ylim=c(0,1), xlab="Age", ylab="Probability")
+for (j in 5:1) polygon(c(P$time, rev(P$time)), c(cum[,j], rep(0,length(P$time))),
+                       col=cols[j], border=NA)
+legend("topleft", legend=dest.lab, fill=rev(cols), bty="n")  # top band first
+@
+
+\subsubsection*{Note: a common mistake}
+A common mistake is to estimate the probability of leaving for a given reason as one minus the Kaplan-Meier estimator, treating the other destinations as censored. In the case of marriage, for example, this estimates the probability of leaving home for marriage in a hypothetical world where the other destinations do not exist (nobody leaves for study, work, \dots), and therefore overestimates the CIF.
+
+\Rtitle{one minus Kaplan-Meier vs CIF for marriage}
+<<>>=
+km <- survfit(Surv(age, dest==1) ~ 1, data=dat)
+cbind(age = c(24,26,28),
+      one_minus_KM = 1 - summary(km, times=c(24,26,28))$surv,
+      CIF = summary(aj, times=c(24,26,28))$pstate[,2])
+@
+
+\subsection{Estimate of probabilities at specific ages by groups}
+The \verb@cmprsk@ package estimates the CIFs by group and computes Gray's test for the equality of the CIFs across groups.
+
+\Rtitle{CIFs by cohort and Gray's test}
+<<>>=
+library(cmprsk)
+ci <- cuminc(dat$age, dat$dest, dat$cohort, cencode=0)
+# Gray's test: one row for each destination
+data.frame(destination = dest.lab, statistic = round(ci$Tests[,"stat"], 2),
+           p.value = round(ci$Tests[,"pv"], 4))
+# CIFs at ages 22 and 25 (rows: cohort and destination)
+ci.t <- timepoints(ci, c(22,25))$est
+rownames(ci.t) <- paste(rep(levels(dat$cohort), 5), rep(dest.lab, each=2))
+round(ci.t, 3)
+@
+<<label=cifcoh,include=TRUE,fig.height=6,fig.cap="Cumulative incidence functions by cohort">>=
+par(mfrow=c(2,3))
+for (k in 1:5) {
+  plot(ci[[paste("1966-70",k)]]$time, ci[[paste("1966-70",k)]]$est, type="s",
+       xlim=c(14,28), ylim=c(0,0.4), xlab="Age", ylab="CIF", main=dest.lab[k])
+  lines(ci[[paste("1976-80",k)]]$time, ci[[paste("1976-80",k)]]$est,
+        type="s", col="red")
+}
+plot.new(); legend("center", c("1966-70","1976-80"), col=c("black","red"),
+                   lty=1, bty="n")
+@
+Gray's test (column \verb@p.value@) rejects the equality of the CIFs of the two cohorts for marriage, work and study (Figure \ref{fig:cifcoh}), but not for cohabitation ($p=\Sexpr{round(ci$Tests[2,"pv"],3)}$) and independence/other ($p=\Sexpr{round(ci$Tests[5,"pv"],3)}$). With respect to the older cohort, in the younger cohort the probability of having left home for marriage by age 25 is lower (\Sexpr{round(100*ci.t["1976-80 marriage","25"])}\% instead of \Sexpr{round(100*ci.t["1966-70 marriage","25"])}\%), while the probability of having left for study is about twice as high (\Sexpr{round(100*ci.t["1976-80 study","25"])}\% instead of \Sexpr{round(100*ci.t["1966-70 study","25"])}\%).\\
+For cohabitation the difference between the cohorts is not significant at 5\%, although the cause-specific hazard of cohabitation was much higher in the younger cohort (hazard ratio \Sexpr{round(exp(coef(cs$cohabitation)["cohort1976-80"]),2)}, Section 2): the CIF is a probability, and its level depends also on how many people are still at risk, which in turn depends on the other destinations.
+
+\subsection{An alternative way to estimate the CIF: the subdistribution hazard}
+The cause-specific Cox model describes the effect of covariates on the hazards, but, as we have just seen, the effect of a covariate on the probability of a given destination depends on its effect on all the hazards. \cite{Fine1999} proposed to model the CIF directly, through the \emph{subdistribution hazard}
+\[
+\bar h_k(t)=\lim_{\Delta t\to 0}\frac{\Pr(t\le T<t+\Delta t, D=k\mid T\ge t \ \text{or}\ (T<t, D\ne k))}{\Delta t},
+\]
+in which those who experienced a competing event stay in the risk set (although they can no longer experience event $k$). A proportional hazards model for $\bar h_k(t)$, $\bar h_k(t\mid x)=\bar h_{k0}(t)\exp(x'\beta)$, is equivalent to the model
+\[
+F_k(t\mid x)=1-\exp\left\{-\bar H_{k0}(t)\,e^{x'\beta}\right\},
+\]
+where $\bar H_{k0}(t)$ is the cumulative baseline subdistribution hazard. Therefore, a positive coefficient $\beta_j$ means that a higher value of the covariate $x_j$ corresponds to a higher CIF at all ages, and $\exp(\beta_j)$ is the \emph{subdistribution hazard ratio} (SHR).\\
+The estimation requires a little trick, because the respondents who left home for another reason must remain in the risk set after their event. The function \verb@finegray@ of the \verb@survival@ package builds an expanded data set in which these respondents are kept at risk after their competing event, with a weight that decreases with time (it is the probability of not being censored, which accounts for the fact that we would not have observed them after their censoring time). The model is then estimated with an ordinary Cox model on the expanded data, using these weights.
+
+Let us start with cohabitation.
+
+\Rtitle{Fine and Gray model for cohabitation}
+<<>>=
+fg.dat <- finegray(Surv(age, fdest) ~ female+cohort+area+medu+nsib,
+                   data=dat, etype="cohabitation")
+fg.coh <- coxph(Surv(fgstart, fgstop, fgstatus) ~ female+cohort+area+medu+nsib,
+                weights=fgwt, data=fg.dat)
+summary(fg.coh)
+@
+The same estimates are obtained with the function \verb@crr@ of the \verb@cmprsk@ package:
+
+\Rtitle{Fine and Gray model for cohabitation with crr}
+<<>>=
+X <- model.matrix(~ female+cohort+area+medu+nsib, data=dat)[,-1]
+crr.coh <- crr(dat$age, dat$dest, X, failcode=2, cencode=0)
+round(exp(crr.coh$coef), 3)
+@
+For marriage we can do the same.
+
+\Rtitle{Fine and Gray model for marriage}
+<<>>=
+fg.dat <- finegray(Surv(age, fdest) ~ female+cohort+area+medu+nsib,
+                   data=dat, etype="marriage")
+fg.mar <- coxph(Surv(fgstart, fgstop, fgstatus) ~ female+cohort+area+medu+nsib,
+                weights=fgwt, data=fg.dat)
+summary(fg.mar)
+@
+The same estimates are obtained with the function \verb@crr@ of the \verb@cmprsk@ package:
+
+\Rtitle{Fine and Gray model for marriage with crr}
+<<>>=
+crr.mar <- crr(dat$age, dat$dest, X, failcode=1, cencode=0)
+round(exp(crr.mar$coef), 3)
+@
+
+\subsection{Evaluating differences between CSHR and SHR}
+The two models answer different questions. The cause-specific model is the right tool to study the \emph{mechanisms} (``does the propensity to leave home to cohabit increase across cohorts?''); the Fine and Gray model describes the \emph{probabilities} (``is it more likely that a young person leaves home to cohabit?''). It is instructive to compare the cause-specific hazard ratios (CSHR) with the subdistribution hazard ratios (SHR). Let us consider for example the destinations marriage and cohabitation.
+
+\Rtitle{CSHR and SHR for marriage and cohabitation}
+<<>>=
+fg.dat1 <- finegray(Surv(age, fdest) ~ female+cohort+area+medu+nsib,
+                    data=dat, etype="marriage")
+fg.mar <- coxph(Surv(fgstart, fgstop, fgstatus) ~ female+cohort+area+medu+nsib,
+                weights=fgwt, data=fg.dat1)
+round(cbind(CSHR.marriage = exp(coef(cs$marriage)),
+            SHR.marriage  = exp(coef(fg.mar)),
+            CSHR.cohab    = exp(coef(cs$cohabitation)),
+            SHR.cohab     = exp(coef(fg.coh))), 2)
+@
+For the younger cohort, the cause-specific hazard of cohabitation is \Sexpr{round(exp(coef(cs$cohabitation)["cohort1976-80"]),2)} times that of the older one, but the subdistribution hazard ratio is only \Sexpr{round(exp(coef(fg.coh)["cohort1976-80"]),2)} (and not significant). The younger cohort is more likely to leave home to cohabit \emph{given that they are still living with their parents}, but they also leave more often for study, which removes them from the risk of leaving to cohabit: the net effect on the probability of having left home to cohabit is smaller. For marriage the two measures go in the same direction, but the SHR of the younger cohort (\Sexpr{round(exp(coef(fg.mar)["cohort1976-80"]),2)}) is further from one than the CSHR (\Sexpr{round(exp(coef(cs$marriage)["cohort1976-80"]),2)}): the lower propensity to marry is reinforced by the higher frequency of exits for study. In general, the SHR of a covariate can even have the opposite sign of its CSHR, and the SHR of one destination cannot be interpreted without looking at the others. Notice also that, unlike the cause-specific hazards, the Fine and Gray models of the different destinations are estimated separately and are not mutually consistent: nothing guarantees that the predicted CIFs sum to less than one.\\
+Figure \ref{fig:fgpred} shows the CIFs of leaving home for cohabitation and for marriage predicted by the two Fine and Gray models for a woman living in the North, with a low-educated mother and one sibling, in the two cohorts.
+
+\Rtitle{predicted CIFs from the Fine and Gray models (Figure \ref{fig:fgpred})}
+<<label=fgpred,include=TRUE,fig.width=9,fig.height=4.2,out.width="\\textwidth",fig.cap="Predicted CIFs of leaving home for cohabitation and for marriage (Fine and Gray models): woman, North, low-educated mother, one sibling">>=
+nd <- data.frame(female=1, cohort=c("1966-70","1976-80"), area="North",
+                 medu="low", nsib=1)
+pr.coh <- survfit(fg.coh, newdata=nd)
+pr.mar <- survfit(fg.mar, newdata=nd)
+par(mfrow=c(1,2))
+plot(pr.coh, fun="event", col=c("black","red"), xlim=c(14,28), ylim=c(0,0.6),
+     xlab="Age", ylab="CIF", main="Cohabitation")
+legend("topleft", c("1966-70","1976-80"), col=c("black","red"), lty=1, bty="n")
+plot(pr.mar, fun="event", col=c("black","red"), xlim=c(14,28), ylim=c(0,0.6),
+     xlab="Age", ylab="CIF", main="Marriage")
+cif28 <- rbind(cohabitation = 1 - summary(pr.coh, times=28)$surv,
+               marriage     = 1 - summary(pr.mar, times=28)$surv)
+@
+For this profile, the predicted probability of having left home to cohabit by age 28 is small in both cohorts (\Sexpr{round(100*cif28[1,1],1)}\% in the older and \Sexpr{round(100*cif28[1,2],1)}\% in the younger one), while the probability of having left home for marriage drops from \Sexpr{round(100*cif28[2,1])}\% to \Sexpr{round(100*cif28[2,2])}\%. Even in the younger cohort, leaving home to marry remains much more likely than leaving to cohabit: the growth of cohabitation is far from compensating the decline of marriage.\\
+Finally, the Fine and Gray model relies on the proportionality of the subdistribution hazards, which can be checked with the usual Schoenfeld residuals.
+
+\Rtitle{proportionality of the subdistribution hazards for cohabitation and marriage}
+<<>>=
+cox.zph(fg.coh)
+cox.zph(fg.mar)
+@
+For cohabitation proportionality is not rejected. For marriage, instead, it is clearly rejected for cohort and sex (and globally): the subdistribution hazard ratio of the younger cohort is not constant over age, and the value \Sexpr{round(exp(coef(fg.mar)["cohort1976-80"]),2)} estimated above is a sort of average of an effect that changes between ages 14 and 28. Figure \ref{fig:zphmar} shows that the cohort effect is positive before age 22 and becomes strongly negative afterwards, at the ages when most marriages take place: the decline of marriage in the younger cohort concerns the central ages of marriage, not the youngest ones. The results of the Fine and Gray model for marriage should therefore be taken as a first approximation.
+
+<<label=zphmar,include=TRUE,fig.cap="Scaled Schoenfeld residuals for the cohort effect in the Fine and Gray model for marriage">>=
+plot(cox.zph(fg.mar)[2], resid=FALSE, xlab="Age")
+abline(h=coef(fg.mar)["cohort1976-80"], lty=2, col="red")  # constant SHR
+abline(h=0, lty=3)
+@
+
+\textbf{Exercise: (1) Using the stacked data, test whether ``work'' and ``independence/other'' could also be aggregated, and discuss whether the aggregation would make sense substantively. (2) Estimate the Fine and Gray model for leaving home for study and compare its SHRs with the cause-specific hazard ratios: which covariates change more, and why? (3) The effect of cohort on the subdistribution hazard of marriage is not proportional: model it with \texttt{tt()} or by splitting the age axis (e.g.\ before and after age 24), and interpret the two estimated SHRs.}
+
+\appendix
+\section*{Appendix: the data set}
+\addcontentsline{toc}{section}{Appendix: the data set}
+The file \verb@data/processed/idea_leaving_home_clean.rds@ is derived from the full IDEA Giovani data set (\verb@data/raw/IDEA_TOT.csv@) by the script \verb@analysis/01-idea-data/01-import.R@, using the function \verb@build_idea_leaving_home()@ defined in \verb@R/clean_data.R@. The function reconstructs the age at leaving home from the answers to the questionnaire (year and month of first leaving or, if the date was not remembered, age at first leaving) and applies the sample selection described in Section 1:
+\begin{itemize}
+\item 3,083 respondents in the survey; 15 dropped because of missing reason or date of leaving, or a date of leaving not before the interview;
+\item 34 dropped because they report having left home before age 14;
+\item 118 dropped because of missing mother's education or number of siblings;
+\item 543 respondents censored at age 28 (administrative censoring): 382 who left home after age 28 and 161 who were still living with their parents at that age; all of them but one belong to the older cohort.
+\end{itemize}
+The final data set contains 2,916 rows (one for each respondent) and 9 variables:
+\begin{center}
+\begin{tabular}{lp{11cm}}
+\hline
+Variable & Description \\
+\hline
+\verb@id@ & respondent identifier \\
+\verb@age@ & age (in years) at first leaving the parental home, or at censoring (interview or age 28) \\
+\verb@cause@ & reason for leaving: 0 = censored (not left by the interview or by age 28), 1 = marriage, 2 = cohabitation, 3 = work, 4 = study, 5 = to be independent, 6 = other \\
+\verb@reason@ & same as \verb@cause@, with labels \\
+\verb@female@ & 1 = female, 0 = male \\
+\verb@cohort@ & birth cohort: 1966-70, 1976-80 \\
+\verb@area@ & area of residence at the interview: North, Centre, South (including the islands) \\
+\verb@medu@ & mother's education: low (lower secondary or less), medium (upper secondary), high (university) \\
+\verb@nsib@ & number of siblings (top-coded at 4) \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Fine1999} Fine, J.P. and Gray, R.J. (1999). A proportional hazards model for the subdistribution of a competing risk. \emph{Journal of the American Statistical Association}, 94(446), 496--509.
+\bibitem{Lunn1995} Lunn, M. and McNeil, D. (1995). Applying Cox regression to competing risks. \emph{Biometrics}, 51(2), 524--532.
+\bibitem{Mazzuco2006} Mazzuco, S., Mencarini, L. and Rettaroli, R. (2006). Similarities and differences between two cohorts of young adults in Italy: Results of a CATI survey on transition to adulthood. \emph{Demographic Research}, 15(5), 105--146. \url{https://www.demographic-research.org/articles/volume/15/5}
+\bibitem{Putter2007} Putter, H., Fiocco, M. and Geskus, R.B. (2007). Tutorial in biostatistics: competing risks and multi-state models. \emph{Statistics in Medicine}, 26(11), 2389--2430.
+\end{thebibliography}
+\end{document}
