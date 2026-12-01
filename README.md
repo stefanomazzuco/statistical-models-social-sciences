@@ -9,14 +9,21 @@ statistical-models-social-sciences/
 ├── data/
 │   ├── raw/                         original data files (never modified)
 │   │   ├── divorce_NLSY.csv
-│   │   └── IDEA_TOT.csv
+│   │   ├── IDEA_TOT.csv
+│   │   ├── WinterOlympics.csv
+│   │   └── zenica_penalties.csv
 │   ├── processed/                   clean data sets, created by analysis/*/01-import.R
 │   │   ├── nlsy_divorce_clean.rds
 │   │   ├── idea_jobs_clean.rds
-│   │   └── idea_leaving_home_clean.rds
-│   ├── codebooks/                   questionnaires and variable descriptions
+│   │   ├── idea_leaving_home_clean.rds
+│   │   ├── olympics_first_gold_clean.rds
+│   │   ├── olympics_spells_clean.rds
+│   │   └── zenica_penalties_clean.rds
+│   ├── codebooks/                   variable descriptions
 │   │   ├── NLSY_divorce_codebook.md / .csv
-│   │   └── IDEA_TOT_codebook.md / .csv
+│   │   ├── IDEA_TOT_codebook.md / .csv
+│   │   ├── WinterOlympics_codebook.md / .csv
+│   │   └── zenica_penalties_codebook.md
 │   └── README.md                    overview of the data and of the processed variables
 │
 ├── R/                               shared functions
@@ -37,9 +44,26 @@ statistical-models-social-sciences/
 │   ├── 04-idea-jobs-cox/            IDEA: job episodes, Cox model (Lab 2)
 │   │   ├── 01-modelli.R
 │   │   └── 02-grafici.R
-│   └── 05-idea-leaving-home/        IDEA: leaving home, competing risks (Lab 3)
-│       ├── 01-modelli.R
-│       └── 02-grafici.R
+│   ├── 05-idea-leaving-home/        IDEA: leaving home, competing risks (Lab 3)
+│   │   ├── 01-modelli.R
+│   │   └── 02-grafici.R
+│   ├── 06-olympics-data/            Winter Olympics: data preparation (+ README)
+│   │   └── 01-import.R
+│   ├── 07-olympics-km/              Winter Olympics: Kaplan-Meier, discrete hazard (+ README)
+│   │   ├── 01-descrittive.R
+│   │   └── 02-grafici.R
+│   ├── 08-olympics-discrete-time/   Winter Olympics: discrete-time logit/cloglog (+ README)
+│   │   ├── 01-modelli.R
+│   │   └── 02-grafici.R
+│   ├── 09-olympics-frailty/         Winter Olympics: nation frailty, glmer (+ README)
+│   │   ├── 01-modelli.R
+│   │   └── 02-grafici.R
+│   ├── 10-zenica-data/              Zenica penalties: data (+ README)
+│   │   └── 01-import.R
+│   ├── 11-zenica-james-stein/       Zenica penalties: James-Stein estimator, simulation (+ README)
+│   ├── 12-zenica-mixed-model/       Zenica penalties: hierarchical / logistic mixed model (+ README)
+│   └── 13-zenica-bayes/             Zenica penalties: Bayesian Beta-binomial model (+ README)
+│                                    (each with 01-modelli.R and 02-grafici.R)
 │
 ├── output/
 │   ├── figures/                     created by analysis/*/02-grafici.R
@@ -57,6 +81,8 @@ statistical-models-social-sciences/
 | Data set | Raw file | Codebook | Processed files | Source |
 |----------|----------|----------|-----------------|--------|
 | NLSY79 marriage durations | `divorce_NLSY.csv` | [codebook](data/codebooks/NLSY_divorce_codebook.md) | `nlsy_divorce_clean.rds` | National Longitudinal Survey of Youth 1979, U.S. Bureau of Labor Statistics |
+| Winter Olympics 1968-2014 | `WinterOlympics.csv` | [codebook](data/codebooks/WinterOlympics_codebook.md) | `olympics_first_gold_clean.rds`, `olympics_spells_clean.rds` | "120 years of Olympic history" (sports-reference.com), [Kaggle](https://www.kaggle.com/heesoo37/120-years-of-olympic-history-athletes-and-results) |
+| Zenica penalty takers (2026) | `zenica_penalties.csv` | [codebook](data/codebooks/zenica_penalties_codebook.md) | `zenica_penalties_clean.rds` | Career records collected from Transfermarkt, FBref, FootyStats, Goal.com, Datasport, 7M Sports |
 | IDEA Giovani (2004) | `IDEA_TOT.csv` | [codebook](data/codebooks/IDEA_TOT_codebook.md) | `idea_jobs_clean.rds`, `idea_leaving_home_clean.rds` | Mazzuco, Mencarini and Rettaroli (2006), *Demographic Research* 15(5), [link](https://www.demographic-research.org/articles/volume/15/5) |
 
 The variables of the processed data sets are described in [`data/README.md`](data/README.md).
@@ -67,7 +93,7 @@ Open `statistical-models-social-sciences.Rproj` in RStudio: all scripts in
 `analysis/` use paths relative to the project root.
 
 ```r
-install.packages(c("knitr", "survival", "ggplot2", "cmprsk", "RColorBrewer"))
+install.packages(c("knitr", "survival", "ggplot2", "cmprsk", "RColorBrewer", "lme4"))
 
 source("analysis/01-nlsy-data/01-import.R")        # raw -> processed
 source("analysis/01-nlsy-data/02-descrittive.R")
@@ -80,6 +106,18 @@ source("analysis/04-idea-jobs-cox/01-modelli.R")
 source("analysis/04-idea-jobs-cox/02-grafici.R")
 source("analysis/05-idea-leaving-home/01-modelli.R")
 source("analysis/05-idea-leaving-home/02-grafici.R")
+source("analysis/06-olympics-data/01-import.R")
+source("analysis/07-olympics-km/01-descrittive.R")
+source("analysis/07-olympics-km/02-grafici.R")
+source("analysis/08-olympics-discrete-time/01-modelli.R")
+source("analysis/08-olympics-discrete-time/02-grafici.R")
+source("analysis/09-olympics-frailty/01-modelli.R")
+source("analysis/09-olympics-frailty/02-grafici.R")
+source("analysis/10-zenica-data/01-import.R")
+for (d in c("11-zenica-james-stein", "12-zenica-mixed-model", "13-zenica-bayes")) {
+  source(file.path("analysis", d, "01-modelli.R"))
+  source(file.path("analysis", d, "02-grafici.R"))
+}
 ```
 
 The handouts in `manuscript/` are compiled from that folder (RStudio does
@@ -91,9 +129,11 @@ Lab 1 and Lab 2 read the raw files; Lab 3 reads
 ## Adding a new data set
 
 1. Put the original file in `data/raw/` (do not edit it afterwards) and its
-   questionnaire/codebook in `data/codebooks/`; add a section to `data/README.md`.
+   codebook in `data/codebooks/`; add a section to `data/README.md`.
 2. Add a section with its cleaning functions to `R/clean_data.R`.
-3. Create the next numbered chapter, e.g. `analysis/06-<data>-data/01-import.R` (chapters are numbered in the order of the book),
+3. Create the next numbered chapter, e.g. `analysis/14-<data>-data/01-import.R` (chapters are numbered in the order of the book),
    saving the clean data as `data/processed/<data>_*_clean.rds`.
 4. Use a `<data>_` prefix for files in `output/figures` and `output/tables`.
+   When the text of an application is in the book, a short `README.md` in the
+   analysis folder explaining the code is enough (as for the Winter Olympics and Zenica).
 5. Put the handout in `manuscript/` and list it in `manuscript/book.qmd`.

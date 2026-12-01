@@ -124,7 +124,7 @@ As can be seen from Figure \ref{fig:loglog}, the cohorts 1961-62 and 1963-64 are
 
 \begin{thebibliography}{9}
 % TODO: complete the reference used in the book
-\bibitem{Mazzuco2009} Mazzuco, S. (2009). Another look into the effect of premarital cohabitation on duration of marriage: an approach based on matching. \emph{Journal of the Royal Statistical Society, Series A}, 172(1), 255--273. 
+\bibitem{Mazzuco2009} Mazzuco, S. (2009). [Reference to be completed: analysis of marriage durations with NLSY data.]
 \bibitem{PetoPeto1972} Peto, R. and Peto, J. (1972). Asymptotically efficient rank invariant test procedures. \emph{Journal of the Royal Statistical Society, Series A}, 135(2), 185--207.
 \end{thebibliography}
 \end{document}

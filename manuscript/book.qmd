@@ -23,4 +23,26 @@ self-contained knitr (`.Rnw`) document that reads the data from
 | [Lab 2](Lab2-IDEA-jobs-knitr.pdf) | Work histories: Cox model, Schoenfeld and martingale residuals, stratification | `data/raw/IDEA_TOT.csv` | `analysis/04-idea-jobs-cox/` |
 | [Lab 3](Lab3-IDEA-competing-risks-knitr.pdf) | Leaving the parental home: cause-specific hazards, stacked data, CIFs, Gray's test, Fine and Gray model | `data/processed/idea_leaving_home_clean.rds` | `analysis/05-idea-leaving-home/` |
 
+## Winter Olympics 1968-2014
+
+No handout: the text is in the book. The code, with a short explanation in
+each folder's `README.md`, is in `analysis/`.
+
+| Application | Topic | Analysis scripts |
+|-------------|-------|------------------|
+| Descriptive analysis | Kaplan-Meier with left truncation, discrete-time hazard by sex | `analysis/07-olympics-km/` |
+| Regression | Discrete-time logit and cloglog models on person-period data | `analysis/08-olympics-discrete-time/` |
+| Frailty | Logistic model with a shared frailty at the nation level (`glmer`) | `analysis/09-olympics-frailty/` |
+
+## Zenica penalty takers (2026)
+
+No handout: the text is in the book. The code, with a short explanation in
+each folder's `README.md`, is in `analysis/`.
+
+| Application | Topic | Analysis scripts |
+|-------------|-------|------------------|
+| James-Stein | Shrinkage towards the team average; simulation of bias, variance and MSE | `analysis/11-zenica-james-stein/` |
+| Mixed model | Player-specific shrinkage factors; logistic random-intercept model | `analysis/12-zenica-mixed-model/` |
+| Bayes | Beta-binomial model with a prior elicited from (invented) training ratings | `analysis/13-zenica-bayes/` |
+
 <!-- Add a section for each new data set / group of labs. -->

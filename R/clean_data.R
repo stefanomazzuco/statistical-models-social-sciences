@@ -196,3 +196,91 @@ build_nlsy_divorce <- function(file = "data/raw/divorce_NLSY.csv") {
              (!is.na(d$tchild2) & d$tchild2 < d$MARDUR)
   d
 }
+
+## ---------------------------------------------------------------------------
+## Winter Olympics 1968-2014 (WinterOlympics.csv)
+## ---------------------------------------------------------------------------
+
+## Person-period data for the time to the first gold medal in an event.
+## Spell = athlete (ID) x event; period = Olympic appearance in that event.
+## Appearances after the first gold are dropped (no longer at risk).
+## fix.1984 = TRUE codes Yugoslavia (YUG) as the host of Sarajevo 1984
+## (the raw file uses BIH, so no athlete is "at home" in 1984).
+build_olympics_first_gold <- function(file = "data/raw/WinterOlympics.csv",
+                                      fix.1984 = TRUE) {
+  d <- read.csv(file, header = TRUE)
+  d <- d[!is.na(d$ID), ]                         # 105 empty rows
+  if (fix.1984) d$Nation[d$Year == 1984] <- "YUG"
+  d$AtHome <- as.integer(d$NOC == d$Nation)
+
+  ## spell identifier: ID x event (Name x Event merges 7 pairs of namesakes)
+  d$spell <- paste(d$ID, d$Event, sep = ":")
+  d <- d[order(d$spell, d$Year), ]
+  ## period = appearance number in the event. It is taken from the raw file,
+  ## where it was computed on all the Games since 1924: spells whose first
+  ## observed appearance is > 1 started before 1968 (left truncation)
+  d$period <- d$appearances
+  ## the raw counts merge namesakes (e.g. the two short-track skaters named
+  ## Yang Yang): where the numbers of a spell are not consecutive, renumber
+  ## the appearances 1, 2, ... (these athletes all started after 1968)
+  bad <- ave(d$period, d$spell, FUN = function(p)
+    any(diff(p) != 1)) == 1
+  d$period[bad] <- ave(d$Year[bad], d$spell[bad], FUN = seq_along)
+  d$entry <- ave(d$period, d$spell, FUN = min)   # first observed appearance
+  d$gold <- as.integer(!is.na(d$Medal) & d$Medal == "Gold")
+
+  ## drop appearances after the first gold medal
+  prevgold <- ave(d$gold, d$spell, FUN = function(x) cumsum(x) - x)
+  d <- d[prevgold == 0, ]
+
+  d$female <- as.integer(d$Sex == "F")
+  d$age10  <- (d$Age - 25) / 10                  # age centred at 25, in decades
+  d$app    <- factor(pmin(d$period, 4), levels = 1:4,
+                     labels = c("1", "2", "3", "4+"))
+  rownames(d) <- NULL
+  d[, c("spell", "ID", "Name", "Sex", "female", "Age", "age10", "NOC", "Team",
+        "Year", "City", "Sport", "Event", "Medal", "AtHome", "entry", "period",
+        "app", "gold")]
+}
+
+## One row per spell (for Kaplan-Meier): first observed appearance (entry),
+## last observed appearance (period) and event indicator
+olympics_spells <- function(pp) {
+  last <- !duplicated(pp$spell, fromLast = TRUE)
+  s <- pp[last, c("spell", "ID", "Sex", "female", "NOC", "Sport", "Event",
+                  "entry", "period", "gold")]
+  rownames(s) <- NULL
+  s
+}
+
+## ---------------------------------------------------------------------------
+## Italy's penalty takers at Zenica, 2026 (zenica_penalties.csv)
+## ---------------------------------------------------------------------------
+
+## Career penalty records before the match, with the observed proportion
+## scored (MLE, undefined for players without penalties)
+build_zenica <- function(file = "data/raw/zenica_penalties.csv") {
+  Z <- read.csv(file, header = TRUE, stringsAsFactors = FALSE)
+  stopifnot(all(Z$taken == Z$scored + Z$missed))
+  Z$status <- factor(Z$status, levels = c("on the pitch", "substituted", "sent off"))
+  Z$has_data <- Z$taken > 0
+  Z$mle <- ifelse(Z$has_data, Z$scored / Z$taken, NA)
+  Z
+}
+
+## James-Stein estimates of binomial proportions with unequal n (normal
+## approximation, standardised scale), shrinking towards the pooled
+## proportion; players without data receive the pooled proportion.
+## Returns the estimates with the attributes p.team, S and c.
+james_stein_prop <- function(y, n) {
+  ok <- n > 0
+  k <- sum(ok)
+  p <- y[ok] / n[ok]
+  p.team <- sum(y[ok]) / sum(n[ok])              # target: pooled proportion
+  sigma2 <- p.team * (1 - p.team) / n[ok]         # variance of each MLE
+  S <- sum((p - p.team)^2 / sigma2)
+  c <- if (S > 0) max(0, 1 - (k - 3) / S) else 0  # positive-part shrinkage
+  est <- rep(p.team, length(n))
+  est[ok] <- p.team + c * (p - p.team)
+  structure(est, p.team = p.team, S = S, c = c)
+}
