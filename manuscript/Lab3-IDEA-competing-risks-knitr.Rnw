@@ -372,7 +372,7 @@ abline(h=0, lty=3)
 \appendix
 \section*{Appendix: the data set}
 \addcontentsline{toc}{section}{Appendix: the data set}
-The file \verb@data/processed/idea_leaving_home_clean.rds@ is derived from the full IDEA Giovani data set (\verb@data/raw/IDEA_TOT.csv@) by the script \verb@analysis/01-idea-data/01-import.R@, using the function \verb@build_idea_leaving_home()@ defined in \verb@R/clean_data.R@. The function reconstructs the age at leaving home from the answers to the questionnaire (year and month of first leaving or, if the date was not remembered, age at first leaving) and applies the sample selection described in Section 1:
+The file \verb@data/processed/idea_leaving_home_clean.rds@ is derived from the full IDEA Giovani data set (\verb@data/raw/IDEA_TOT.csv@) by the script \verb@analysis/03-idea-data/01-import.R@, using the function \verb@build_idea_leaving_home()@ defined in \verb@R/clean_data.R@. The function reconstructs the age at leaving home from the answers to the questionnaire (year and month of first leaving or, if the date was not remembered, age at first leaving) and applies the sample selection described in Section 1:
 \begin{itemize}
 \item 3,083 respondents in the survey; 15 dropped because of missing reason or date of leaving, or a date of leaving not before the interview;
 \item 34 dropped because they report having left home before age 14;

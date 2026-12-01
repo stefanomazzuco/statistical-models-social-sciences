@@ -1,0 +1,36 @@
+variable,description,values,description_name,status
+ID,Individual identifier; the same individual appears twice if remarried,1-3296,ID,Doc
+numint,Number of intervals in the children's timing (time1-time3): number of children born after the marriage + 1,"1, 2, 3",,Inferred
+BIRTHYY,Year of birth (two digits),57-64,coorte,Doc
+FEMALE,Sex,"1 female, 0 male",,Inferred
+BLACK,Black,"1 yes, 0 no (reference: non-Black non-Hispanic)",,Inferred
+HISPANIC,Hispanic,"1 yes, 0 no",,Inferred
+R0006500,Highest grade completed by the mother (original NLSY79 reference number),0-20 years; −99 missing (152),,Inferred
+MOTH_EDU,Mother's education,"1 high (R0006500 ≥ 13), 0 low (≤ 12 or missing)",istrMadre,Doc
+FATH_EDU,Father's education,"1 high, 0 low",,Inferred
+CATHOLIC,Catholic (reference: no religion),"1 yes, 0 no",CATHOLIC,Doc
+PROTEST,Protestant (reference: no religion),"1 yes, 0 no",PROTEST,Doc
+OTH_REL,Other religion (reference: no religion),"1 yes, 0 no",OTH_REL,Doc
+INTACT,Lived with both parents (intact family) at age 14,"1 yes, 0 no",,Inferred
+R0216701,Highest grade completed by the respondent in 1979 (original NLSY79 reference number),0-16 years,,Inferred
+ENROLLED,Enrolled in school (1979),"1 yes, 0 no",,Inferred
+RURAL,Lived in a rural area (at age 14),"1 yes, 0 no",,Inferred
+POVERTY,Family in poverty (1979),"1 yes, 0 no; −99 missing (212)",,Inferred
+PRESEX,Premarital sex indicator,"1 yes, 0 no",,Inferred
+COHA,Premarital cohabitation,"1 yes, 0 no",convivenza,Doc
+COHADUR,Duration of premarital cohabitation (years); 0 if no cohabitation,0-13.4,,Inferred
+AGEMAR,Age at marriage (years and decimals),"14.8-53.3; 39 impossible values 82-23,483",etamat,Doc
+AGE_DIFF,Age difference between the spouses (years),−64.2-34.8; corrupted in the same 39 rows as AGEMAR,,Inferred
+MAR2,Marriage of order higher than the first,"1 yes, 0 no",secmatr,Doc
+SIBLINGS,Number of siblings,0-16,numfrat,Doc
+PRECHLD,Had a child before the marriage,"1 yes, 0 no",,Inferred
+PRECHLC,"Premarital child, second indicator (almost always with PRECHLD = 1; possibly a child with the same partner)","1 yes, 0 no",,Inferred
+HEA_LIM,Health limitations,"1 yes, 0 no",,Inferred
+CENSOR,Censoring indicator of the marriage,"0 ended (separation/divorce), 1 censored",CENSOR,Doc
+MARDUR,Marriage duration (years and decimals),0.46-22.6,durmat,Doc
+time1,"End of the interval with 0 children, years since marriage: birth of the first child if numint ≥ 2, otherwise end of observation",0-29.7,timec1,Doc (restructured)
+numkid1,Number of children in the first interval,always 0,,Inferred
+time2,"End of the interval with 1 child: birth of the second child if numint = 3, otherwise end of observation",−99 if numint = 1,timec2,Doc (restructured)
+numkid2,Number of children in the second interval,1; −99 if numint = 1,,Inferred
+time3,End of the interval with 2 children (end of observation),−99 if numint < 3,,Inferred
+numkid3,Number of children in the third interval,2; −99 if numint < 3,,Inferred

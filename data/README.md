@@ -9,7 +9,26 @@ data/
 
 | Data set | Raw file | Codebook | Processed files |
 |----------|----------|----------|-----------------|
+| NLSY79 marriage durations | `raw/divorce_NLSY.csv` | [`codebooks/NLSY_divorce_codebook.md`](codebooks/NLSY_divorce_codebook.md) (also [`.csv`](codebooks/NLSY_divorce_codebook.csv)) | `processed/nlsy_divorce_clean.rds` |
 | IDEA Giovani (2004) | `raw/IDEA_TOT.csv` | [`codebooks/IDEA_TOT_codebook.md`](codebooks/IDEA_TOT_codebook.md) (also [`.csv`](codebooks/IDEA_TOT_codebook.csv)); original questionnaire [`codebooks/IDEA_questionnaire_it.pdf`](codebooks/IDEA_questionnaire_it.pdf) | `processed/idea_jobs_clean.rds`, `processed/idea_leaving_home_clean.rds` |
+
+---
+
+## NLSY79: marriage durations
+
+One row per marriage (3,375 marriages of 3,200 individuals born in 1957-64)
+from the US National Longitudinal Survey of Youth 1979, with marriage
+duration, censoring indicator, characteristics of the individual and of the
+marriage, and the timing of the first two children. Used in Lab 1.
+
+- **Raw data:** `raw/divorce_NLSY.csv`, 35 variables; see the
+  [codebook](codebooks/NLSY_divorce_codebook.md), which also lists the known
+  data problems (impossible ages at marriage, children's timing extending
+  beyond the end of the marriage).
+- **Processed data:** `processed/nlsy_divorce_clean.rds`, created by
+  `analysis/01-nlsy-data/01-import.R` with `build_nlsy_divorce()`: raw
+  variables plus `event`, `BIRTY2`, `tchild1`, `tchild2`, `nkids`, with −99
+  and impossible values set to `NA` (details in the codebook).
 
 ---
 
@@ -25,7 +44,7 @@ Rettaroli, 2006, *Demographic Research* 15(5),
 - **Raw data:** `raw/IDEA_TOT.csv`, one row per respondent, 523 variables,
   with the original (Italian) variable names. See the
   [codebook](codebooks/IDEA_TOT_codebook.md).
-- **Processed data:** created by `analysis/01-idea-data/01-import.R` with the
+- **Processed data:** created by `analysis/03-idea-data/01-import.R` with the
   functions in `R/clean_data.R`. Dates are in century months (months since
   January 1900); a missing month is set to June and, when only the age at the
   event is known, the date is birth + age + 6 months. The reference date of

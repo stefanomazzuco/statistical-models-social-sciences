@@ -161,3 +161,38 @@ build_idea_leaving_home <- function(idea, max.age = 28) {
     censored.home.at.max = sum(adm.home))
   dat
 }
+
+## ---------------------------------------------------------------------------
+## NLSY79: marriage durations (divorce_NLSY.csv)
+## ---------------------------------------------------------------------------
+
+## One row per marriage. Adds the event indicator, two-year birth cohorts and
+## the timing of children; sets impossible values to NA. The raw variable
+## names are kept, so the code of the book chapter works unchanged.
+build_nlsy_divorce <- function(file = "data/raw/divorce_NLSY.csv") {
+  d <- read.csv(file, header = TRUE, sep = ",")
+
+  d$event <- 1 - d$CENSOR                       # 1 = separation/divorce
+  d$BIRTY2 <- cut(d$BIRTHYY, breaks = c(56, 58, 60, 62, 64),
+                  labels = c("1957-58", "1959-60", "1961-62", "1963-64"))
+
+  ## -99 = missing
+  for (v in c("R0006500", "POVERTY", "time2", "numkid2", "time3", "numkid3"))
+    d[[v]][d[[v]] == -99] <- NA
+
+  ## age at marriage: 39 values above 60 (up to 23,483) are data errors;
+  ## AGE_DIFF is corrupted in the same rows
+  bad <- d$AGEMAR > 60
+  d$AGEMAR[bad] <- NA
+  d$AGE_DIFF[bad] <- NA
+
+  ## children: time1, time2, time3 are the ends of the intervals with 0, 1, 2
+  ## children (years since marriage); numint = number of intervals. The last
+  ## interval can end after MARDUR, so births after the end of the marriage
+  ## are not counted.
+  d$tchild1 <- ifelse(d$numint >= 2, d$time1, NA)   # birth of first child
+  d$tchild2 <- ifelse(d$numint == 3, d$time2, NA)   # birth of second child
+  d$nkids <- (!is.na(d$tchild1) & d$tchild1 < d$MARDUR) +
+             (!is.na(d$tchild2) & d$tchild2 < d$MARDUR)
+  d
+}

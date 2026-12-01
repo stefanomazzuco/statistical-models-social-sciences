@@ -6,15 +6,21 @@ format:
     toc: true
 ---
 
-This folder collects the lab handouts of the course. Each handout is a
+This folder collects the lab handouts of the book. Each handout is a
 self-contained knitr (`.Rnw`) document that reads the data from
 `../data/raw` or `../data/processed` and is compiled from this folder.
+
+## NLSY79: marriage durations
+
+| Handout | Topic | Data | Analysis scripts |
+|---------|-------|------|------------------|
+| [Lab 1](Lab1-NLSY-divorce-knitr.pdf) | Marriage durations: Kaplan-Meier and Nelson-Aalen estimates, quantiles, Logrank and Peto & Peto tests, graphical check of proportional hazards | `data/raw/divorce_NLSY.csv` | `analysis/02-nlsy-divorce-km/` |
 
 ## IDEA Giovani survey (2004)
 
 | Handout | Topic | Data | Analysis scripts |
 |---------|-------|------|------------------|
-| [Lab 2](Lab2-IDEA-jobs-knitr.pdf) | Work histories: Cox model, Schoenfeld and martingale residuals, stratification | `data/raw/IDEA_TOT.csv` | `analysis/02-idea-jobs-cox/` |
-| [Lab 3](Lab3-IDEA-competing-risks-knitr.pdf) | Leaving the parental home: cause-specific hazards, stacked data, CIFs, Gray's test, Fine and Gray model | `data/processed/idea_leaving_home_clean.rds` | `analysis/03-idea-leaving-home/` |
+| [Lab 2](Lab2-IDEA-jobs-knitr.pdf) | Work histories: Cox model, Schoenfeld and martingale residuals, stratification | `data/raw/IDEA_TOT.csv` | `analysis/04-idea-jobs-cox/` |
+| [Lab 3](Lab3-IDEA-competing-risks-knitr.pdf) | Leaving the parental home: cause-specific hazards, stacked data, CIFs, Gray's test, Fine and Gray model | `data/processed/idea_leaving_home_clean.rds` | `analysis/05-idea-leaving-home/` |
 
 <!-- Add a section for each new data set / group of labs. -->

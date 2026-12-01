@@ -1,0 +1,130 @@
+
+\documentclass[a4paper, 11pt]{article}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{url}
+\usepackage{amssymb,amsmath}
+\usepackage{graphicx}
+\usepackage[hmargin=2.8cm,vmargin=2.5cm]{geometry}
+\title{Statistical Models for Social Sciences}
+\author{Lab 1 -- Marriage durations in the USA (NLSY79)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+<<setup, include=FALSE>>=
+knitr::opts_chunk$set(fig.width=7, fig.height=4.5, out.width="0.85\\textwidth",
+                      fig.align="center", fig.pos="htbp")
+@
+
+\section{Data}
+In this lab we analyse the durations of marriages and the factors associated with a higher or lower risk of marital dissolution, for a sample of individuals. Note that the event considered here is only separation/divorce; widowhood is not included. Data come from the National Longitudinal Survey of Youth (NLSY79), a panel survey on a sample of individuals born between 1957 and 1964. The first wave was conducted in 1979, and further waves followed; the last one available was conducted in 2020. \cite{Mazzuco2009} used these data to analyse marriage durations.\\
+The data set is in the repository (\verb@data/raw/divorce_NLSY.csv@), with a description of the variables in \verb@data/codebooks/NLSY_divorce_codebook.md@.
+
+<<size="footnotesize">>=
+library(survival)
+divorce <- read.csv("../data/raw/divorce_NLSY.csv", header=TRUE, sep=",")
+nrow(divorce)
+length(unique(divorce$ID))
+@
+We have \Sexpr{length(unique(divorce$ID))} individuals (the number of distinct values of the variable \verb@ID@, the individual identifier), but \Sexpr{nrow(divorce)} observations. This happens because some individuals have more than one episode, i.e.\ more than one marriage: this is a case of \emph{recurrent events}.\\
+We want to answer the following question: is there an increasing propensity to divorce moving from older to younger generations? The duration of interest is the variable \texttt{MARDUR} (in years), and the variable \texttt{CENSOR} tells us whether the duration is censored (\verb@CENSOR=1@) or not.\\
+We have other variables relating to the individual's characteristics (sex, birth cohort, professed religion) and to the characteristics of the episode (age at marriage, premarital cohabitation, children's dates of birth). Since it is not present in the data set, we create a variable indicating the event.
+<<>>=
+divorce$event <- 1 - divorce$CENSOR
+@
+
+\section{Kaplan-Meier and Nelson-Aalen estimates}
+Recall that for survival analysis we always need at least two variables: the duration variable $t$ and the variable defining the ``censorship status'', which tells us whether the duration in question is censored or not. The R library \verb@survival@ contains the \verb@Surv@ command, which defines a specific object for duration data, on which the desired analyses can then be carried out.
+<<>>=
+surv0 <- Surv(divorce$MARDUR, divorce$event)
+head(surv0)
+@
+The object \verb@surv0@ contains the duration of each episode, and the symbol `+' indicates that the duration in question is censored.\\
+If we want to estimate a simple survival function, we can use the \verb@survfit@ command:
+<<>>=
+fit0 <- survfit(surv0 ~ 1, data=divorce)
+fit0
+@
+This command provides a brief description of the survival function through the estimate of the median -- the value of $t$ for which $S(t)=0.5$ -- even though in this case we have no value, since there is too much censoring and the survival function never reaches the value 0.5.\\
+Figure \ref{fig:KaplanMeier0} shows the survival function. If, instead of the Kaplan-Meier estimate of the survival function, we prefer the Nelson-Aalen estimate of the cumulative hazard function, we just need to remember that the cumulative hazard is obtained via
+\[
+  H(t)=-\log \left[S(t) \right].
+\]
+<<KaplanMeier0, fig.cap="Proportion of non-divorced individuals by marriage duration, Kaplan-Meier estimate">>=
+plot(fit0, xlab="Years of marriage", ylab="Survival function")
+@
+Since the Nelson-Aalen and Kaplan-Meier estimators are asymptotically equivalent, it is enough to transform the Kaplan-Meier estimate (Figure \ref{fig:NelsonAalen})
+<<NelsonAalen, fig.cap="Nelson-Aalen estimate of the cumulative hazard function of marriage durations">>=
+cum.haz <- -log(fit0$surv)
+time <- fit0$time
+plot(time, cum.haz, type="s", xlab="Years of marriage", ylab="Cumulative hazard")
+@
+or, more simply, to plot the \texttt{survfit} object specifying the option \verb@fun="cumhaz"@.
+
+\section{Comparing birth cohorts}
+We can also estimate the survival function (or the cumulative hazard function) separately by birth cohort. The cohort variable (\texttt{BIRTHYY}) ranges from 1957 to 1964 (it is stored as 57, \dots, 64); to make the results simpler to read, we aggregate it into two-year cohorts.
+<<size="footnotesize">>=
+divorce$BIRTY2 <- cut(divorce$BIRTHYY, breaks=c(56,58,60,62,64))
+fit1 <- survfit(surv0 ~ as.factor(divorce$BIRTY2))
+fit1
+quantile(fit1, probs=0.25)$quantile
+@
+We are only able to estimate the median for the cohort born in 1963-64. We can compare the survival curves at another percentile, one that can be computed for all cohorts. For example, we can use the 25th percentile of the distribution of durations, that is, the value of $t$ for which $S(t)=0.75$. Therefore, 25\% of marriages end in divorce within \Sexpr{round(quantile(fit1,probs=0.25)$quantile[1],2)} years for the cohort born in 1957-58, and within \Sexpr{round(quantile(fit1,probs=0.25)$quantile[4],2)} years for the cohort born in 1963-64.\\
+Alternatively, we can estimate the proportion of survivors (here, the proportion of marriages not yet dissolved) at a specific time, for example ten years.
+<<>>=
+summary(fit1, times=10)$surv
+@
+To understand whether the differences between the survival curves are \emph{significant}, we can first check graphically whether their confidence intervals overlap (Figure \ref{fig:KaplanMeier1}). Note that in R we need to explicitly ask for the confidence intervals to be plotted.
+<<KaplanMeier1, fig.cap="Kaplan-Meier estimate of the survival function of marriage durations by birth cohort, NLSY data">>=
+library(RColorBrewer)
+fit2 <- survfit(surv0 ~ as.factor(divorce$BIRTY2), conf.int=TRUE)
+plot(fit2, col=brewer.pal(4, "Pastel1"), lwd=2, xlab="Years of marriage",
+     ylab="Survival function", conf.int=TRUE)
+legend("bottomleft", c("1957-1958", "1959-1960", "1961-1962", "1963-1964"),
+       lty=1, col=brewer.pal(4, "Pastel1"), lwd=2)
+@
+With several groups, plots like Figure \ref{fig:KaplanMeier1} can be difficult to read. We can therefore use a formal test: the \emph{Logrank} test or the \cite{PetoPeto1972} modification of the Gehan--Wilcoxon test. The Logrank test compares the observed number of events in each group with the number expected under $H_0$: the survival curves (and thus the distributions) of the groups are equal. The test statistic has a $\chi^2$ distribution with a number of degrees of freedom equal to the number of groups minus one.\\
+The Logrank test, like many of the models we will see later on, is most powerful when the hazard functions of the groups we want to compare are \emph{proportional}, that is, given for example groups $A$ and $B$,
+\[
+  h_A(t)= \psi h_B(t).
+\]
+The \cite{PetoPeto1972} test is a modification of the Wilcoxon test that gives more weight to early durations, and is therefore particularly sensitive to differences at short durations. Moreover, if the groups have different censoring patterns, the Gehan--Wilcoxon test can be seriously biased, and this led Peto \& Peto to propose their modification. The command \texttt{survdiff} provides the Logrank test by default; specifying \verb@rho=1@ we get the Peto \& Peto test.
+<<size="scriptsize">>=
+survdiff(surv0 ~ as.factor(divorce$BIRTY2))
+survdiff(surv0 ~ as.factor(divorce$BIRTY2), rho=1)
+@
+Both tests reject the hypothesis that the four cohorts have the same distribution of marriage durations.
+
+\section{Proportionality}
+To assess whether the proportionality assumption is fulfilled, we can compare survival curves, but this strategy can be difficult. We know that
+\[
+  S(t)=\exp \left\{ -\int_0^t h(x)\, dx \right\},
+\]
+which means that if the hazard functions are proportional, the survival functions are linked as follows:
+\[
+  S_A(t)= S_B(t)^{\psi}.
+\]
+If the survival curves cross, proportionality does not hold; however, if the curves do not cross, it may not be straightforward to decide whether the proportionality assumption can be accepted. That the survival curves do not cross is a \emph{necessary} but \emph{not sufficient} condition for proportionality. For this reason, it is easier to use a transformation of $S(t)$: the log of minus the log of the survival function (that is, the log of the cumulative hazard function), with the log of time on the $x$-axis. If the hazards are proportional, the log cumulative hazard functions are parallel.
+<<loglog, fig.cap="Log cumulative hazard functions of marriage durations by birth cohort, against log duration">>=
+plot(fit2, fun="cloglog", col=brewer.pal(4, "Pastel1"), lwd=2,
+     xlab="Years of marriage (log scale)", ylab="log cumulative hazard")
+legend("topleft", c("1957-1958", "1959-1960", "1961-1962", "1963-1964"),
+       lty=1, col=brewer.pal(4, "Pastel1"), lwd=2)
+@
+As can be seen from Figure \ref{fig:loglog}, the cohorts 1961-62 and 1963-64 are proportional to each other, but they clearly are not proportional to the two older cohorts. This should be kept in mind in the following analyses.
+
+\section*{Exercises}
+\begin{enumerate}
+\item Check whether premarital cohabitation (variable \verb@COHA@) has an effect on the duration of marriage, and whether any such effect is proportional or not.
+\item Compute the median duration of first and higher-order marriages (variable \verb@MAR2@); if the median cannot be computed, compute a percentile that is comparable between the two groups.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+% TODO: complete the reference used in the book
+\bibitem{Mazzuco2009} Mazzuco, S. (2009). Another look into the effect of premarital cohabitation on duration of marriage: an approach based on matching. \emph{Journal of the Royal Statistical Society, Series A}, 172(1), 255--273. 
+\bibitem{PetoPeto1972} Peto, R. and Peto, J. (1972). Asymptotically efficient rank invariant test procedures. \emph{Journal of the Royal Statistical Society, Series A}, 135(2), 185--207.
+\end{thebibliography}
+\end{document}
