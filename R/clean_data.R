@@ -351,3 +351,20 @@ build_veneto_municipalities <- function(v) {
                       include.lowest = TRUE)
   mun
 }
+
+## ---------------------------------------------------------------------------
+## US presidential election 2024: ANES survey and state results
+## ---------------------------------------------------------------------------
+
+## Survey (two-party voters by state) and results; z20 = logit of the Biden
+## 2020 two-party share (state-level predictor). States without respondents
+## (Wyoming) are kept as factor levels. Returns a list.
+build_election2024 <- function(dir = "data/raw") {
+  anes <- read.csv(file.path(dir, "anes2024_state.csv"))
+  res  <- read.csv(file.path(dir, "us_pres_2020_2024_state.csv"))
+  res$z20 <- qlogis(res$biden20)
+  anes <- merge(anes, res[, c("state", "z20")], by = "state")
+  anes$state <- factor(anes$state, levels = res$state)
+  list(anes = anes, res = res,
+       nat_true = sum(res$dem24) / sum(res$dem24 + res$rep24))
+}
