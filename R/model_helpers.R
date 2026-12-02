@@ -7,8 +7,9 @@ library(survival)
 
 ## table of hazard ratios with 95% CI and p-values from a coxph / crr fit
 hr_table <- function(fit, digits = 3) {
-  b  <- if (inherits(fit, "crr")) fit$coef else coef(fit)
-  se <- sqrt(diag(if (inherits(fit, "crr")) fit$var else vcov(fit)))
+  b  <- if (inherits(fit, "crr")) fit$coef else
+        if (inherits(fit, "merMod")) lme4::fixef(fit) else coef(fit)
+  se <- sqrt(diag(as.matrix(if (inherits(fit, "crr")) fit$var else vcov(fit))))
   out <- data.frame(term = names(b), HR = exp(b),
                     lower = exp(b - 1.96 * se), upper = exp(b + 1.96 * se),
                     p = 2 * pnorm(-abs(b / se)), row.names = NULL)

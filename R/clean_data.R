@@ -284,3 +284,70 @@ james_stein_prop <- function(y, n) {
   est[ok] <- p.team + c * (p - p.team)
   structure(est, p.team = p.team, S = S, c = c)
 }
+
+## ---------------------------------------------------------------------------
+## US presidential election 2016: ANES survey, results, post-stratification
+## ---------------------------------------------------------------------------
+
+## Reads the three files and codes the categories identically in the survey
+## and in the post-stratification table. z12 = logit of the Obama 2012
+## two-party share (state-level predictor). Returns a list.
+build_election2016 <- function(dir = "data/raw") {
+  anes <- read.csv(file.path(dir, "anes2016_mrp.csv"))
+  res  <- read.csv(file.path(dir, "us_pres_2012_2016_state.csv"))
+  ps   <- read.csv(file.path(dir, "poststrat_acs2016.csv"))
+  lev <- list(age  = c("18-29", "30-44", "45-64", "65+"),
+              race = c("White", "Black", "Hispanic", "Other"),
+              educ = c("HS or less", "Some college", "BA", "Postgrad"))
+  res$z12 <- qlogis(res$obama12)
+  fix_levels <- function(d) {
+    for (v in names(lev)) d[[v]] <- factor(d[[v]], levels = lev[[v]])
+    d$state <- factor(d$state, levels = res$state)
+    d
+  }
+  anes <- fix_levels(merge(anes, res[, c("state", "z12")], by = "state"))
+  ps   <- fix_levels(merge(ps,   res[, c("state", "z12")], by = "state"))
+  stopifnot(!anyNA(anes), !anyNA(ps), nlevels(anes$state) == 51)
+  list(anes = anes, res = res, ps = ps,
+       ## national two-party share 2016 (certified, FEC): 65,853,514 vs 62,984,828
+       nat_true = 65853514 / (65853514 + 62984828))
+}
+
+## ---------------------------------------------------------------------------
+## Veneto: deaths and population by municipality and age class, 2018
+## ---------------------------------------------------------------------------
+
+## Age classes CL_ETA2: 0 = age 0, 1 = 1-4, 2 = 5-9, ..., k = 5(k-1) to 5k-1,
+## ..., 21 = 100+ (so 14 = 65-69 and 15 = 70-74).
+veneto_age_labels <- c("0", "1-4", paste(seq(5, 95, 5), seq(9, 99, 5), sep = "-"),
+                       "100+")
+
+## One row per municipality x age class (the file is latin-1 encoded)
+read_veneto_mortality <- function(file = "data/raw/Mortality_mun_Veneto_2018.csv") {
+  V <- read.csv(file, encoding = "latin1")
+  V$Municipality <- iconv(V$Municipality, "latin1", "UTF-8")
+  data.frame(municipality = V$Municipality,
+             age_class    = V$CL_ETA2,
+             age          = factor(veneto_age_labels[V$CL_ETA2 + 1],
+                                   levels = veneto_age_labels),
+             deaths       = V$T_18,
+             pop_m        = V$Tot.Maschi18,
+             pop_f        = V$Tot.Femmine18,
+             PY           = V$Tot.Maschi18 + V$Tot.Femmine18)  # exposure
+}
+
+## One row per municipality: deaths, population, share of elderly people and
+## CV class of the crude death rate (Statistics Canada thresholds)
+build_veneto_municipalities <- function(v) {
+  mun <- aggregate(cbind(deaths, PY) ~ municipality, data = v, FUN = sum)
+  p65 <- aggregate(PY ~ municipality, data = subset(v, age_class >= 14), FUN = sum)
+  p70 <- aggregate(PY ~ municipality, data = subset(v, age_class >= 15), FUN = sum)
+  mun$share65 <- p65$PY[match(mun$municipality, p65$municipality)] / mun$PY
+  mun$share70 <- p70$PY[match(mun$municipality, p70$municipality)] / mun$PY
+  mun$rate <- mun$deaths / mun$PY                   # crude death rate
+  mun$cv <- 1 / sqrt(mun$deaths)                    # CV of a Poisson rate
+  mun$cv_class <- cut(mun$cv, c(0, 0.165, 0.333, Inf),
+                      labels = c("Acceptable", "Marginal", "Unacceptable"),
+                      include.lowest = TRUE)
+  mun
+}
