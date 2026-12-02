@@ -1,0 +1,2947 @@
+id,state,clinton,female,age,race,educ,weight
+1,LA,0,0,18-29,White,HS or less,0.827
+2,AR,0,0,18-29,White,BA,1.0806
+4,TN,0,0,45-64,White,HS or less,0.3596
+7,NY,1,0,45-64,Black,HS or less,3.9604
+8,NJ,0,1,45-64,White,HS or less,0.962
+12,NC,1,1,65+,White,Some college,0.5548
+14,OH,0,0,65+,White,Some college,1.166
+15,KS,1,1,45-64,White,Postgrad,0.335
+17,DC,1,0,45-64,Hispanic,Postgrad,0.8084
+18,NM,0,0,65+,White,BA,0.2423
+19,NY,1,1,30-44,White,Postgrad,1.7603
+21,LA,0,1,65+,White,HS or less,0.8591
+22,AZ,0,1,30-44,White,Some college,0.5387
+23,PA,1,1,45-64,White,Some college,2.7749
+25,LA,0,0,45-64,Other,HS or less,1.0294
+29,MA,1,0,65+,White,Postgrad,0.976
+32,KS,0,0,45-64,White,BA,0.3137
+33,NM,0,1,65+,White,Some college,0.9602
+34,IL,0,0,65+,White,BA,0.2302
+36,TN,1,0,65+,White,Postgrad,0.595
+38,KS,0,0,45-64,White,Some college,0.5705
+39,MA,0,0,45-64,Hispanic,HS or less,0.9134
+40,GA,1,1,18-29,Black,Some college,2.0735
+42,WI,0,1,18-29,White,Some college,0.2349
+43,DC,1,1,45-64,Black,BA,0.7569
+44,NY,0,0,45-64,White,Some college,0.7611
+45,KS,0,1,30-44,White,Some college,0.9391
+46,IL,1,1,45-64,White,BA,1.2799
+48,NC,0,0,45-64,White,Some college,0.51
+50,NC,1,0,45-64,Black,HS or less,1.0705
+52,GA,1,1,45-64,White,Postgrad,0.2921
+53,OH,0,0,30-44,White,Some college,0.3374
+54,WI,0,0,45-64,White,Some college,0.4777
+55,TN,1,1,30-44,White,Postgrad,0.6189
+56,TN,1,1,18-29,White,Some college,1.6747
+58,CT,1,0,45-64,Hispanic,BA,0.3406
+59,MA,1,1,45-64,White,BA,0.6149
+61,TX,1,0,65+,Black,Some college,0.4979
+62,MS,1,1,65+,Black,Some college,1.263
+65,OK,1,1,45-64,White,HS or less,1.7217
+66,IL,1,1,65+,White,Some college,0.7446
+67,MA,1,0,45-64,White,Postgrad,5.1289
+70,TN,1,0,45-64,White,Some college,0.374
+71,CA,1,1,45-64,Hispanic,HS or less,0.4137
+72,TN,1,1,65+,Black,Postgrad,0.5057
+73,MD,1,0,45-64,Other,Some college,1.4863
+74,CA,1,1,30-44,Hispanic,BA,0.2232
+77,SC,0,1,45-64,White,Some college,0.311
+78,IN,1,0,30-44,White,Some college,0.5711
+80,DC,1,1,65+,Black,HS or less,1.0308
+83,IN,1,0,45-64,White,HS or less,1.9046
+84,CA,1,1,65+,Hispanic,BA,0.3116
+85,NJ,1,0,45-64,Black,BA,0.3921
+87,IL,1,0,65+,White,Postgrad,0.5961
+88,PA,0,0,30-44,White,Postgrad,1.2481
+89,CA,0,1,65+,White,HS or less,0.8181
+90,GA,0,1,45-64,White,Some college,0.3122
+91,KS,0,0,65+,White,BA,0.8017
+92,GA,1,1,30-44,Black,Some college,1.5802
+93,TX,1,0,45-64,Hispanic,HS or less,0.3596
+94,AZ,1,0,30-44,White,Some college,0.3686
+95,LA,0,1,18-29,Other,BA,1.149
+97,WI,0,1,30-44,White,HS or less,0.6728
+98,CA,1,0,65+,Hispanic,HS or less,0.3265
+100,IL,0,1,18-29,White,Some college,0.4792
+101,TX,1,1,30-44,White,BA,0.567
+102,PA,1,1,45-64,White,BA,1.6613
+104,CO,1,1,18-29,White,BA,2.1088
+105,TX,0,0,65+,White,HS or less,0.8667
+106,MA,0,1,65+,Other,HS or less,0.678
+108,IN,1,0,30-44,White,HS or less,0.9688
+112,GA,0,1,45-64,White,Some college,1.3758
+115,CA,1,0,30-44,Hispanic,HS or less,0.5574
+116,PA,0,1,65+,White,HS or less,1.8809
+117,MD,0,0,45-64,White,HS or less,1.2423
+120,NC,0,1,18-29,White,Some college,1.4611
+121,KS,0,1,65+,White,Some college,0.1465
+122,TN,0,1,30-44,Hispanic,Some college,1.0142
+126,TX,1,1,30-44,Hispanic,Some college,0.3035
+127,TX,1,1,30-44,White,BA,0.6075
+128,MD,0,0,45-64,White,Some college,0.6912
+130,CA,0,1,30-44,Hispanic,HS or less,1.3328
+131,TN,1,0,65+,White,HS or less,1.2962
+133,IL,1,1,65+,White,HS or less,0.4226
+134,TN,0,1,65+,White,Some college,0.3177
+135,MA,1,0,30-44,White,BA,1.7145
+139,OK,0,1,65+,White,Some college,0.402
+140,TN,0,1,45-64,White,HS or less,0.8827
+141,NM,1,1,45-64,White,Postgrad,0.7617
+142,NC,0,1,65+,White,Postgrad,0.2953
+146,WA,1,0,45-64,White,BA,0.8262
+147,NC,0,0,30-44,White,HS or less,0.5893
+148,NJ,0,0,65+,White,HS or less,1.2959
+149,SC,1,1,65+,Black,BA,0.3903
+150,WA,1,0,30-44,White,BA,0.6618
+151,PA,1,0,65+,White,HS or less,1.2448
+154,DC,1,0,65+,Black,HS or less,0.5875
+155,GA,1,0,65+,White,BA,0.8209
+156,NH,0,1,45-64,White,Some college,0.3642
+159,MS,0,0,18-29,White,Some college,0.9144
+160,MA,0,0,45-64,Hispanic,Some college,0.7284
+161,CT,1,1,65+,White,Postgrad,0.9745
+162,MD,1,1,30-44,White,BA,1.0004
+163,OH,0,0,45-64,White,HS or less,2.9775
+164,KS,1,0,30-44,Hispanic,BA,1.0187
+165,NC,1,0,18-29,Black,HS or less,1.4518
+169,CA,1,1,45-64,White,Postgrad,0.4564
+170,WI,0,1,65+,White,Some college,0.5541
+171,MA,1,1,65+,White,Some college,1.8286
+172,SC,0,1,45-64,White,BA,0.2612
+173,AZ,0,0,45-64,White,Some college,0.7246
+175,NY,1,1,30-44,White,Postgrad,1.3948
+176,TX,1,1,65+,White,HS or less,0.4217
+177,MS,0,0,65+,White,BA,0.2217
+179,SC,1,1,45-64,Black,HS or less,0.5098
+180,MS,0,0,18-29,White,HS or less,0.7683
+181,IL,1,0,18-29,White,Some college,0.6244
+183,MI,0,0,30-44,White,BA,0.617
+185,MS,1,1,30-44,Black,HS or less,1.607
+188,GA,1,0,65+,Black,HS or less,0.3376
+189,OH,0,1,65+,White,HS or less,4.1611
+190,AZ,0,0,45-64,White,Some college,3.7237
+191,KS,0,0,18-29,Other,HS or less,0.8654
+194,ID,1,1,18-29,White,HS or less,0.7466
+197,TN,1,0,65+,White,Some college,0.2037
+198,CO,1,1,18-29,Hispanic,HS or less,1.5096
+199,TX,1,1,30-44,Other,BA,1.1154
+200,TX,0,0,45-64,White,Some college,1.9632
+201,TN,0,1,65+,White,HS or less,0.1756
+204,GA,0,0,45-64,White,BA,1.1378
+205,TN,0,0,45-64,White,Some college,0.7813
+206,WA,0,1,65+,White,Some college,1.2844
+207,TN,0,1,45-64,White,BA,0.4886
+208,OK,1,0,18-29,White,Postgrad,1.9267
+209,VA,1,0,45-64,Black,HS or less,1.1931
+211,TN,1,0,18-29,White,BA,0.2982
+212,GA,0,1,30-44,White,BA,1.3032
+213,ID,1,1,65+,White,Postgrad,0.3132
+215,CA,1,1,18-29,White,Some college,2.4453
+217,WI,0,1,65+,White,HS or less,2.6148
+218,NY,1,1,30-44,Other,Postgrad,1.0282
+219,AZ,0,0,45-64,White,Some college,1.0236
+220,FL,1,0,18-29,White,BA,0.3852
+221,OH,0,0,65+,White,Some college,0.9124
+223,NJ,0,1,65+,White,Postgrad,1.6453
+225,FL,0,0,45-64,White,Some college,0.821
+226,WI,0,1,65+,White,Postgrad,0.9549
+227,GA,0,0,65+,White,Postgrad,0.2464
+229,TN,0,0,18-29,White,BA,0.1818
+231,TX,1,1,45-64,Black,BA,0.3812
+232,ID,1,1,45-64,White,Postgrad,1.1939
+233,OH,1,1,65+,White,Postgrad,1.1055
+235,IN,0,0,45-64,White,Postgrad,0.4928
+238,GA,0,1,65+,White,Some college,1.5381
+239,TX,0,0,65+,White,BA,0.7185
+240,TX,0,1,45-64,White,Postgrad,0.8486
+241,NH,0,1,45-64,Other,HS or less,0.431
+242,TX,1,1,65+,Hispanic,Some college,0.297
+243,NM,1,0,45-64,Hispanic,HS or less,1.656
+244,TX,1,0,18-29,Hispanic,Some college,0.5546
+246,IL,1,1,30-44,White,Some college,1.2799
+247,MA,1,0,18-29,Black,BA,1.862
+248,TN,0,0,45-64,White,BA,0.9103
+250,IL,0,0,45-64,White,HS or less,1.5568
+251,MS,1,1,45-64,Black,HS or less,0.8448
+253,NM,1,0,45-64,Hispanic,Postgrad,0.3638
+254,OK,0,1,45-64,Other,Some college,0.717
+256,TX,1,0,45-64,Black,Some college,1.0335
+258,TX,1,1,45-64,Hispanic,Some college,0.6894
+261,TX,1,1,18-29,White,BA,0.3721
+262,LA,0,1,65+,Black,BA,0.5366
+263,TN,1,1,45-64,White,Postgrad,0.991
+264,CO,0,0,45-64,White,HS or less,1.3546
+266,WI,0,0,65+,White,HS or less,0.4191
+268,TN,1,0,18-29,White,HS or less,0.8071
+269,KS,1,1,18-29,Black,Some college,0.623
+272,LA,0,0,30-44,White,HS or less,2.0049
+273,AR,0,1,65+,White,BA,0.9187
+274,SC,1,1,18-29,Black,Some college,2.6376
+277,TX,0,1,45-64,White,Some college,0.5833
+280,OK,0,0,18-29,White,Some college,0.5829
+281,DC,1,1,18-29,Hispanic,Postgrad,0.4723
+282,IL,0,0,45-64,White,HS or less,0.4755
+284,IL,1,0,65+,White,HS or less,0.3393
+285,TX,1,0,18-29,Black,HS or less,1.7308
+286,OH,0,0,18-29,White,BA,2.0017
+288,IL,0,1,18-29,Hispanic,HS or less,2.1715
+289,TN,0,1,30-44,White,Some college,0.7708
+294,MS,1,1,45-64,Black,HS or less,1.4279
+296,SC,0,0,45-64,White,Some college,1.4624
+298,IL,1,0,18-29,White,HS or less,0.5429
+299,CO,1,0,45-64,Hispanic,HS or less,0.6357
+300,CA,1,0,65+,White,HS or less,4.6473
+301,FL,0,0,18-29,White,Some college,2.1023
+302,MA,0,1,45-64,Hispanic,Some college,2.9429
+303,TX,1,0,65+,Hispanic,BA,0.2521
+306,AR,0,1,30-44,White,BA,1.734
+310,IL,0,1,30-44,White,BA,0.7824
+311,NC,1,1,18-29,Black,HS or less,0.5927
+314,TX,0,1,65+,White,HS or less,0.3435
+315,NC,1,0,18-29,Black,HS or less,0.8609
+318,CA,0,1,45-64,Hispanic,Some college,0.3753
+319,FL,1,1,45-64,White,BA,0.7892
+320,NY,1,0,30-44,Hispanic,HS or less,1.3172
+321,NJ,1,1,45-64,White,BA,1.6129
+322,MA,1,1,30-44,White,HS or less,2.0161
+323,MD,1,0,45-64,White,Postgrad,0.7608
+324,MI,1,0,30-44,Other,Postgrad,0.4788
+325,MN,1,1,45-64,White,BA,1.1924
+327,CO,0,0,65+,Hispanic,BA,1.3455
+329,TX,0,0,30-44,White,Some college,0.6532
+330,OH,1,0,18-29,Black,BA,1.3815
+332,OH,0,0,45-64,White,Some college,0.3613
+333,TX,1,1,65+,Hispanic,Some college,0.2988
+334,SC,1,1,45-64,Black,HS or less,1.4141
+336,MN,1,0,30-44,White,Some college,0.6184
+338,ID,1,1,45-64,White,BA,1.4986
+340,CA,1,0,18-29,Other,Some college,0.4058
+344,OK,1,1,45-64,White,Postgrad,0.4113
+345,MS,0,1,45-64,White,Some college,0.774
+346,TN,0,1,45-64,White,BA,0.8844
+348,TX,0,0,65+,White,Some college,0.6023
+349,NC,1,1,45-64,Black,HS or less,1.6791
+350,NH,1,1,45-64,White,BA,0.7764
+353,DC,1,0,45-64,White,Postgrad,0.9335
+354,ID,1,1,45-64,Other,BA,0.8752
+355,AR,0,1,45-64,White,BA,1.7884
+356,WI,0,0,18-29,White,Some college,0.8407
+357,NJ,0,0,45-64,White,Postgrad,0.8261
+359,CA,1,0,45-64,White,Postgrad,0.8655
+360,MS,0,1,65+,White,HS or less,2.5427
+361,CO,1,0,30-44,White,Some college,1.2748
+363,MN,0,0,65+,White,Postgrad,0.7359
+365,OK,0,1,65+,White,BA,1.0909
+369,IN,1,0,45-64,White,Postgrad,0.2624
+370,NC,1,1,30-44,Black,Some college,0.2555
+371,NC,0,0,30-44,White,Postgrad,0.7924
+374,MD,0,0,45-64,White,Some college,0.9152
+375,NC,1,0,45-64,Black,HS or less,1.7835
+376,CA,1,0,45-64,Hispanic,HS or less,0.438
+377,CA,1,1,30-44,White,Postgrad,1.2161
+379,NC,1,0,30-44,White,Postgrad,0.6347
+380,AR,0,0,30-44,White,BA,1.04
+382,ID,0,0,18-29,White,HS or less,2.6972
+384,PA,1,0,65+,White,Some college,1.159
+385,ID,0,0,65+,White,HS or less,1.0622
+386,SC,1,1,45-64,Black,BA,0.8104
+388,FL,0,0,45-64,White,BA,0.3796
+392,AZ,0,1,45-64,White,HS or less,0.7642
+395,NC,1,1,65+,Black,BA,0.3104
+396,TX,0,1,45-64,White,BA,0.8263
+397,MS,1,1,65+,Other,Some college,0.3643
+398,GA,0,0,45-64,White,Some college,0.7585
+400,NJ,0,0,18-29,White,Some college,0.3507
+401,NJ,0,1,65+,White,BA,1.3845
+402,CO,1,1,30-44,Hispanic,Some college,1.4311
+403,KS,1,1,30-44,Hispanic,BA,1.5843
+404,KS,0,0,18-29,White,HS or less,0.5287
+405,TN,0,0,45-64,White,Some college,0.836
+406,WA,1,1,45-64,White,Some college,0.4834
+407,CO,1,0,45-64,Hispanic,HS or less,1.9006
+408,TN,1,0,30-44,Hispanic,BA,0.2833
+409,NH,0,0,45-64,White,Some college,1.6739
+410,NJ,1,1,45-64,White,BA,0.3076
+412,CO,1,1,30-44,White,Some college,0.4537
+414,AZ,0,0,65+,White,BA,0.7822
+415,KS,1,0,65+,White,HS or less,0.6028
+417,OH,1,0,65+,Other,Some college,0.9032
+418,PA,1,0,45-64,Hispanic,Some college,0.8606
+419,TX,0,1,18-29,Hispanic,HS or less,1.4119
+422,OK,0,0,45-64,White,HS or less,1.0751
+423,CT,1,1,45-64,White,Postgrad,0.9218
+424,AR,0,1,65+,White,BA,0.3386
+425,NJ,1,1,65+,White,Some college,1.9163
+426,PA,1,1,18-29,White,Some college,1.2728
+427,TX,0,1,30-44,White,HS or less,0.9312
+428,GA,0,0,18-29,White,BA,0.5575
+431,AZ,0,0,65+,White,Postgrad,1.5714
+432,NM,0,0,45-64,White,Some college,0.9938
+434,ID,0,0,30-44,White,Some college,0.5424
+435,NM,0,0,65+,Other,BA,0.301
+436,NC,0,0,18-29,Other,HS or less,0.51
+437,TN,0,1,45-64,White,HS or less,1.2333
+438,VA,0,1,30-44,White,BA,0.6403
+439,MN,0,1,65+,White,Some college,0.9081
+441,TN,0,1,45-64,White,Postgrad,0.7708
+443,CA,1,1,65+,Hispanic,BA,0.2198
+445,MA,0,0,18-29,White,BA,1.8919
+446,NC,0,0,65+,White,Some college,0.3988
+447,KS,1,1,30-44,White,BA,1.8338
+448,NY,1,1,30-44,White,Postgrad,1.5337
+451,CA,1,0,30-44,White,BA,0.9869
+452,PA,1,1,65+,White,BA,1.4477
+453,KS,0,1,45-64,White,BA,0.5257
+454,PA,1,1,65+,Hispanic,HS or less,1.2906
+455,ID,0,0,45-64,Hispanic,Some college,0.4066
+456,TX,0,1,65+,White,Postgrad,0.3419
+458,NJ,1,1,65+,Other,Postgrad,0.8345
+461,NC,1,0,45-64,Black,HS or less,0.418
+464,TX,0,1,65+,Other,BA,0.7431
+465,CO,1,1,18-29,Black,Some college,2.3177
+467,MS,0,1,65+,White,HS or less,0.5272
+469,CT,0,0,65+,White,BA,0.7314
+471,AZ,1,1,30-44,White,BA,0.3776
+472,FL,0,1,65+,White,BA,0.4729
+473,WA,0,1,45-64,White,HS or less,1.1862
+474,IN,0,0,45-64,White,Some college,0.8077
+475,IL,1,1,30-44,White,Postgrad,0.7824
+479,IL,0,0,45-64,White,BA,1.8431
+482,NM,0,1,65+,White,Some college,0.7685
+483,MI,1,1,65+,White,Some college,0.2854
+484,TN,0,1,65+,White,HS or less,0.3726
+485,KS,0,1,30-44,White,Some college,0.5167
+486,LA,0,0,45-64,Other,Postgrad,0.9011
+487,CT,1,1,30-44,Black,BA,0.4298
+488,DC,1,1,45-64,White,Postgrad,1.4707
+490,PA,0,0,18-29,Other,HS or less,2.9693
+491,CA,0,0,65+,White,Some college,0.279
+493,MS,1,0,45-64,Black,Some college,0.3073
+494,NM,1,1,65+,Black,BA,1.1662
+495,SC,1,1,65+,Black,HS or less,0.5544
+497,WA,0,1,65+,White,HS or less,0.9614
+498,CA,1,0,45-64,Hispanic,BA,1.2058
+502,KS,1,1,45-64,White,Some college,0.6492
+504,NJ,1,0,30-44,Hispanic,BA,1.835
+505,CA,1,1,30-44,Hispanic,Some college,0.2542
+507,CA,0,0,65+,Hispanic,Postgrad,0.24
+509,KS,1,0,30-44,White,Some college,0.3878
+511,OK,0,0,65+,White,Some college,0.6418
+513,MI,0,1,65+,White,HS or less,0.4746
+514,IL,1,1,65+,White,Postgrad,0.4303
+515,TN,0,1,65+,White,Some college,0.2551
+517,TX,0,0,45-64,White,BA,0.6378
+518,VA,0,0,45-64,White,Some college,1.4091
+521,ID,0,1,45-64,White,BA,1.4842
+524,AR,0,1,18-29,White,BA,1.0265
+525,TN,1,0,30-44,White,HS or less,1.5828
+526,NM,0,1,65+,White,BA,0.359
+527,IL,1,0,65+,White,Postgrad,0.9216
+528,CA,0,0,18-29,Hispanic,Some college,0.5434
+529,CO,0,1,30-44,White,Some college,1.9183
+530,TN,0,0,45-64,White,Some college,0.2242
+531,IL,0,0,45-64,White,Some college,0.7458
+532,CA,0,1,45-64,White,Some college,1.8398
+537,SC,0,1,45-64,White,BA,0.5848
+538,OH,1,1,18-29,White,BA,1.002
+539,IN,1,1,45-64,White,Some college,0.6893
+540,TN,1,1,30-44,Black,BA,0.9356
+542,NJ,0,1,65+,White,BA,0.8957
+543,MS,1,1,18-29,Other,HS or less,1.8499
+544,AR,0,1,18-29,White,BA,0.707
+545,CO,0,1,45-64,White,Some college,1.0946
+547,IL,1,0,45-64,Black,Some college,1.607
+548,MI,1,0,30-44,White,Postgrad,0.9872
+551,KS,0,0,45-64,White,BA,0.3378
+552,WI,1,1,65+,White,BA,0.9549
+554,TX,0,0,30-44,White,BA,0.6316
+555,CT,0,1,65+,White,BA,0.3099
+556,WA,0,0,45-64,White,Postgrad,1.6524
+557,NC,0,1,30-44,White,HS or less,1.1512
+558,CA,0,1,45-64,White,BA,0.3412
+559,AR,0,0,45-64,White,Some college,0.3424
+560,OK,1,0,45-64,Black,Some college,0.9717
+561,IN,1,0,18-29,Black,Some college,0.5834
+563,CT,1,0,65+,Hispanic,Some college,0.7955
+566,NJ,0,1,65+,White,Some college,0.9582
+567,OH,1,0,65+,White,Postgrad,0.8717
+568,TX,1,1,45-64,Hispanic,HS or less,0.8085
+569,NY,1,1,45-64,Hispanic,HS or less,1.891
+570,CA,1,1,45-64,Hispanic,Some college,0.6686
+573,OH,1,0,18-29,White,BA,0.8754
+574,IL,1,0,45-64,Black,Some college,0.8465
+576,KS,0,1,65+,White,Some college,1.689
+577,MD,1,1,65+,White,HS or less,1.2396
+578,CA,1,0,30-44,Other,HS or less,0.5147
+579,OK,1,0,45-64,White,Postgrad,0.6911
+581,CO,1,0,18-29,Hispanic,HS or less,2.2636
+582,TN,0,1,65+,White,Some college,0.991
+586,NC,1,1,45-64,Black,BA,1.7241
+587,CA,0,0,65+,White,Postgrad,0.917
+590,IN,0,0,45-64,White,Some college,1.0533
+591,KS,0,1,18-29,White,HS or less,1.0713
+592,MD,1,0,18-29,Other,Some college,1.899
+594,TX,1,0,45-64,Hispanic,Some college,1.2425
+596,OK,0,1,18-29,Other,HS or less,1.0322
+598,CA,1,0,18-29,White,Some college,2.9675
+599,TX,1,1,65+,Black,Some college,0.8328
+600,NH,1,0,30-44,Other,BA,0.6351
+602,IN,0,0,18-29,Other,Some college,0.5532
+603,AR,0,0,45-64,Hispanic,Some college,0.6918
+604,TX,1,1,18-29,White,HS or less,0.9504
+606,NC,1,1,18-29,Black,HS or less,0.447
+607,KS,1,1,65+,White,Postgrad,0.5444
+608,WA,1,1,45-64,Other,Some college,2.9569
+609,NJ,0,0,65+,White,Postgrad,0.2594
+610,CA,1,0,65+,Hispanic,Some college,0.2614
+611,PA,0,0,30-44,Other,Some college,0.32
+612,CA,1,1,30-44,White,BA,0.3922
+614,NC,0,1,65+,White,Postgrad,1.059
+615,IL,1,1,30-44,Black,Some college,1.0293
+617,AR,0,1,65+,White,Some college,0.7993
+619,TN,0,0,45-64,White,Some college,0.5655
+620,MN,1,1,45-64,White,Some college,0.5469
+621,MA,1,0,30-44,White,BA,1.6061
+622,DC,1,1,18-29,Other,BA,1.1923
+624,CA,1,0,45-64,White,BA,1.1074
+626,OH,1,1,30-44,White,BA,0.7117
+627,FL,1,1,65+,White,Some college,0.9458
+628,CO,1,1,45-64,Hispanic,HS or less,0.4593
+629,OK,0,0,45-64,White,BA,0.6911
+630,OH,0,1,45-64,White,HS or less,2.1362
+636,CA,1,0,18-29,Hispanic,HS or less,0.698
+637,SC,1,1,45-64,Black,Some college,0.3387
+638,OH,0,0,65+,White,HS or less,0.3625
+641,WA,1,0,45-64,White,BA,0.5424
+644,NC,0,1,45-64,White,BA,1.0497
+645,DC,1,1,18-29,White,Postgrad,1.1477
+646,MI,0,0,45-64,White,Some college,0.4553
+647,IL,1,0,30-44,Black,HS or less,2.3989
+648,MD,0,0,45-64,White,Some college,0.8011
+649,NC,1,1,45-64,Black,Some college,1.1138
+650,OH,1,0,18-29,Black,BA,0.6199
+651,OK,1,0,65+,Black,HS or less,0.7534
+653,IL,1,1,45-64,White,Some college,0.2848
+656,WI,0,1,45-64,White,Some college,1.2241
+659,NJ,1,1,30-44,Black,Some college,0.5532
+660,ID,0,0,30-44,White,BA,1.5316
+661,OH,0,1,18-29,White,BA,1.0454
+663,IL,1,1,45-64,Black,Postgrad,0.6221
+664,ID,0,0,45-64,White,Some college,0.2626
+665,NM,1,1,30-44,White,Postgrad,0.6756
+666,NC,1,1,30-44,White,HS or less,1.0789
+667,VA,1,0,45-64,White,Postgrad,0.801
+668,KS,0,1,45-64,White,Some college,0.3336
+669,TN,1,1,45-64,White,BA,2.1655
+676,KS,0,0,45-64,Other,Some college,0.3137
+679,NY,1,0,45-64,Black,HS or less,1.3443
+681,GA,1,0,30-44,Other,Postgrad,0.4782
+682,CA,1,1,30-44,Hispanic,Some college,0.3033
+683,AZ,0,1,45-64,Other,HS or less,1.6024
+685,PA,0,1,30-44,White,HS or less,1.0345
+686,NH,1,1,45-64,White,BA,1.4207
+687,TX,0,1,45-64,White,BA,0.5618
+688,TN,1,0,65+,White,HS or less,1.3403
+689,TN,0,0,45-64,White,HS or less,0.3618
+690,MA,1,0,18-29,Hispanic,Postgrad,0.7433
+692,NJ,0,1,45-64,White,Some college,1.2593
+693,TN,0,0,65+,White,Postgrad,0.2173
+694,KS,1,0,45-64,White,BA,0.4746
+695,NC,1,0,45-64,Black,Some college,0.6646
+696,AR,0,1,65+,White,Some college,0.2988
+697,OH,1,1,45-64,White,BA,1.4234
+698,MN,0,0,45-64,White,Some college,0.8301
+699,MA,1,1,65+,White,HS or less,0.6919
+700,OK,0,0,65+,White,Postgrad,0.861
+701,ID,0,1,30-44,White,Some college,0.7365
+704,TN,1,0,65+,White,Postgrad,0.7934
+705,TN,1,1,18-29,White,HS or less,1.4983
+706,MA,1,0,30-44,White,Postgrad,0.9459
+709,TX,1,1,65+,Hispanic,HS or less,0.721
+710,WA,0,0,65+,White,Postgrad,0.3022
+711,AZ,1,1,65+,White,Postgrad,0.8886
+712,NY,1,0,45-64,White,Some college,2.1391
+713,WA,1,1,30-44,Other,HS or less,1.1249
+714,CA,1,0,45-64,Hispanic,HS or less,0.6344
+715,TN,0,0,65+,White,HS or less,0.6751
+717,TX,0,1,45-64,White,BA,0.5769
+718,MD,1,1,45-64,Other,Some college,0.7693
+720,KS,0,0,65+,White,Postgrad,0.1235
+721,OK,0,1,65+,White,HS or less,0.868
+722,MA,1,1,30-44,White,BA,1.1656
+723,CA,1,0,30-44,White,Postgrad,0.9494
+724,TX,1,0,45-64,Hispanic,Some college,0.366
+728,NJ,0,0,45-64,White,Postgrad,1.8603
+729,OK,0,0,30-44,Hispanic,HS or less,0.5613
+731,MA,0,0,65+,White,HS or less,0.6018
+735,IL,0,1,65+,White,Postgrad,0.0993
+737,NY,1,1,45-64,White,BA,1.5698
+740,CA,1,1,30-44,Hispanic,Some college,0.4602
+741,SC,0,0,30-44,Other,Some college,0.5602
+742,NH,1,0,45-64,White,BA,0.7929
+744,WI,0,0,30-44,Other,HS or less,0.8967
+745,TX,1,1,30-44,Black,Some college,0.5134
+746,IN,0,0,45-64,White,HS or less,0.5384
+747,DC,1,1,30-44,White,BA,0.8212
+748,TX,0,1,65+,White,Postgrad,0.3419
+749,IN,1,0,65+,Hispanic,BA,0.5785
+750,IL,0,0,45-64,White,Postgrad,0.317
+752,TN,1,0,30-44,Black,Postgrad,0.6961
+753,FL,1,1,45-64,Hispanic,Postgrad,0.7289
+754,AR,1,0,65+,White,BA,0.3801
+755,KS,0,0,45-64,White,BA,2.5844
+756,FL,0,0,65+,White,BA,0.397
+757,CA,0,0,45-64,Hispanic,HS or less,0.6556
+759,IL,0,0,30-44,White,HS or less,0.11
+761,MI,1,0,65+,White,HS or less,0.8901
+763,MS,0,0,30-44,White,Some college,0.2836
+765,IN,0,1,30-44,White,Some college,0.8642
+767,IL,1,0,30-44,Black,Some college,0.5801
+768,IL,0,1,45-64,White,BA,0.666
+769,TN,0,1,45-64,White,HS or less,1.0692
+770,GA,0,1,65+,White,Postgrad,0.7814
+771,TX,0,0,45-64,White,Some college,0.6708
+775,CA,1,0,65+,White,Postgrad,0.4085
+776,NJ,1,0,30-44,Black,Some college,0.2717
+777,CA,1,0,30-44,White,Some college,0.3453
+778,KS,1,0,65+,White,Postgrad,0.3886
+781,CA,0,1,45-64,Other,Some college,0.8386
+782,MD,1,1,65+,White,HS or less,1.2396
+783,MN,1,0,65+,White,Postgrad,0.5724
+788,WA,0,0,45-64,White,HS or less,0.5253
+790,ID,1,1,18-29,White,Some college,0.7321
+791,IL,1,1,30-44,Black,Some college,0.6122
+792,DC,1,1,30-44,White,BA,1.0416
+793,OH,0,1,65+,White,Some college,0.737
+794,MN,1,1,45-64,White,Some college,0.8942
+795,MS,0,1,18-29,White,HS or less,1.3407
+799,CA,0,0,65+,Hispanic,Some college,0.2316
+800,NC,1,1,65+,Black,HS or less,0.2383
+801,IL,0,1,45-64,White,Postgrad,0.4403
+802,CT,1,1,45-64,Black,Postgrad,3.7482
+804,CO,0,0,65+,White,HS or less,0.8503
+806,NC,0,1,30-44,White,Some college,0.7574
+807,ID,0,1,65+,White,Postgrad,0.499
+809,OK,0,1,18-29,White,Some college,0.7627
+810,MA,0,1,30-44,White,Some college,1.4687
+811,TX,1,1,18-29,Black,Postgrad,0.3434
+812,KS,1,1,65+,White,Some college,0.4948
+813,CO,1,1,30-44,White,Postgrad,1.7368
+814,TX,1,0,45-64,Hispanic,HS or less,0.3544
+815,SC,1,1,18-29,Black,HS or less,0.4669
+817,ID,0,0,45-64,White,HS or less,1.8087
+820,MI,0,0,30-44,White,Postgrad,0.3619
+821,AZ,1,1,18-29,Other,Some college,2.9867
+822,TN,0,1,18-29,White,HS or less,0.3615
+823,MD,1,1,45-64,White,Postgrad,0.3456
+824,NJ,0,0,65+,White,HS or less,1.3267
+826,CO,1,1,65+,White,Some college,0.6582
+828,FL,0,0,45-64,White,HS or less,4.414
+829,FL,0,1,45-64,White,HS or less,1.5475
+832,NC,0,0,18-29,White,Some college,0.5023
+834,CT,1,1,45-64,White,Postgrad,0.9218
+835,PA,1,0,65+,White,Some college,0.4869
+837,TN,0,1,45-64,White,Some college,0.4
+840,MN,0,1,45-64,White,HS or less,0.8812
+841,GA,0,1,65+,White,HS or less,0.3685
+842,ID,1,0,18-29,White,Some college,1.9281
+843,MD,0,1,45-64,White,Postgrad,0.8019
+844,IL,1,0,45-64,White,Some college,0.7228
+845,IL,1,0,45-64,Other,Postgrad,0.6929
+848,OH,0,1,18-29,White,Some college,1.511
+849,MD,1,1,45-64,Hispanic,HS or less,0.6273
+850,CA,0,1,45-64,White,HS or less,0.7293
+851,KS,1,0,45-64,White,Some college,1.0596
+853,TN,1,0,30-44,White,Postgrad,0.9574
+854,IL,1,0,45-64,White,HS or less,1.9488
+856,IN,0,1,65+,White,HS or less,0.5617
+859,TX,0,1,45-64,Hispanic,BA,0.9324
+861,OK,0,0,65+,White,HS or less,1.4545
+863,VA,0,0,45-64,White,BA,0.7114
+864,MD,1,1,45-64,Black,Postgrad,1.1348
+865,TX,0,0,45-64,White,Some college,0.6552
+868,NJ,1,1,30-44,Hispanic,Some college,0.407
+870,CO,1,0,30-44,Hispanic,HS or less,0.9672
+871,IN,0,1,18-29,White,HS or less,2.2695
+872,NC,1,0,45-64,Black,Some college,0.2164
+874,TX,1,1,45-64,White,Some college,0.1832
+875,WI,0,0,45-64,White,HS or less,1.7591
+880,AR,1,0,45-64,Other,Postgrad,0.7807
+881,PA,1,0,45-64,White,HS or less,1.8356
+882,CO,1,1,65+,White,Some college,0.5473
+883,MN,1,1,30-44,Hispanic,Some college,0.871
+884,TX,0,0,18-29,Hispanic,Some college,0.5853
+886,CA,0,0,45-64,White,HS or less,0.7411
+887,IN,0,0,65+,White,Postgrad,0.9992
+888,MI,0,1,45-64,White,BA,1.2733
+889,KS,1,1,30-44,Hispanic,HS or less,0.8966
+890,CA,1,0,45-64,White,Some college,0.5516
+891,OH,0,0,18-29,White,HS or less,3.4154
+892,PA,0,0,30-44,White,BA,0.9937
+893,MS,0,1,18-29,White,HS or less,1.0009
+894,MS,0,1,45-64,White,Some college,0.2689
+895,ID,1,0,45-64,White,Postgrad,0.7222
+898,CA,1,1,65+,White,Postgrad,0.514
+899,NC,0,1,30-44,White,Some college,0.7899
+900,NC,1,1,45-64,Black,HS or less,0.2314
+901,WI,1,1,30-44,White,BA,0.4125
+902,NC,1,0,45-64,Black,HS or less,0.4265
+903,MA,1,0,65+,White,Postgrad,1.0574
+907,TX,1,1,45-64,Hispanic,HS or less,0.3068
+908,KS,1,1,30-44,White,HS or less,0.7274
+912,MS,1,1,45-64,Black,Some college,0.3607
+913,TN,1,0,45-64,White,Some college,0.8414
+914,SC,1,0,65+,White,Postgrad,0.603
+917,TX,0,0,45-64,Hispanic,BA,0.9032
+919,FL,0,1,65+,White,HS or less,0.5855
+920,WA,0,0,45-64,White,BA,1.5502
+923,CT,1,1,30-44,White,Postgrad,0.8663
+924,AZ,0,0,65+,White,HS or less,0.5355
+927,OK,1,0,45-64,White,Some college,0.6418
+928,CA,0,1,30-44,White,BA,0.9264
+929,WA,0,1,45-64,White,Some college,0.3561
+933,AZ,0,1,30-44,White,Some college,1.1173
+934,ID,1,1,30-44,White,Postgrad,0.4226
+935,TX,1,0,18-29,Hispanic,Some college,0.6211
+936,CA,1,0,18-29,Hispanic,Some college,0.8885
+937,MA,1,0,30-44,Hispanic,BA,0.9791
+938,CT,0,1,45-64,Hispanic,Some college,0.4461
+939,MA,1,1,45-64,White,BA,0.4663
+941,IL,0,0,65+,Other,Postgrad,0.2401
+942,WA,1,1,65+,White,Some college,0.3583
+944,NY,1,0,65+,White,HS or less,2.5678
+945,KS,0,1,45-64,White,Some college,0.1499
+946,CA,0,0,65+,White,HS or less,0.9748
+948,MD,1,0,45-64,White,Postgrad,1.3159
+950,IL,1,0,30-44,White,Some college,0.6587
+951,CA,1,1,65+,White,Some college,0.3487
+952,IL,1,0,65+,White,HS or less,1.2935
+953,WI,1,0,45-64,White,BA,1.0947
+954,GA,0,1,45-64,White,BA,0.8688
+955,WI,1,0,45-64,White,Some college,0.4555
+956,TN,0,1,45-64,White,BA,0.2686
+957,CA,1,1,30-44,White,Postgrad,0.6111
+959,CA,1,1,65+,Black,Some college,0.3074
+961,IL,0,1,65+,White,HS or less,1.7794
+962,TN,1,0,45-64,Black,BA,1.6822
+963,NJ,0,0,18-29,White,HS or less,1.845
+964,OH,0,0,30-44,White,BA,0.787
+965,TX,1,0,18-29,Hispanic,Some college,0.2137
+966,ID,0,0,18-29,White,Some college,0.5785
+967,DC,1,0,45-64,White,Postgrad,0.4087
+970,TN,0,0,45-64,White,BA,0.6069
+971,AR,0,1,45-64,White,Some college,0.2976
+973,PA,1,1,45-64,Black,Some college,1.3052
+974,IL,1,1,65+,White,Some college,1.7266
+977,CO,1,1,45-64,Other,Some college,1.8051
+979,NH,0,1,45-64,White,BA,0.3404
+984,AZ,1,1,45-64,Other,Some college,0.4732
+985,CA,1,0,30-44,Hispanic,HS or less,0.419
+987,FL,0,1,45-64,White,BA,1.8244
+988,MD,0,1,30-44,White,BA,0.6222
+989,LA,1,1,65+,Black,Some college,0.4179
+990,KS,0,1,45-64,White,Some college,0.5763
+995,MI,0,1,65+,White,BA,0.1974
+996,MN,0,1,30-44,White,Some college,0.4244
+997,IL,0,1,45-64,White,Some college,0.3616
+998,IL,1,1,30-44,Black,Some college,0.7489
+999,TN,0,1,30-44,White,HS or less,0.9271
+1000,NY,1,0,18-29,White,HS or less,6.8139
+1001,OH,1,0,18-29,White,BA,0.8754
+1002,KS,1,1,65+,White,BA,0.8246
+1003,KS,0,0,45-64,White,BA,0.3118
+1004,TX,0,1,65+,White,BA,1.8292
+1005,CA,0,0,30-44,Hispanic,HS or less,0.8527
+1006,NC,1,0,45-64,White,Postgrad,0.7924
+1008,AZ,0,0,65+,White,Some college,1.0236
+1009,KS,1,0,65+,White,Some college,0.8552
+1010,NJ,1,1,45-64,Hispanic,Postgrad,1.3769
+1012,CA,0,1,65+,White,HS or less,1.2361
+1013,NH,0,1,30-44,White,Some college,1.0226
+1014,MI,0,0,45-64,White,HS or less,0.7805
+1015,NY,1,0,65+,White,Some college,1.4051
+1016,CO,1,0,65+,Hispanic,HS or less,0.9594
+1017,WI,0,1,65+,White,BA,0.4692
+1021,KS,0,1,45-64,White,HS or less,0.6441
+1022,AR,0,0,65+,White,Some college,0.6438
+1023,OH,1,1,18-29,Black,BA,0.7215
+1024,GA,0,0,65+,White,HS or less,1.3869
+1025,NM,1,1,30-44,White,Some college,2.5223
+1028,TN,1,1,30-44,Other,HS or less,0.539
+1029,GA,1,1,18-29,Hispanic,Some college,1.4837
+1031,KS,0,1,45-64,White,Postgrad,1.7667
+1032,ID,1,0,18-29,White,BA,1.1257
+1033,CA,0,0,45-64,White,BA,0.2813
+1034,MS,1,1,30-44,Black,HS or less,0.5516
+1035,CA,1,1,65+,White,Postgrad,1.0076
+1037,IL,0,0,30-44,White,Postgrad,0.6381
+1039,TN,0,1,30-44,White,Postgrad,0.6189
+1042,TX,0,0,45-64,Hispanic,HS or less,0.3305
+1043,WI,1,1,65+,White,Postgrad,0.6769
+1044,IL,0,0,30-44,White,Some college,1.5898
+1046,PA,1,1,65+,White,HS or less,0.7556
+1047,MD,1,0,45-64,Black,BA,0.9365
+1049,NJ,1,1,30-44,Black,Some college,0.77
+1051,MS,1,1,30-44,White,Some college,0.6868
+1053,TX,1,1,45-64,Hispanic,HS or less,0.9707
+1054,MA,1,0,18-29,Other,Postgrad,0.9155
+1056,IL,0,0,30-44,White,BA,0.6333
+1059,GA,0,0,30-44,White,BA,0.5396
+1060,CT,0,0,65+,White,Some college,0.7801
+1061,IL,0,1,65+,White,HS or less,1.4785
+1062,CA,1,1,30-44,Hispanic,Some college,0.517
+1063,NJ,1,0,45-64,White,Some college,0.543
+1064,NC,0,0,18-29,Hispanic,HS or less,0.356
+1066,IL,1,0,45-64,White,HS or less,0.3591
+1067,CA,1,0,65+,White,BA,1.1074
+1068,KS,1,1,18-29,White,Some college,1.6535
+1069,WI,1,1,45-64,White,Postgrad,0.4313
+1070,PA,0,0,30-44,White,Some college,1.7846
+1072,NC,0,0,65+,White,HS or less,0.4188
+1073,NH,1,1,65+,White,BA,0.9196
+1074,OK,0,1,18-29,White,Some college,0.3313
+1075,IL,1,1,65+,White,HS or less,1.0662
+1076,CA,0,1,65+,White,Some college,1.4032
+1079,NC,1,1,45-64,White,HS or less,2.7677
+1081,KS,0,1,45-64,White,BA,0.5793
+1083,TX,1,1,30-44,Hispanic,Some college,0.3035
+1085,MA,1,1,65+,White,Some college,0.6537
+1086,MA,1,0,18-29,White,BA,1.1076
+1087,TN,0,0,45-64,White,BA,0.962
+1088,TN,0,0,45-64,White,BA,0.673
+1091,AR,0,0,30-44,Hispanic,Some college,0.3473
+1092,TN,0,0,65+,White,BA,0.5636
+1094,CO,1,1,30-44,White,Postgrad,1.7368
+1095,AR,1,0,18-29,Hispanic,Some college,1.159
+1096,FL,0,1,65+,White,Some college,0.3689
+1099,TX,1,0,30-44,Black,HS or less,1.1355
+1101,LA,0,0,18-29,White,HS or less,3.4936
+1102,LA,0,0,18-29,White,HS or less,2.1372
+1103,MA,0,1,65+,White,BA,0.6629
+1104,TN,0,1,65+,White,HS or less,1.055
+1105,DC,1,1,18-29,White,BA,0.9149
+1108,FL,0,1,45-64,White,HS or less,0.5377
+1111,NC,1,0,18-29,Black,HS or less,0.9786
+1112,MD,1,0,45-64,White,BA,0.6757
+1113,TN,0,0,45-64,Other,HS or less,0.1399
+1115,ID,0,0,65+,White,Postgrad,1.0686
+1116,MD,1,0,18-29,Black,BA,0.7304
+1117,NH,1,1,45-64,White,Some college,0.4191
+1123,NM,0,1,45-64,White,BA,0.2873
+1128,ID,0,1,30-44,White,Some college,0.7365
+1130,NC,1,1,65+,Black,HS or less,1.1133
+1131,TN,1,1,65+,White,Some college,0.3254
+1132,TN,0,0,65+,White,Some college,1.277
+1133,IN,0,0,18-29,White,BA,0.4696
+1136,CA,1,1,18-29,Hispanic,Some college,0.5415
+1138,LA,0,0,45-64,White,HS or less,0.9698
+1139,AZ,1,1,45-64,Hispanic,HS or less,0.5264
+1140,CO,0,1,18-29,White,Some college,4.2176
+1141,MA,1,0,65+,White,HS or less,0.7333
+1142,MS,0,1,45-64,White,HS or less,1.2092
+1143,IL,0,0,30-44,White,Some college,0.7949
+1145,TN,0,1,30-44,White,Some college,0.3029
+1147,MA,1,1,30-44,White,Postgrad,1.4687
+1148,VA,1,0,45-64,Black,HS or less,1.1094
+1150,NC,1,1,30-44,White,Some college,1.324
+1151,CA,1,1,18-29,White,BA,0.4625
+1152,DC,1,1,30-44,Black,Some college,0.4878
+1153,NY,1,1,45-64,Black,Some college,0.5697
+1154,LA,0,0,65+,White,Some college,0.8031
+1155,NC,0,0,65+,White,HS or less,1.0384
+1156,IL,0,1,65+,White,HS or less,1.1511
+1157,TX,1,1,18-29,Hispanic,Some college,1.2252
+1159,CA,1,0,65+,White,Postgrad,0.2521
+1160,CA,1,0,45-64,White,HS or less,1.3108
+1162,GA,0,0,65+,White,Postgrad,0.2628
+1163,NC,1,1,18-29,Black,HS or less,0.3886
+1164,MD,1,1,45-64,White,Some college,0.5568
+1165,OH,0,0,18-29,White,Some college,2.8367
+1167,CA,1,1,45-64,Other,Some college,0.6896
+1170,MD,1,0,30-44,White,Postgrad,0.6036
+1171,TX,0,1,45-64,White,Some college,1.4991
+1172,KS,0,1,65+,White,HS or less,0.7705
+1173,CO,0,1,65+,White,Some college,0.4732
+1175,CT,0,1,18-29,White,Some college,1.3355
+1176,TN,0,1,45-64,White,Some college,1.4078
+1177,DC,1,1,45-64,White,Postgrad,1.0449
+1180,CA,1,1,65+,White,Postgrad,1.4148
+2001,CA,1,0,45-64,White,Some college,1.7885
+2003,CA,1,0,45-64,White,Some college,0.9864
+2004,CA,1,1,18-29,Hispanic,Some college,2.996
+2006,NC,1,0,30-44,White,HS or less,1.0288
+2007,NC,1,0,18-29,White,BA,0.4232
+2008,TX,0,1,45-64,White,HS or less,3.2933
+2009,CO,1,1,45-64,White,Some college,0.7222
+2011,NV,1,1,30-44,Black,BA,1.2798
+2012,NC,0,0,45-64,Other,HS or less,0.6143
+2013,MD,0,0,45-64,White,BA,0.8567
+2014,TX,0,1,45-64,White,Some college,1.5107
+2015,AR,0,1,30-44,White,Postgrad,0.8361
+2016,TX,0,0,45-64,White,Some college,1.5145
+2017,NY,1,0,30-44,Black,Some college,1.847
+2018,WV,1,1,45-64,White,Postgrad,0.8221
+2019,CA,0,0,45-64,White,Some college,0.9864
+2020,NC,0,0,45-64,Other,Some college,1.5188
+2021,MI,0,1,45-64,White,BA,1.9507
+2023,OH,1,0,45-64,White,Some college,0.3874
+2025,GA,0,1,45-64,White,HS or less,1.3186
+2026,TN,1,1,65+,Black,Some college,0.5522
+2027,NC,0,0,45-64,White,BA,1.5188
+2028,CA,0,0,65+,White,Some college,0.6845
+2029,CA,0,1,18-29,White,Some college,1.5861
+2031,CT,1,1,45-64,White,Postgrad,0.9221
+2032,PA,1,1,45-64,Black,Some college,0.6866
+2033,OH,1,1,45-64,White,Postgrad,0.9151
+2034,OH,0,1,65+,White,HS or less,0.7421
+2035,SC,0,0,65+,White,Some college,0.3543
+2036,OR,1,0,65+,White,HS or less,1.8685
+2038,OH,1,1,30-44,Black,Some college,0.3536
+2041,ME,1,1,30-44,White,BA,0.3943
+2044,WA,0,0,45-64,White,Some college,0.8334
+2046,MN,1,0,65+,White,HS or less,1.3929
+2047,FL,1,1,30-44,Black,BA,0.5399
+2049,KY,1,1,45-64,Black,Some college,2.1918
+2050,MD,1,1,30-44,Black,HS or less,1.3702
+2053,KY,0,0,45-64,White,HS or less,1.4994
+2056,IA,1,1,45-64,White,HS or less,1.6558
+2057,OR,1,1,45-64,Hispanic,BA,1.31
+2058,FL,1,1,65+,White,BA,0.3617
+2059,OR,1,0,18-29,White,Some college,1.0178
+2060,NJ,1,1,65+,White,Some college,0.425
+2061,TN,0,1,65+,White,Some college,1.2904
+2062,OH,1,1,18-29,White,Postgrad,1.2887
+2063,TN,0,1,18-29,White,Some college,4.0402
+2065,MS,1,0,65+,Black,Some college,0.9075
+2067,NY,0,0,45-64,White,Postgrad,1.1065
+2068,NC,0,0,30-44,White,BA,0.4566
+2069,MN,1,1,18-29,Black,Some college,0.2911
+2070,OR,0,1,45-64,Other,Some college,0.9072
+2073,MN,1,1,45-64,White,Some college,0.3634
+2074,TX,0,1,30-44,Hispanic,Postgrad,0.9992
+2075,AL,0,0,30-44,White,Some college,1.7516
+2076,AZ,1,1,18-29,Hispanic,Some college,1.1864
+2077,FL,0,0,65+,White,BA,1.0539
+2078,AZ,0,0,45-64,White,Some college,0.8959
+2079,IL,0,0,45-64,White,HS or less,1.1714
+2080,WI,0,0,30-44,White,BA,0.4382
+2082,SC,1,1,65+,White,HS or less,1.3383
+2083,FL,1,0,30-44,Other,Some college,0.3362
+2084,WI,0,0,30-44,White,Some college,0.9579
+2087,FL,0,1,45-64,White,Some college,0.9914
+2088,MN,1,1,30-44,White,HS or less,1.5694
+2089,CA,1,1,65+,White,Some college,0.3959
+2090,MA,0,0,65+,White,Postgrad,0.6697
+2091,TX,0,0,65+,Other,BA,0.7098
+2092,CA,1,0,45-64,White,Some college,1.0613
+2094,PA,0,1,30-44,White,Some college,1.2757
+2095,CA,0,1,30-44,White,BA,0.961
+2096,VT,0,0,18-29,White,Some college,1.5898
+2097,HI,1,1,65+,White,Postgrad,0.9969
+2099,CO,1,0,45-64,Other,Postgrad,1.4407
+2101,NY,1,1,65+,White,Postgrad,0.3537
+2103,TN,1,1,30-44,White,BA,0.9901
+2106,MI,0,0,65+,White,Some college,0.6438
+2107,ND,0,0,45-64,Other,HS or less,1.6476
+2109,WA,0,0,45-64,Hispanic,Some college,1.5031
+2110,AZ,1,1,65+,White,Postgrad,0.738
+2112,FL,1,0,65+,Black,Some college,0.4855
+2113,WV,0,1,18-29,White,Some college,0.7607
+2114,MI,0,1,45-64,White,HS or less,2.6619
+2115,NY,1,1,65+,Black,Some college,0.5665
+2116,CA,1,1,30-44,Other,Some college,0.354
+2118,PA,1,0,65+,White,Postgrad,0.6115
+2121,MI,0,1,45-64,White,BA,0.4239
+2122,MN,1,0,45-64,White,Postgrad,0.9114
+2123,CA,1,1,45-64,White,Some college,1.0139
+2125,OH,1,0,65+,White,Some college,0.612
+2126,PA,1,0,45-64,Other,Postgrad,0.6927
+2127,WY,0,0,45-64,White,BA,0.3482
+2128,MN,0,1,30-44,White,BA,0.8707
+2129,NY,0,0,45-64,White,BA,1.0305
+2130,AL,0,0,30-44,White,HS or less,1.5447
+2133,NC,1,1,45-64,Other,BA,0.6767
+2134,FL,0,1,65+,White,HS or less,1.7232
+2136,AZ,1,0,30-44,White,Postgrad,0.7709
+2137,WY,1,1,30-44,White,BA,0.8112
+2138,CA,0,1,45-64,White,Some college,0.426
+2140,VA,1,0,18-29,White,Postgrad,0.9042
+2143,TX,1,1,65+,White,Some college,0.3899
+2144,CA,1,1,45-64,Hispanic,Postgrad,0.6383
+2145,CA,1,1,30-44,Hispanic,HS or less,0.8106
+2146,TX,0,1,30-44,White,Postgrad,0.8795
+2148,NC,1,1,18-29,Black,Some college,1.1764
+2149,PA,1,1,45-64,White,Postgrad,0.8419
+2150,TX,1,1,30-44,Hispanic,HS or less,1.1656
+2152,FL,1,1,30-44,White,BA,0.7494
+2153,NV,0,1,65+,White,BA,0.7222
+2154,TX,0,1,45-64,Other,Some college,0.8001
+2157,GA,1,0,45-64,Black,BA,0.4729
+2159,NC,0,0,18-29,White,BA,0.589
+2160,MI,0,0,30-44,White,BA,0.3481
+2162,WA,0,0,30-44,White,HS or less,1.4993
+2163,TX,0,0,30-44,White,BA,0.4232
+2166,CA,1,1,45-64,White,BA,0.7969
+2168,FL,1,1,45-64,Hispanic,BA,0.4692
+2169,TX,0,0,45-64,White,Some college,1.2055
+2170,PA,0,1,45-64,White,HS or less,2.0
+2172,NE,1,0,45-64,Hispanic,HS or less,1.1559
+2173,IN,1,1,65+,White,Some college,0.3947
+2174,WI,1,1,45-64,White,BA,0.3845
+2175,LA,0,1,65+,White,Postgrad,1.2792
+2176,WA,1,1,65+,White,BA,0.3764
+2178,NJ,0,0,65+,White,Postgrad,0.4524
+2179,TX,1,0,30-44,Other,Postgrad,0.5928
+2180,PA,1,1,65+,White,Some college,0.7259
+2182,HI,1,0,30-44,White,BA,0.4453
+2184,KY,1,1,65+,White,Postgrad,0.8491
+2185,MO,1,0,65+,White,BA,0.3895
+2186,PA,1,0,65+,White,Some college,0.4163
+2187,WI,0,0,45-64,White,Some college,1.1594
+2189,IN,0,1,30-44,White,BA,0.9151
+2190,AZ,0,0,30-44,White,Postgrad,0.6956
+2194,TX,0,1,65+,White,Some college,0.3979
+2195,CA,1,1,30-44,Black,BA,0.6356
+2196,TX,1,0,30-44,White,HS or less,1.582
+2197,WI,1,0,45-64,White,BA,0.6647
+2198,PA,1,0,45-64,White,HS or less,0.5567
+2200,NV,1,1,30-44,White,Postgrad,0.9577
+2201,GA,1,1,45-64,Black,BA,0.6759
+2202,IL,1,0,30-44,White,BA,0.7438
+2204,IN,0,1,45-64,White,HS or less,2.2233
+2206,SC,0,1,18-29,White,HS or less,2.7351
+2209,NY,0,1,30-44,Other,HS or less,0.5348
+2210,AZ,1,0,45-64,White,Postgrad,0.6253
+2211,NC,0,1,45-64,Other,Postgrad,0.3438
+2212,MO,1,1,45-64,White,HS or less,1.4277
+2214,NC,1,0,30-44,Black,Postgrad,1.2069
+2216,UT,0,0,65+,White,BA,1.0477
+2217,AR,0,1,65+,White,Some college,0.7606
+2219,OH,0,1,45-64,White,HS or less,1.665
+2221,TX,0,0,30-44,Hispanic,Some college,1.0222
+2222,NM,1,0,45-64,White,Postgrad,1.241
+2224,NC,1,1,45-64,Black,HS or less,4.5139
+2225,KY,1,1,65+,White,Some college,0.4137
+2226,NM,0,1,45-64,White,Some college,1.2365
+2228,NC,0,0,65+,White,BA,0.373
+2229,FL,0,1,45-64,White,Some college,1.9234
+2231,MT,1,1,18-29,White,HS or less,2.7865
+2232,MI,0,0,45-64,White,Postgrad,0.8063
+2233,OH,0,0,45-64,White,BA,0.317
+2234,CA,1,0,30-44,White,HS or less,1.0575
+2237,OH,0,1,65+,White,BA,0.7643
+2240,TX,0,0,30-44,White,Some college,1.3767
+2241,TX,1,1,45-64,Hispanic,BA,0.368
+2242,NJ,1,1,45-64,Hispanic,HS or less,2.4582
+2243,WV,0,1,65+,White,BA,0.8222
+2244,MA,1,1,65+,White,BA,0.795
+2245,TX,0,0,65+,White,Some college,0.3819
+2246,MI,0,1,65+,White,HS or less,1.6659
+2247,TX,0,0,45-64,White,Some college,0.5231
+2248,PA,0,1,45-64,White,Some college,0.8754
+2250,CA,0,1,45-64,White,HS or less,1.5873
+2251,NV,0,0,65+,Hispanic,Some college,1.1448
+2253,NC,1,1,45-64,Black,Some college,1.2652
+2254,CA,1,1,45-64,White,Some college,0.8126
+2255,WA,1,0,45-64,White,Postgrad,1.0613
+2256,CA,1,1,45-64,Black,BA,1.3791
+2257,MA,1,1,45-64,Hispanic,Some college,3.0348
+2258,CA,1,0,30-44,Other,BA,0.3457
+2259,MD,0,0,30-44,White,Some college,0.7749
+2260,CA,0,0,45-64,White,Postgrad,0.6253
+2262,NJ,0,1,45-64,Other,BA,0.6617
+2264,MD,1,0,30-44,Black,Some college,0.89
+2265,NY,1,0,30-44,White,BA,0.4844
+2267,MA,1,1,65+,White,Some college,0.3874
+2268,MO,0,1,30-44,White,Some college,0.8626
+2270,AZ,1,1,65+,Other,HS or less,0.5731
+2271,SC,1,0,30-44,Black,BA,0.3275
+2273,GA,0,0,45-64,White,HS or less,0.9977
+2274,CO,0,0,30-44,White,Postgrad,1.4775
+2275,PA,1,0,30-44,White,HS or less,0.921
+2276,ID,0,0,45-64,White,Postgrad,1.3695
+2277,WY,0,0,18-29,White,Some college,0.8568
+2278,TX,0,0,45-64,White,Some college,1.637
+2281,NV,1,0,18-29,Hispanic,Some college,1.5872
+2284,MO,1,1,30-44,White,Postgrad,0.8576
+2285,MD,0,0,45-64,White,Postgrad,0.6254
+2286,FL,1,1,30-44,White,Postgrad,0.9534
+2289,MS,0,1,30-44,White,Postgrad,0.8873
+2292,NY,1,0,30-44,Black,Some college,0.8614
+2293,NY,1,1,30-44,White,BA,0.4672
+2295,FL,0,0,45-64,White,HS or less,1.1083
+2296,AZ,0,0,65+,White,Some college,0.7525
+2297,GA,0,0,65+,White,HS or less,1.0816
+2298,CO,1,1,30-44,White,Some college,0.8112
+2299,FL,1,0,18-29,Hispanic,Some college,0.3361
+2300,CA,1,0,18-29,Black,HS or less,1.8681
+2301,IN,0,0,65+,White,BA,0.6438
+2305,OR,0,1,45-64,White,Postgrad,1.6209
+2306,WI,1,1,30-44,White,BA,0.8402
+2307,NY,1,0,45-64,White,Postgrad,0.9796
+2308,CA,1,1,30-44,Other,HS or less,3.1537
+2310,ME,0,1,45-64,White,HS or less,1.5352
+2313,AL,0,0,65+,White,HS or less,1.4994
+2314,FL,1,1,65+,Black,HS or less,2.561
+2315,IA,0,1,65+,White,HS or less,1.2985
+2316,DC,1,1,45-64,Hispanic,Postgrad,0.8693
+2317,NC,1,1,45-64,White,Some college,0.8548
+2319,LA,1,0,45-64,Black,HS or less,1.3445
+2320,MI,1,0,65+,White,Some college,0.5224
+2322,GA,1,1,45-64,Other,Some college,0.8027
+2323,IA,0,0,45-64,White,HS or less,0.6814
+2324,TN,0,0,65+,White,BA,0.3551
+2325,MT,1,1,30-44,White,Postgrad,0.7711
+2327,MN,1,0,45-64,White,BA,0.3459
+2328,LA,0,1,45-64,White,BA,0.8401
+2329,FL,0,1,45-64,Other,HS or less,1.2225
+2331,CA,0,0,30-44,White,BA,0.824
+2332,CA,1,1,18-29,White,Some college,1.6164
+2333,TX,1,1,30-44,Black,Some college,0.5513
+2334,LA,0,0,65+,White,BA,0.3852
+2335,PA,1,0,65+,White,BA,0.6115
+2338,TX,1,0,30-44,Black,Some college,1.3759
+2339,TN,1,1,45-64,Black,Postgrad,0.6533
+2340,CA,1,1,65+,White,Some college,0.4857
+2342,CA,0,0,65+,Other,BA,0.9068
+2345,WA,1,0,18-29,White,BA,0.4764
+2346,ID,0,1,45-64,White,Some college,0.8375
+2347,KY,0,1,30-44,White,HS or less,2.4906
+2350,NC,1,0,45-64,White,Some college,0.5067
+2352,NH,1,1,30-44,White,BA,0.3839
+2354,MI,1,1,65+,Other,BA,0.7581
+2355,NC,1,1,18-29,White,HS or less,1.7299
+2356,TX,1,1,18-29,Hispanic,Some college,1.593
+2358,CA,1,1,30-44,White,BA,0.8131
+2359,IN,0,1,45-64,White,Some college,0.3837
+2360,WY,0,1,65+,White,HS or less,0.6086
+2361,SC,1,1,45-64,Black,Some college,0.576
+2362,GA,1,1,45-64,White,HS or less,0.6316
+2363,NV,1,1,45-64,White,BA,0.6727
+2364,AL,0,1,30-44,White,Some college,0.9848
+2365,TX,0,1,45-64,White,Some college,0.7606
+2366,TX,1,1,30-44,White,BA,0.8795
+2367,LA,1,0,18-29,Black,BA,0.5649
+2370,PA,1,1,65+,White,HS or less,0.6436
+2371,CA,0,0,45-64,White,Some college,0.7407
+2374,TX,0,1,18-29,White,HS or less,3.0883
+2375,MD,0,0,30-44,White,Some college,0.4232
+2376,PA,1,1,30-44,Other,Postgrad,1.3356
+2379,WV,0,1,45-64,White,Some college,0.8184
+2380,NY,1,1,65+,Black,Postgrad,0.4715
+2381,TX,1,1,18-29,Other,Some college,1.6455
+2383,GA,0,1,45-64,White,Some college,0.8221
+2384,AZ,0,1,45-64,White,HS or less,1.5066
+2386,NC,0,1,45-64,White,Some college,1.5243
+2387,FL,1,1,45-64,Hispanic,HS or less,3.1023
+2388,CT,1,0,65+,White,BA,0.6129
+2389,NH,1,1,18-29,White,BA,0.8289
+2390,FL,0,0,65+,White,HS or less,0.6925
+2394,NY,0,0,45-64,White,BA,0.4329
+2396,CA,1,1,18-29,Hispanic,Some college,2.996
+2397,OK,0,0,30-44,White,HS or less,1.3723
+2398,VA,0,0,30-44,White,Some college,0.6668
+2401,OH,0,0,65+,White,Postgrad,0.6438
+2402,OH,0,1,45-64,White,Some college,0.9151
+2404,PA,1,1,45-64,White,BA,0.69
+2405,CO,0,0,45-64,White,Some college,0.3348
+2406,WA,1,1,30-44,White,BA,0.7407
+2407,AZ,0,1,45-64,White,BA,0.718
+2410,IL,1,0,65+,Black,HS or less,1.0147
+2411,MO,0,0,45-64,Hispanic,Some college,1.0914
+2412,NE,0,0,65+,White,Some college,0.4939
+2413,VA,1,1,30-44,White,BA,0.8377
+2416,IL,1,1,45-64,White,BA,0.8864
+2417,KS,1,1,45-64,White,BA,0.91
+2418,TN,1,0,45-64,White,Postgrad,0.8658
+2419,LA,0,0,45-64,White,Postgrad,0.7153
+2420,IN,0,1,45-64,White,Some college,0.8699
+2422,FL,1,1,30-44,White,BA,0.8377
+2423,NJ,0,1,65+,White,Postgrad,0.6856
+2424,CA,0,1,65+,White,Some college,0.9969
+2425,WA,0,0,30-44,White,Postgrad,0.7833
+2427,NM,1,1,65+,White,BA,0.7222
+2429,OH,1,1,18-29,Other,Some college,0.9052
+2430,CO,1,0,45-64,Hispanic,HS or less,1.4408
+2431,CA,0,1,30-44,Hispanic,Some college,1.1495
+2432,MD,1,1,45-64,Black,Some college,0.5816
+2433,MI,0,0,45-64,White,BA,0.9579
+2434,IL,1,1,18-29,White,BA,0.3777
+2436,MA,1,0,30-44,Hispanic,HS or less,2.1034
+2437,MO,1,1,30-44,White,BA,0.8068
+2438,CA,1,1,65+,White,Postgrad,0.431
+2439,PA,0,0,18-29,White,BA,0.9103
+2440,OR,1,1,45-64,White,Some college,0.8874
+2444,AL,0,0,30-44,Other,HS or less,0.7831
+2445,NJ,1,1,45-64,Other,BA,0.6617
+2446,WI,1,1,45-64,White,HS or less,1.4356
+2447,PA,0,0,18-29,White,Some college,0.5062
+2448,MD,1,1,65+,White,Postgrad,0.7424
+2449,MD,0,0,18-29,White,HS or less,1.5271
+2450,IN,1,1,45-64,Hispanic,Some college,0.4566
+2453,OK,0,1,45-64,Other,Some college,0.8769
+2454,FL,1,1,45-64,Hispanic,Postgrad,1.15
+2455,UT,1,1,18-29,Hispanic,HS or less,1.2566
+2459,IL,1,0,45-64,White,BA,0.9579
+2461,AZ,1,1,30-44,White,Some college,0.89
+2462,CA,1,0,30-44,White,Postgrad,0.7091
+2463,FL,0,1,65+,White,Postgrad,0.8856
+2464,AK,0,0,45-64,White,Some college,0.6135
+2465,MA,1,1,65+,White,Postgrad,0.3492
+2466,CA,0,0,45-64,White,BA,0.3878
+2467,CA,1,0,45-64,Black,Postgrad,0.769
+2468,AL,0,0,45-64,White,BA,0.4053
+2469,TX,0,1,18-29,White,BA,0.982
+2470,FL,0,1,65+,White,Postgrad,0.738
+2471,CA,0,0,65+,White,HS or less,0.7449
+2472,OR,0,0,45-64,White,Some college,0.6253
+2473,FL,0,0,30-44,White,BA,0.3718
+2474,NJ,1,0,65+,Hispanic,HS or less,1.49
+2476,IL,1,1,65+,White,Some college,1.7423
+2477,TX,0,0,45-64,White,HS or less,1.9354
+2479,LA,0,1,30-44,White,BA,0.8821
+2480,GA,1,1,30-44,Other,Some college,0.3834
+2481,OH,1,1,45-64,White,Some college,0.3938
+2482,WI,1,1,65+,White,BA,0.389
+2484,CA,1,0,45-64,White,Postgrad,0.6253
+2485,WA,0,1,30-44,White,Some college,0.8649
+2486,MO,0,0,45-64,White,HS or less,1.6583
+2488,IN,0,1,65+,White,HS or less,1.3906
+2489,MA,0,1,45-64,White,HS or less,1.5964
+2492,SC,0,1,65+,White,HS or less,2.755
+2497,OH,0,0,65+,White,Postgrad,0.3254
+2499,IN,0,1,65+,White,HS or less,2.2687
+2500,OH,1,1,30-44,White,Some college,0.3637
+2502,OH,1,0,30-44,Black,HS or less,1.9862
+2504,MI,1,1,45-64,White,HS or less,0.7859
+2507,MD,1,1,45-64,White,Postgrad,0.6767
+2509,NJ,0,1,65+,White,Postgrad,0.7217
+2510,TX,1,1,45-64,Hispanic,HS or less,3.6345
+2511,OH,0,1,45-64,White,Some college,1.9507
+2512,DC,1,0,45-64,White,Postgrad,0.9251
+2513,NJ,1,1,45-64,White,Some college,1.2043
+2514,NY,1,1,30-44,Black,BA,1.0637
+2515,FL,1,0,30-44,Black,HS or less,2.9223
+2516,VT,1,0,65+,White,Postgrad,0.6129
+2517,NM,0,0,30-44,Hispanic,BA,0.4478
+2518,CO,0,0,45-64,White,BA,0.8959
+2520,PA,0,0,45-64,White,HS or less,1.6034
+2521,WI,0,1,45-64,White,HS or less,1.6128
+2522,DE,0,0,65+,White,Postgrad,0.6254
+2523,TN,0,1,18-29,White,HS or less,0.8275
+2525,KS,0,1,18-29,White,Some college,0.806
+2526,WI,0,1,65+,White,HS or less,0.6717
+2528,OH,0,1,65+,White,HS or less,0.6776
+2529,SC,1,1,45-64,White,Postgrad,1.4489
+2532,NY,1,1,45-64,White,BA,1.3459
+2533,IN,0,0,18-29,White,BA,0.7438
+2534,IN,0,0,65+,White,BA,0.8045
+2535,MA,0,0,18-29,White,HS or less,2.7496
+2536,MI,0,0,45-64,White,Some college,0.9105
+2537,CA,1,0,65+,Hispanic,Some college,0.9515
+2538,MA,1,0,30-44,White,Postgrad,0.3532
+2539,UT,0,0,30-44,White,Some college,0.6613
+2541,MA,1,1,18-29,White,Postgrad,0.874
+2542,MA,1,1,18-29,Other,BA,0.6882
+2543,TN,0,1,45-64,Black,Some college,0.6794
+2544,NY,0,0,65+,White,Some college,0.6115
+2546,NJ,1,1,45-64,Other,Postgrad,0.4953
+2547,FL,1,1,30-44,White,Postgrad,0.8377
+2549,PA,1,1,30-44,White,Postgrad,0.7979
+2550,NC,1,0,30-44,White,BA,0.6998
+2551,NJ,1,0,45-64,White,HS or less,1.6034
+2554,GA,0,0,30-44,White,BA,0.7749
+2555,KS,1,1,30-44,Black,Some college,0.7412
+2557,IL,1,1,45-64,White,Some college,0.946
+2558,WI,0,1,45-64,White,Some college,0.3938
+2561,TX,0,0,45-64,White,Postgrad,0.9713
+2562,GA,0,1,30-44,White,Some college,0.9534
+2563,TX,0,0,65+,White,Some college,0.3819
+2564,GA,1,0,45-64,White,Postgrad,0.3924
+2565,NC,1,1,65+,White,Some college,0.3392
+2566,TX,1,0,30-44,Hispanic,Postgrad,0.8618
+2567,OH,1,1,45-64,White,HS or less,1.6128
+2568,MN,1,1,45-64,White,Some college,0.7616
+2570,OK,1,1,65+,White,Some college,0.8071
+2571,OH,0,0,45-64,White,Some college,0.8063
+2572,NY,0,0,45-64,White,Some college,1.4851
+2574,IL,0,0,45-64,White,BA,0.4436
+2575,MO,0,0,65+,White,HS or less,1.1432
+2577,OR,0,1,65+,White,BA,0.3764
+2578,WA,0,1,65+,White,Some college,0.8126
+2579,NM,1,1,65+,White,Postgrad,1.1545
+2584,MA,0,1,45-64,White,HS or less,1.6777
+2585,MN,0,1,18-29,White,HS or less,1.5016
+2586,OH,0,1,45-64,White,HS or less,1.3219
+2587,MN,0,0,45-64,White,Some college,1.2376
+2588,CA,0,1,45-64,White,BA,0.494
+2589,IL,0,1,30-44,White,Some college,0.8674
+2590,TX,1,1,18-29,Hispanic,Some college,0.3158
+2592,TN,0,0,65+,White,Some college,1.2155
+2593,MO,1,0,65+,White,Some college,0.6324
+2595,MS,0,1,30-44,White,Some college,0.3874
+2596,WV,1,1,65+,White,Some college,0.7424
+2597,CA,1,0,30-44,White,BA,0.8925
+2602,IL,1,1,65+,Black,HS or less,0.6581
+2603,VA,0,1,45-64,White,HS or less,0.6582
+2606,OK,0,1,30-44,Other,Some college,0.8361
+2607,FL,1,1,65+,White,Some college,0.4315
+2609,NC,1,0,18-29,Other,BA,1.1978
+2610,AZ,0,1,65+,White,Postgrad,0.7222
+2613,LA,1,0,18-29,Black,BA,0.5649
+2615,MA,1,0,45-64,White,Some college,0.9652
+2617,WA,1,0,30-44,White,Postgrad,0.824
+2621,WI,0,1,30-44,White,Some college,0.8197
+2623,ND,0,1,45-64,White,Some college,0.3938
+2624,FL,1,1,65+,White,Some college,0.3479
+2625,CA,1,0,18-29,Hispanic,Some college,1.9435
+2628,NV,1,1,45-64,White,HS or less,2.561
+2629,FL,0,0,65+,White,HS or less,1.1378
+2630,FL,1,1,18-29,White,BA,0.413
+2631,NY,0,1,45-64,White,Postgrad,0.353
+2634,FL,1,1,65+,White,Some college,0.3757
+2636,WA,1,0,45-64,White,BA,0.4033
+2637,IL,0,1,30-44,White,Some college,1.463
+2638,CT,1,0,45-64,White,Some college,0.5826
+2639,PA,0,1,45-64,White,HS or less,0.6117
+2641,WA,1,0,30-44,White,HS or less,2.2592
+2642,WA,1,1,45-64,White,HS or less,1.5555
+2643,IL,1,0,18-29,White,HS or less,3.8276
+2644,OH,0,1,18-29,White,BA,1.4132
+2645,SC,1,0,65+,White,Some college,0.5944
+2646,VA,1,1,65+,White,BA,0.7719
+2647,NM,0,0,30-44,White,Postgrad,0.5696
+2649,NC,0,0,30-44,White,Some college,0.7749
+2651,CA,1,1,65+,Black,BA,0.6246
+2652,TX,1,1,30-44,White,Some college,0.3546
+2653,MN,1,1,45-64,White,Some college,0.7137
+2654,NY,1,1,30-44,White,BA,0.714
+2655,MD,1,1,18-29,White,Postgrad,0.413
+2656,IA,1,0,18-29,White,Postgrad,0.3871
+2657,IN,0,0,65+,White,Some college,1.0648
+2658,WI,1,0,65+,White,HS or less,0.6821
+2659,CA,0,1,18-29,White,Some college,2.1552
+2660,NE,1,1,65+,White,HS or less,0.6179
+2661,VA,0,0,45-64,White,BA,0.3543
+2662,AL,0,0,45-64,White,BA,1.7372
+2664,WI,1,1,65+,White,Some college,0.8099
+2666,VA,0,1,30-44,White,HS or less,3.5151
+2668,MI,1,1,30-44,White,BA,0.7852
+2671,OH,1,0,65+,White,Postgrad,0.6438
+2672,CA,1,0,30-44,White,Postgrad,1.5042
+2673,NJ,1,0,45-64,White,Some college,1.1092
+2674,IL,1,1,18-29,White,Some college,1.6808
+2675,ID,0,1,30-44,White,BA,0.698
+2677,PA,1,0,45-64,White,BA,0.8377
+2678,IN,1,0,65+,Black,Some college,0.6387
+2679,AR,0,0,30-44,White,Some college,0.7542
+2680,MO,1,1,45-64,White,Some college,1.4549
+2681,CA,1,0,30-44,Hispanic,HS or less,1.9719
+2682,FL,0,1,45-64,Hispanic,Some college,0.6211
+2683,CA,1,0,45-64,Hispanic,HS or less,2.2855
+2684,IL,1,0,18-29,White,Some college,1.5283
+2685,NE,0,1,65+,White,Some college,0.7137
+2686,OR,1,1,45-64,White,Some college,1.1561
+2688,ME,0,0,65+,White,Some college,1.1287
+2689,FL,1,1,65+,White,HS or less,2.1595
+2691,MI,1,0,45-64,White,Some college,0.9579
+2692,WI,0,0,65+,White,BA,0.3766
+2696,AL,1,0,18-29,Black,HS or less,3.3702
+2697,MD,0,0,18-29,White,Some college,0.6707
+2698,SC,0,0,65+,White,HS or less,1.3109
+2699,TN,0,0,45-64,White,Some college,1.0394
+2700,IN,0,0,65+,White,BA,0.6647
+2702,PA,1,1,30-44,White,Some college,1.0542
+2703,VA,1,1,65+,White,Some college,0.7057
+2706,CA,1,0,65+,White,BA,0.4033
+2707,WY,1,1,45-64,White,Postgrad,0.2687
+2708,TN,0,1,30-44,White,Some college,0.982
+2709,MI,1,0,30-44,White,Postgrad,0.7438
+2710,MD,1,1,45-64,Black,HS or less,3.9376
+2713,PA,0,1,45-64,White,HS or less,1.9233
+2715,OH,0,0,65+,White,Some college,0.6438
+2716,ND,0,0,65+,White,Postgrad,0.6324
+2718,VA,1,1,30-44,Black,Some college,0.4947
+2719,MO,0,0,45-64,White,Postgrad,0.4459
+2720,MI,0,0,45-64,White,Postgrad,0.6438
+2722,NC,1,0,30-44,White,Postgrad,0.3627
+2723,FL,1,1,30-44,Black,Some college,1.2542
+2724,WV,0,1,45-64,White,HS or less,1.4957
+2725,CT,1,0,45-64,White,BA,0.342
+2726,CO,0,0,18-29,White,Postgrad,0.4599
+2727,AR,0,0,45-64,Other,Postgrad,0.9233
+2728,NY,1,0,65+,White,Postgrad,0.7678
+2730,RI,1,1,45-64,Other,Some college,0.471
+2731,OH,0,0,65+,White,HS or less,1.3496
+2732,OH,1,0,65+,White,BA,0.6476
+2733,GA,1,1,65+,Black,Some college,0.5347
+2734,NC,1,0,30-44,Black,HS or less,3.236
+2735,TX,1,0,45-64,Black,Some college,1.2965
+2736,MD,1,0,65+,White,Some college,0.3637
+2737,TX,0,1,65+,White,Some college,0.8491
+2740,NC,1,1,30-44,Black,Postgrad,0.5399
+2741,MI,1,0,18-29,Hispanic,BA,1.5967
+2743,CT,1,1,45-64,White,Some college,0.6632
+2746,OH,1,0,18-29,White,Some college,1.3576
+2748,NY,0,0,45-64,White,HS or less,2.0182
+2750,VA,0,0,45-64,White,Some college,0.588
+2751,CO,1,1,30-44,White,Postgrad,0.8112
+2754,RI,1,1,18-29,White,BA,0.3857
+2755,MI,0,0,30-44,White,BA,0.7438
+2756,OH,1,0,45-64,Other,Some college,1.6156
+2759,AR,0,0,65+,White,HS or less,1.4844
+2760,CO,0,0,45-64,White,Postgrad,0.6083
+2762,IA,1,0,30-44,White,BA,0.9114
+2764,WA,0,1,30-44,White,Some college,0.4077
+2767,TX,0,0,45-64,White,Some college,1.2334
+2768,CO,1,1,18-29,White,BA,0.9577
+2769,CA,0,0,65+,White,Postgrad,1.1536
+2770,NC,1,1,18-29,Black,Some college,0.5513
+2774,CA,1,1,18-29,Hispanic,HS or less,1.4798
+2775,TX,0,1,45-64,White,Some college,0.8001
+2776,PA,0,1,45-64,Other,Some college,1.1122
+2777,PA,0,0,18-29,White,Some college,0.8187
+2779,FL,0,1,45-64,White,HS or less,1.5665
+2780,NY,1,1,65+,White,BA,0.3579
+2781,PA,1,0,65+,White,Postgrad,0.6115
+2782,GA,1,0,45-64,White,BA,0.3502
+2785,IN,0,1,45-64,White,Some college,0.8864
+2786,CA,1,0,30-44,Hispanic,Postgrad,1.3712
+2787,MI,0,1,18-29,White,Some college,0.9126
+2788,DC,1,1,30-44,Black,Postgrad,0.5652
+2789,OR,1,1,18-29,White,Some college,1.6164
+2790,MD,1,0,18-29,Black,HS or less,2.7845
+2791,GA,1,1,18-29,Black,HS or less,1.3702
+2792,MN,0,0,65+,White,BA,0.661
+2793,PA,1,1,45-64,Black,HS or less,5.0206
+2796,WI,1,1,65+,White,Some college,0.3396
+2797,NJ,0,1,45-64,White,Some college,0.4411
+2798,FL,0,1,45-64,White,Postgrad,0.3617
+2799,MI,0,1,45-64,White,Some college,0.9515
+2802,WA,0,1,45-64,Other,HS or less,1.7147
+2803,AR,1,0,65+,White,Postgrad,0.6799
+2807,GA,1,1,30-44,White,BA,1.4643
+2809,MO,0,1,30-44,White,Postgrad,0.4203
+2811,MO,0,0,45-64,White,Postgrad,0.6649
+2813,CA,0,0,65+,White,BA,1.0966
+2814,PA,1,0,30-44,White,BA,1.0349
+2815,IL,0,1,30-44,White,HS or less,1.358
+2817,NJ,0,1,65+,White,Some college,0.7259
+2818,TX,1,1,18-29,Black,HS or less,1.8104
+2820,TX,1,1,18-29,Black,HS or less,1.3702
+2821,VA,0,0,18-29,White,BA,0.7366
+2824,MN,1,0,45-64,Hispanic,Postgrad,0.8579
+2825,CA,0,1,65+,White,HS or less,0.7204
+2826,NM,1,1,45-64,White,Postgrad,0.4509
+2827,LA,1,1,30-44,Black,Some college,1.1764
+2828,CA,0,0,45-64,White,Some college,0.4758
+2829,FL,0,1,45-64,White,Some college,0.4195
+2830,FL,0,0,45-64,White,BA,0.4444
+2832,NC,0,1,45-64,White,Some college,0.7424
+2833,CT,1,0,45-64,White,BA,0.9652
+2834,NY,0,0,45-64,White,Some college,1.374
+2835,NY,0,0,18-29,White,BA,2.4301
+2836,FL,1,1,65+,White,Some college,0.4315
+2840,WA,0,1,30-44,White,Some college,0.961
+2841,MI,1,1,45-64,Other,Some college,0.3953
+2842,MA,0,0,18-29,White,BA,0.398
+2843,GA,1,1,18-29,White,Postgrad,0.8984
+2845,MS,1,1,30-44,White,Postgrad,0.8334
+2846,CA,1,1,45-64,White,Postgrad,0.418
+2847,IA,1,1,65+,Hispanic,BA,0.4191
+2848,KS,0,0,65+,White,HS or less,1.0349
+2849,VA,0,1,65+,White,BA,0.738
+2850,KY,0,0,30-44,White,Some college,0.807
+2851,CA,0,0,30-44,White,Some college,0.8133
+2852,IA,0,1,30-44,White,BA,0.8199
+2853,MO,0,0,45-64,White,HS or less,1.7332
+2854,OH,0,0,18-29,White,Some college,2.1037
+2855,KY,1,1,45-64,Other,Postgrad,1.5449
+2856,NJ,1,0,30-44,White,BA,0.6842
+2857,SD,0,1,45-64,White,BA,1.8561
+2859,TX,1,1,65+,Hispanic,BA,0.4508
+2860,TX,0,1,45-64,White,Postgrad,0.3529
+2864,NY,0,1,45-64,White,Some college,0.8419
+2865,MA,0,1,30-44,White,BA,0.7997
+2867,MI,1,0,45-64,White,HS or less,2.0053
+2868,MA,1,0,45-64,White,Some college,0.8887
+2869,MO,0,0,45-64,White,Some college,0.537
+2870,MO,1,1,18-29,Black,HS or less,3.5773
+2872,TX,1,1,30-44,Hispanic,HS or less,1.2902
+2873,PA,1,0,30-44,White,BA,0.8812
+2874,FL,0,0,18-29,Hispanic,BA,1.5231
+2875,KY,0,0,45-64,White,BA,1.2787
+2876,TN,0,0,45-64,White,Some college,0.4299
+2877,CA,1,0,45-64,Other,Postgrad,0.7754
+2878,NC,0,1,45-64,White,Some college,0.4646
+2880,GA,0,1,30-44,White,HS or less,1.6442
+2881,NJ,1,0,30-44,Black,BA,1.4416
+2883,OH,0,0,45-64,White,HS or less,2.8451
+2886,FL,1,1,30-44,White,BA,0.7776
+2888,NY,0,0,30-44,White,Postgrad,0.4285
+2889,TX,1,1,30-44,Black,HS or less,0.8385
+2892,GA,0,0,45-64,White,Postgrad,0.998
+2893,FL,1,1,30-44,White,BA,0.3925
+2894,ND,1,0,65+,White,HS or less,0.9758
+2896,NY,1,0,45-64,White,BA,0.725
+2897,LA,0,0,45-64,White,BA,0.5241
+2898,NY,1,0,65+,Black,Postgrad,0.9318
+2899,MI,1,1,45-64,White,HS or less,1.2677
+2900,TX,0,1,30-44,White,Some college,0.9279
+2901,NC,1,0,30-44,White,BA,0.7749
+2902,VA,1,1,30-44,Black,Postgrad,0.5877
+2904,CA,0,1,45-64,Other,Some college,0.4857
+2905,NY,1,1,45-64,White,Postgrad,1.0136
+2907,MI,0,0,30-44,White,HS or less,1.7034
+2908,CA,0,0,45-64,White,Some college,0.9132
+2909,IA,0,0,45-64,White,Some college,0.6012
+2910,PA,0,0,45-64,White,HS or less,1.875
+2911,WA,1,0,45-64,White,Some college,0.5412
+2913,IN,1,0,65+,Other,Some college,0.3214
+2914,OR,1,1,45-64,White,Postgrad,1.5067
+2915,NY,1,1,30-44,White,BA,0.8419
+2916,MI,1,1,30-44,Hispanic,Some college,0.9937
+2919,FL,0,1,30-44,White,Some college,0.8161
+2920,CA,1,1,45-64,White,BA,0.8742
+2923,PA,1,0,18-29,Black,Some college,2.0906
+2924,CA,0,1,30-44,White,Some college,0.9921
+2928,KY,0,0,18-29,White,BA,0.807
+2929,AL,0,1,65+,White,Some college,0.4137
+2930,MO,0,0,30-44,White,Some college,0.4876
+2931,IL,0,0,30-44,White,BA,0.707
+2932,TN,0,1,30-44,White,Some college,1.0446
+2933,IA,1,0,30-44,White,BA,0.7397
+2934,FL,0,0,45-64,White,HS or less,1.1852
+2936,TX,0,1,45-64,Other,Postgrad,1.0055
+2937,MA,1,1,30-44,Hispanic,Postgrad,0.6373
+2939,NV,0,0,45-64,White,Some college,1.2168
+2940,TN,0,0,45-64,White,Some college,2.4569
+2942,FL,0,1,65+,White,Some college,0.5835
+2946,NY,1,1,65+,White,Postgrad,0.7259
+2947,TX,1,0,30-44,Hispanic,BA,0.8121
+2948,NV,1,1,45-64,Hispanic,Some college,0.6582
+2949,TX,0,0,65+,White,HS or less,1.8149
+2950,PA,0,0,18-29,White,Postgrad,0.8642
+2952,WI,0,1,30-44,White,BA,0.8245
+2953,CA,1,1,45-64,Hispanic,Some college,1.261
+2954,TX,0,0,45-64,White,Postgrad,1.0368
+2955,NC,1,1,30-44,Black,HS or less,0.8385
+2956,NC,1,1,45-64,White,Postgrad,0.6462
+2957,CT,1,0,30-44,White,Postgrad,0.6858
+2958,AZ,0,0,45-64,White,BA,0.4967
+2959,UT,0,1,30-44,Hispanic,BA,1.2653
+2960,MI,1,0,45-64,Black,BA,1.3779
+2961,CA,1,0,18-29,White,HS or less,3.1208
+2962,CA,0,1,45-64,White,Some college,1.0345
+2963,MS,1,0,18-29,Black,Some college,0.9539
+2964,PA,0,0,45-64,White,Some college,0.8864
+2965,TX,1,1,45-64,Hispanic,Postgrad,0.4637
+2967,NH,1,1,45-64,White,Some college,0.4474
+2972,LA,1,1,30-44,White,Postgrad,0.4286
+2973,MI,1,1,65+,Black,Some college,0.3694
+2974,TX,0,1,30-44,White,Some college,0.9279
+2975,KY,1,1,18-29,White,HS or less,2.4581
+2976,MA,1,1,18-29,Other,HS or less,0.5555
+2978,CT,0,1,45-64,Hispanic,HS or less,2.8585
+2979,TN,1,0,18-29,White,Some college,1.2181
+2981,GA,0,0,45-64,White,BA,0.998
+2982,MN,0,1,18-29,White,BA,1.9345
+2984,MA,1,1,30-44,White,Postgrad,0.3692
+2985,ID,0,0,45-64,White,HS or less,1.2538
+2986,FL,0,0,30-44,White,Some college,0.8397
+2987,TN,0,1,45-64,White,HS or less,0.515
+2988,NJ,1,1,30-44,White,Postgrad,1.0019
+2990,KS,1,0,30-44,White,Some college,0.7397
+2991,CA,1,0,45-64,Other,Some college,0.7506
+2992,CO,1,1,65+,White,HS or less,1.4311
+2993,MN,0,0,45-64,White,BA,1.153
+2994,MI,1,1,30-44,White,BA,0.8674
+2995,IL,1,1,65+,Black,HS or less,0.8472
+2997,TN,1,1,45-64,White,Postgrad,0.4561
+2998,IL,1,1,45-64,White,Some college,0.9326
+2999,OH,1,0,45-64,White,Some college,0.9278
+3000,TN,0,0,30-44,White,BA,0.849
+3001,MA,0,0,45-64,White,Postgrad,0.6697
+3002,FL,0,1,65+,Other,Postgrad,0.3617
+3004,IL,0,1,18-29,White,BA,0.7661
+3006,GA,0,1,65+,White,HS or less,2.994
+3009,PA,1,1,65+,White,Postgrad,0.4997
+3011,PA,1,1,65+,White,HS or less,1.3207
+3012,LA,0,1,30-44,White,Some college,0.8795
+3014,MA,1,0,45-64,Other,Postgrad,0.4503
+3015,FL,1,1,18-29,Hispanic,Some college,0.4447
+3016,CA,0,0,65+,Other,Some college,0.538
+3018,MN,0,1,65+,White,Some college,0.7847
+3020,IL,1,0,30-44,Hispanic,BA,0.8521
+3021,PA,0,1,45-64,White,BA,1.0571
+3022,CT,1,1,18-29,White,Some college,1.5434
+3028,IN,1,1,45-64,Black,HS or less,1.044
+3030,OH,0,0,45-64,Other,BA,2.0849
+3031,IN,0,0,45-64,White,Some college,2.0849
+3032,WI,1,0,18-29,Black,HS or less,0.9543
+3033,NC,0,1,30-44,White,Some college,0.9037
+3034,CO,1,0,45-64,Other,Postgrad,0.8767
+3035,MA,1,0,18-29,White,BA,1.4548
+3039,NV,0,0,45-64,White,BA,0.411
+3040,IN,0,1,45-64,White,Some college,0.7598
+3043,CA,1,1,45-64,Other,Postgrad,1.0667
+3044,NY,1,1,30-44,White,Postgrad,1.1755
+3045,VA,0,0,65+,Other,BA,0.4178
+3046,CA,1,1,30-44,Black,HS or less,1.7326
+3047,WI,1,1,30-44,White,Some college,0.9151
+3048,MA,1,0,65+,White,Postgrad,0.6697
+3049,NJ,1,0,65+,White,Some college,0.6151
+3050,WI,1,1,45-64,White,HS or less,1.665
+3052,CA,1,1,65+,Hispanic,HS or less,2.0356
+3055,CO,1,1,18-29,White,BA,0.9577
+3056,CA,1,1,45-64,White,Postgrad,0.57
+3057,KY,1,1,30-44,White,BA,0.4881
+3058,IA,0,0,30-44,White,HS or less,1.6476
+3060,AZ,1,1,30-44,Hispanic,BA,1.0645
+3061,KS,0,1,30-44,White,Some college,0.8626
+3062,OH,0,0,18-29,White,Some college,1.5283
+3064,MO,1,0,45-64,White,Postgrad,0.8664
+3065,OH,0,0,18-29,White,HS or less,2.8707
+3066,OH,1,1,30-44,Black,Postgrad,0.3747
+3067,NC,0,0,45-64,White,Some college,1.0751
+3068,CA,1,0,45-64,White,Some college,1.0613
+3070,NC,1,1,45-64,Black,Some college,1.934
+3072,MA,1,0,18-29,White,HS or less,2.489
+3073,NY,0,0,65+,White,HS or less,1.1126
+3074,CA,1,1,18-29,Hispanic,HS or less,3.5185
+3075,TX,0,1,65+,White,Postgrad,0.3899
+3079,TX,1,1,30-44,Black,Some college,1.0102
+3081,GA,1,0,30-44,White,Some college,0.7183
+3083,AZ,0,1,30-44,White,BA,0.8112
+3084,NE,1,1,18-29,Black,HS or less,0.9313
+3085,VA,0,0,65+,White,Postgrad,0.6254
+3086,CA,1,1,65+,White,Postgrad,0.418
+3087,AZ,1,1,65+,White,BA,0.738
+3088,MT,0,0,45-64,White,BA,0.3348
+3091,NY,1,0,45-64,White,BA,1.4851
+3092,TX,0,1,65+,White,Some college,1.2792
+3093,OR,1,1,30-44,White,BA,1.7627
+3095,AZ,1,0,30-44,Hispanic,HS or less,1.4817
+3096,MO,0,0,45-64,Other,Some college,0.8018
+3097,TN,1,0,18-29,Black,HS or less,1.428
+3099,MD,1,1,45-64,Hispanic,Some college,0.7994
+3100,VA,1,0,30-44,White,Some college,0.4918
+3101,CA,1,0,30-44,Hispanic,Some college,3.0115
+3103,GA,0,0,65+,White,Some college,1.0539
+3104,CA,1,0,65+,Black,Some college,0.9292
+3107,NY,1,1,30-44,White,BA,0.8365
+3108,LA,0,1,45-64,White,HS or less,0.7093
+3109,MD,0,0,65+,White,Postgrad,0.408
+3110,OK,0,1,45-64,White,HS or less,1.3838
+3111,WA,1,1,18-29,White,Postgrad,0.4649
+3112,TN,0,1,45-64,White,BA,0.2855
+3113,MI,1,1,18-29,Other,Some college,0.8999
+3115,MN,1,1,65+,White,Postgrad,0.7847
+3116,TN,1,0,65+,White,BA,0.7587
+3117,OH,1,0,45-64,White,BA,0.6476
+3118,GA,0,0,65+,White,Postgrad,0.6925
+3119,NY,1,1,18-29,White,Some college,1.0542
+3120,IL,0,1,65+,White,BA,0.6247
+3122,SC,1,0,45-64,Other,Some college,0.778
+3123,MI,0,1,65+,White,BA,0.7947
+3125,WI,1,1,45-64,White,Postgrad,0.3581
+3126,MN,0,0,18-29,White,Some college,0.7397
+3128,AR,0,1,45-64,Other,HS or less,0.8227
+3129,CA,0,1,65+,White,Some college,0.8126
+3130,MN,1,0,65+,White,Some college,0.6587
+3131,OH,0,0,30-44,White,Some college,0.7438
+3133,FL,0,0,30-44,White,BA,0.7749
+3136,CA,0,1,45-64,White,Some college,1.9338
+3137,FL,1,0,65+,Hispanic,HS or less,2.459
+3138,MA,0,1,65+,White,Some college,0.7167
+3139,MD,1,0,30-44,White,BA,0.6834
+3140,MN,0,0,45-64,White,Some college,0.8664
+3141,AR,0,1,18-29,White,HS or less,1.5153
+3142,IL,1,0,45-64,Hispanic,BA,0.8855
+3143,IL,1,0,30-44,White,HS or less,1.2864
+3144,MN,0,1,45-64,White,BA,0.9463
+3146,CA,1,0,45-64,Hispanic,BA,1.9885
+3147,UT,1,0,45-64,White,HS or less,0.6409
+3148,WA,1,1,18-29,White,Postgrad,0.8269
+3149,CA,1,1,65+,White,BA,1.2991
+3150,MN,1,0,65+,White,Some college,0.685
+3151,OH,1,1,65+,White,HS or less,0.6179
+3152,AZ,0,0,45-64,White,Some college,1.5098
+3153,CA,1,1,18-29,Hispanic,HS or less,4.0122
+3154,WA,1,0,65+,White,Some college,0.5788
+3155,FL,0,1,18-29,White,HS or less,3.1863
+3156,CA,0,0,45-64,White,BA,0.5589
+3157,CA,0,0,45-64,White,BA,0.4094
+3160,MO,0,1,65+,White,HS or less,1.2985
+3161,WI,1,1,18-29,White,Some college,1.7182
+3163,PA,1,1,65+,White,Some college,0.9478
+3164,AL,1,1,45-64,Black,HS or less,2.0231
+3166,NE,0,0,65+,White,Some college,0.6486
+3167,TN,1,1,45-64,White,HS or less,2.4414
+3168,MA,1,1,45-64,White,Some college,0.4493
+3169,AL,0,1,45-64,White,HS or less,1.7799
+3172,NC,1,0,65+,White,Postgrad,0.3543
+3173,AR,1,1,45-64,Black,HS or less,3.049
+3175,NC,0,1,45-64,White,BA,0.4366
+3176,FL,0,0,45-64,White,Some college,0.757
+3177,TX,0,1,30-44,Other,Some college,0.8838
+3179,IN,1,1,30-44,Other,Postgrad,0.8604
+3180,OH,0,1,45-64,White,BA,1.5213
+3181,TX,0,0,45-64,White,Some college,0.777
+3183,SC,0,0,65+,White,Some college,0.6583
+3184,AL,1,0,30-44,White,BA,0.9042
+3187,GA,1,1,45-64,Hispanic,Postgrad,2.0549
+3189,FL,1,1,18-29,White,HS or less,0.7514
+3191,KY,1,0,65+,White,Postgrad,0.7153
+3192,MA,1,1,18-29,White,HS or less,4.1087
+3196,MI,0,0,65+,White,BA,0.6438
+3197,MI,1,0,45-64,White,HS or less,0.7952
+3198,IL,0,1,65+,White,Some college,0.2927
+3199,TX,1,0,45-64,Hispanic,Postgrad,0.8367
+3206,PA,1,0,65+,White,HS or less,1.4768
+3207,MO,1,0,45-64,White,HS or less,2.921
+3208,NY,1,1,18-29,White,BA,0.457
+3209,CA,1,0,18-29,Hispanic,HS or less,1.2051
+3210,VA,1,0,45-64,White,Some college,1.1344
+3211,NY,0,0,65+,White,Some college,0.5775
+3212,WI,1,0,45-64,White,Postgrad,0.9579
+3215,NC,1,1,45-64,White,Postgrad,1.5043
+3218,TX,0,0,30-44,White,Some college,0.649
+3219,PA,1,0,65+,White,BA,0.9294
+3220,NJ,1,0,30-44,Black,HS or less,0.9556
+3221,TX,1,0,45-64,White,BA,1.0308
+3222,MD,1,0,45-64,Black,HS or less,0.6983
+3223,VA,0,0,45-64,White,Some college,0.6254
+3226,CA,1,0,45-64,White,Postgrad,0.7754
+3227,OH,1,1,65+,Black,HS or less,0.5869
+3228,CA,1,1,30-44,Hispanic,HS or less,0.7338
+3230,MI,0,1,65+,White,Some college,0.6202
+3234,FL,0,0,18-29,White,Some college,1.4844
+3235,TN,1,1,18-29,White,Some college,1.5701
+3236,CA,0,1,45-64,White,HS or less,0.775
+3237,VA,0,1,45-64,White,HS or less,2.6247
+3238,MO,1,0,18-29,Black,HS or less,2.0611
+3239,OH,1,1,30-44,Black,Some college,0.7811
+3240,LA,1,1,65+,White,Some college,0.3355
+3242,NV,1,0,65+,White,BA,0.5783
+3244,LA,0,1,65+,White,HS or less,1.6772
+3245,OH,0,0,65+,White,Some college,0.358
+3247,MO,0,1,30-44,White,BA,0.4042
+3249,CT,0,0,30-44,White,BA,0.6858
+3250,KY,1,1,45-64,White,HS or less,1.4686
+3252,MS,1,1,45-64,Black,Some college,1.3709
+3253,MI,1,1,45-64,White,BA,0.7193
+3254,MI,1,1,45-64,White,Some college,0.4319
+3257,LA,0,0,45-64,White,BA,1.0308
+3258,NC,1,1,65+,Black,BA,1.5842
+3261,PA,1,1,65+,Other,HS or less,1.3207
+3263,TX,1,0,45-64,White,BA,0.9713
+3265,OR,1,0,65+,White,Postgrad,0.7364
+3267,MD,1,0,45-64,White,BA,0.998
+3269,IN,0,1,18-29,White,BA,0.7852
+3270,OK,1,0,65+,White,HS or less,3.0586
+3271,CO,1,1,45-64,Hispanic,HS or less,2.0947
+3272,MI,1,1,30-44,Black,HS or less,0.9072
+3273,CA,1,1,18-29,White,Postgrad,0.9921
+3274,MN,0,0,45-64,White,BA,0.9526
+3275,MA,0,0,30-44,White,BA,0.6898
+3276,WA,1,1,65+,White,HS or less,2.3637
+3277,CT,0,0,65+,White,HS or less,1.475
+3279,PA,1,0,45-64,White,BA,1.0305
+3280,AZ,0,0,65+,White,Some college,0.8107
+3283,NJ,1,1,30-44,Hispanic,HS or less,2.3252
+3286,NV,1,1,65+,Other,HS or less,0.7351
+3287,NC,0,1,65+,White,Some college,0.3447
+3288,AZ,1,1,65+,White,Some college,0.7222
+3290,MD,0,0,30-44,White,Postgrad,0.6998
+3291,NJ,1,1,45-64,White,Postgrad,0.3537
+3292,FL,0,0,45-64,White,Some college,0.506
+3294,IL,1,1,45-64,White,Some college,0.3798
+3295,MS,0,1,45-64,White,Some college,0.4172
+3298,FL,0,1,30-44,White,Some college,0.9037
+3299,PA,1,1,45-64,White,BA,1.3459
+3300,VA,1,0,45-64,White,HS or less,1.643
+3301,NC,0,0,65+,White,BA,0.3376
+3302,MA,1,1,30-44,White,BA,0.3884
+3303,NC,0,0,45-64,White,BA,0.3637
+3304,KY,0,0,30-44,White,HS or less,1.5313
+3305,TN,0,1,30-44,White,Some college,0.4838
+3306,CA,0,1,65+,White,Some college,0.6387
+3307,NV,1,0,45-64,White,Some college,0.7902
+3308,DE,1,1,65+,Black,HS or less,0.9433
+3309,TX,0,0,45-64,Other,Postgrad,0.9807
+3310,PA,1,1,30-44,White,Postgrad,0.5212
+3311,CT,1,1,45-64,Black,Some college,0.499
+3312,MS,0,0,65+,White,Some college,0.6799
+3314,ME,0,1,45-64,White,HS or less,1.3751
+3316,CA,1,0,45-64,White,Postgrad,0.6337
+3317,AZ,0,0,18-29,White,BA,0.6956
+3318,VA,0,0,65+,White,HS or less,0.6618
+3319,FL,1,0,45-64,Other,Some college,0.7844
+3320,IL,0,1,18-29,White,BA,0.4017
+3321,OK,1,1,65+,Black,HS or less,1.3727
+3322,AR,1,0,45-64,White,Postgrad,0.9305
+3324,KY,1,0,18-29,White,HS or less,1.6731
+3325,SC,1,0,45-64,Black,HS or less,1.1481
+3328,WA,1,1,65+,White,BA,0.8126
+3329,CT,0,0,45-64,White,Postgrad,0.8832
+3331,NJ,0,0,65+,White,Some college,0.7678
+3332,MA,1,0,65+,White,Postgrad,0.6129
+3333,OH,1,1,65+,Black,Some college,1.2753
+3337,MI,0,1,18-29,White,Postgrad,0.368
+3340,MN,1,1,45-64,White,Some college,0.91
+3342,MN,0,0,65+,White,Some college,0.661
+3343,LA,1,1,30-44,White,Postgrad,0.8795
+3344,AZ,0,1,45-64,White,Some college,1.912
+3345,IL,1,0,45-64,White,Postgrad,2.1524
+3346,MI,1,0,30-44,White,Postgrad,0.7204
+3348,OH,1,0,65+,Black,HS or less,0.9285
+3349,PA,1,1,45-64,Black,Some college,0.6947
+3351,PA,1,1,65+,White,BA,0.7259
+3353,NC,1,0,65+,White,BA,0.6925
+3354,OR,0,0,65+,White,Postgrad,1.6548
+3355,NJ,1,0,65+,White,BA,0.6115
+3356,IA,1,1,45-64,White,BA,0.7508
+3357,NJ,1,1,30-44,Black,Some college,0.963
+3358,MO,1,0,65+,White,Some college,0.6324
+3359,WA,0,0,30-44,White,Some college,0.7091
+3360,TN,0,1,30-44,White,Some college,0.9361
+3361,FL,0,1,45-64,White,Some college,0.8221
+3363,NV,1,0,45-64,Hispanic,Some college,0.7917
+3364,NY,1,0,45-64,White,Some college,0.6238
+3365,MO,0,0,65+,White,Some college,0.3583
+3366,VA,0,0,45-64,White,HS or less,1.5587
+3368,OH,1,0,30-44,White,BA,0.7438
+3369,NC,0,1,65+,White,Some college,0.3617
+3370,NC,0,0,45-64,White,Some college,1.322
+3371,GA,0,0,65+,White,Some college,0.3084
+3373,OR,1,0,65+,White,HS or less,1.5279
+3374,AZ,1,1,65+,White,BA,0.6603
+3376,CT,1,0,30-44,Other,Postgrad,0.2523
+3377,AZ,1,1,18-29,White,BA,0.698
+3378,CA,0,1,30-44,White,Some college,1.2932
+3379,CT,1,0,45-64,White,Some college,0.9652
+3381,IN,0,0,65+,White,BA,1.0851
+3382,CO,1,0,30-44,White,Some college,1.0088
+3383,WI,1,1,45-64,White,Some college,0.3515
+3384,NC,1,1,45-64,Other,Some college,0.8625
+3385,GA,1,1,18-29,Hispanic,Some college,1.6367
+3386,NY,1,0,30-44,White,Postgrad,0.6238
+3388,AR,1,0,30-44,Hispanic,HS or less,0.472
+3389,IA,1,1,45-64,White,BA,0.3733
+3390,VA,0,1,65+,White,BA,1.1868
+3391,TN,0,1,45-64,White,Some college,0.4389
+3392,TN,0,1,30-44,White,BA,0.9335
+3394,KY,1,1,30-44,Other,Postgrad,1.3215
+3395,TN,0,0,45-64,White,BA,0.6195
+3397,WA,1,0,45-64,White,Some college,1.0613
+3398,AZ,1,0,45-64,White,Some college,0.6217
+3400,IN,0,0,30-44,White,BA,0.707
+3403,MI,1,0,30-44,White,HS or less,0.7973
+3404,OH,1,1,18-29,White,HS or less,0.6872
+3405,PA,1,1,30-44,White,HS or less,1.5319
+3406,NC,1,0,65+,Other,BA,0.2548
+3407,TN,1,1,65+,White,Postgrad,0.4389
+3408,TX,1,1,45-64,Black,Some college,1.1213
+3410,MA,1,0,30-44,White,BA,0.6858
+3414,NC,0,1,45-64,White,BA,0.8184
+3415,GA,0,0,45-64,White,BA,0.3081
+3416,CT,1,1,30-44,Black,BA,1.1216
+3417,CA,1,1,45-64,Black,Some college,0.7738
+3419,PA,1,1,45-64,White,Some college,0.353
+3421,CA,0,1,45-64,White,Some college,1.949
+3422,NY,0,0,30-44,White,Some college,0.6842
+3423,GA,1,1,30-44,Black,HS or less,2.8302
+3424,IL,1,1,45-64,White,Postgrad,0.3938
+3425,CO,1,0,30-44,White,BA,0.8756
+3428,KS,0,1,45-64,White,Some college,0.7459
+3429,MO,0,0,30-44,White,Some college,0.3618
+3430,PA,0,0,18-29,White,Some college,0.7411
+3431,NY,0,0,30-44,White,Postgrad,0.6842
+3432,DE,0,1,30-44,White,BA,0.4403
+3436,NC,0,1,65+,White,Some college,0.7424
+3438,CA,1,1,65+,White,Postgrad,0.426
+3439,IN,1,1,30-44,White,BA,0.3777
+3440,WI,1,1,18-29,White,Some college,0.4064
+3443,NY,1,0,30-44,White,BA,0.8592
+3444,KY,0,1,45-64,White,HS or less,1.7816
+3445,MO,1,1,65+,White,HS or less,1.366
+3446,CA,0,1,30-44,White,Postgrad,0.4419
+3447,NH,0,0,65+,White,Postgrad,0.5826
+3448,AR,1,1,65+,White,Postgrad,0.8856
+3451,CA,1,0,45-64,Hispanic,Some college,0.7791
+3453,IL,1,1,18-29,Hispanic,BA,1.0455
+3454,MA,1,0,65+,White,Postgrad,1.1287
+3456,OH,0,0,45-64,Other,HS or less,0.8615
+3457,WA,0,0,45-64,White,BA,1.0613
+3460,KY,1,1,45-64,White,HS or less,1.8066
+3462,OH,1,1,18-29,Black,BA,0.3703
+3463,NC,0,0,65+,White,Postgrad,0.4018
+3465,AZ,0,1,65+,White,HS or less,1.3139
+3466,PA,1,1,45-64,White,HS or less,1.5318
+3467,IL,0,1,30-44,White,Some college,0.9019
+3469,PA,0,0,65+,White,HS or less,0.7915
+3470,CA,1,0,30-44,Hispanic,Some college,2.0909
+3471,NJ,1,0,30-44,White,Postgrad,0.8812
+3472,MI,1,1,45-64,Other,HS or less,1.7662
+3473,AZ,1,1,30-44,White,BA,1.116
+3475,TX,1,0,30-44,Black,HS or less,2.1531
+3476,WA,0,0,45-64,White,Some college,1.1053
+3477,TX,1,1,45-64,Hispanic,Some college,1.5974
+3478,KY,1,0,18-29,White,BA,0.8669
+3479,MI,1,1,30-44,White,Some college,1.3432
+3480,AR,0,0,45-64,White,BA,1.6514
+3481,VA,0,1,30-44,Hispanic,Some college,1.0266
+3482,VT,1,1,30-44,White,Postgrad,0.7602
+3483,CA,1,1,65+,White,Postgrad,0.8742
+3485,AL,1,1,65+,Black,HS or less,1.3727
+3487,MD,0,0,65+,White,HS or less,1.3773
+3488,CA,1,1,18-29,Hispanic,BA,1.9335
+3489,CA,1,0,65+,White,BA,0.4758
+3492,NY,0,1,65+,White,HS or less,0.9014
+3493,WI,0,0,45-64,Other,BA,0.6318
+3494,KY,0,0,30-44,White,Some college,1.6514
+3495,NC,0,1,65+,White,Some college,0.7057
+3497,NE,1,0,65+,White,BA,0.3726
+3498,GA,0,1,45-64,White,HS or less,1.7147
+3499,NE,1,0,45-64,White,HS or less,1.0212
+3500,NY,1,1,45-64,Black,HS or less,1.0111
+3501,TX,1,1,30-44,Hispanic,Some college,0.8574
+3502,SC,1,1,30-44,White,BA,0.4403
+3503,PA,0,0,30-44,White,Some college,0.8592
+3504,AR,1,1,45-64,Black,HS or less,2.0231
+3505,MO,0,1,65+,White,Some college,0.3823
+3506,FL,0,0,18-29,Hispanic,Some college,1.3913
+3507,MD,0,1,45-64,White,HS or less,0.633
+3508,OH,0,1,65+,White,Some college,0.3724
+3509,CO,0,1,18-29,White,Postgrad,0.8535
+3511,NY,1,0,30-44,White,BA,0.9555
+3512,RI,0,0,45-64,White,HS or less,1.607
+3513,NY,0,1,65+,White,Some college,0.3537
+3514,NY,1,0,30-44,White,HS or less,1.486
+3515,NJ,0,1,45-64,White,HS or less,1.3104
+3516,MD,0,1,45-64,White,BA,0.7424
+3518,MO,0,0,30-44,White,Some college,0.7077
+3521,GA,0,1,45-64,Other,BA,1.8373
+3522,GA,1,1,18-29,Black,BA,0.5513
+3523,GA,1,1,18-29,Black,Some college,0.8583
+3524,VA,0,0,45-64,White,Some college,0.998
+3525,FL,1,0,45-64,White,Some college,2.0251
+3526,MI,1,1,30-44,White,BA,0.8402
+3527,IN,0,0,18-29,White,Some college,0.7438
+3528,FL,1,1,30-44,Black,Some college,1.0892
+3529,HI,1,1,45-64,Other,HS or less,0.8924
+3531,CA,1,0,18-29,Hispanic,Some college,2.3843
+3533,IL,1,1,65+,Black,Some college,1.2121
+3535,IL,0,1,45-64,White,BA,0.3308
+3537,FL,1,0,45-64,Hispanic,Some college,0.9704
+3538,FL,1,0,45-64,White,BA,0.9012
+3539,CA,1,0,18-29,Other,Some college,2.6578
+3545,MA,1,1,45-64,White,Postgrad,1.5352
+3546,TX,0,1,45-64,Other,BA,0.4575
+3548,TX,0,0,65+,White,Some college,1.1359
+3549,WA,0,1,30-44,White,Some college,1.0139
+3550,KS,1,1,18-29,White,BA,1.2887
+3551,OH,1,1,45-64,White,Some college,0.4545
+3552,AZ,1,1,65+,Hispanic,Some college,0.6518
+3554,CT,0,0,45-64,White,Some college,0.5204
+3555,IL,1,1,30-44,Hispanic,Some college,1.0009
+3556,MO,1,1,65+,White,Postgrad,0.3518
+3558,NY,0,1,45-64,White,Some college,0.69
+3559,NY,0,1,18-29,White,HS or less,0.8413
+3561,WI,0,1,18-29,White,Some college,0.7852
+3562,TX,0,0,45-64,White,Postgrad,0.9713
+3563,CA,1,1,65+,White,Postgrad,0.7724
+3564,WA,0,1,45-64,White,Some college,2.0089
+3567,NH,1,1,65+,Other,Some college,0.5164
+3569,CA,0,0,65+,White,Postgrad,0.6845
+3571,NY,0,0,30-44,White,BA,0.8592
+3572,CA,0,1,65+,White,Some college,0.423
+3573,CA,1,1,45-64,Hispanic,BA,0.5297
+3575,MA,1,0,45-64,Black,Some college,0.6064
+3576,WV,0,1,45-64,White,HS or less,2.3807
+3577,PA,0,1,45-64,White,BA,1.0571
+3579,OH,1,1,30-44,Black,Some college,0.365
+3580,TX,0,0,45-64,White,BA,0.3971
+3581,TN,0,1,65+,White,BA,0.8071
+3585,RI,1,1,45-64,White,Some college,1.7986
+3586,TX,0,0,30-44,White,Some college,0.9713
+3587,MD,0,1,45-64,White,Postgrad,0.4006
+3589,TN,1,1,65+,Black,Some college,0.5522
+3590,SC,0,0,65+,White,BA,0.6254
+3591,IN,0,1,65+,White,HS or less,1.5324
+3594,SC,1,1,30-44,Black,HS or less,0.8699
+3595,FL,1,1,65+,White,BA,0.9209
+3596,GA,1,1,65+,Black,HS or less,0.7575
+3597,TX,0,0,65+,White,HS or less,1.2263
+3599,PA,0,1,65+,White,HS or less,0.7681
+3601,IA,1,1,30-44,Other,BA,0.678
+3603,VA,1,1,65+,Other,Some college,0.7424
+3604,TX,1,0,45-64,White,BA,2.1028
+3607,HI,0,0,65+,White,Postgrad,0.6845
+3608,TN,0,0,45-64,White,BA,0.5241
+3609,IL,0,1,65+,White,Some college,0.3724
+3611,CA,1,0,45-64,Other,Some college,0.4638
+3613,WA,1,1,65+,White,Some college,0.3959
+3614,MA,1,1,65+,White,Postgrad,0.3874
+3616,IN,1,0,45-64,White,HS or less,1.5528
+3617,TX,1,1,30-44,Hispanic,HS or less,0.4668
+3619,NC,1,1,45-64,White,Postgrad,0.9914
+3620,FL,1,1,30-44,Hispanic,Some college,0.748
+3621,NC,0,1,65+,White,HS or less,0.6582
+3622,NJ,0,1,45-64,White,Postgrad,1.0571
+3623,CO,0,1,45-64,White,BA,0.7961
+3625,MI,0,1,45-64,Other,Some college,0.7931
+3626,CO,0,1,30-44,White,Postgrad,0.8112
+3630,SD,0,1,65+,White,HS or less,1.2985
+3631,KY,0,0,45-64,White,HS or less,1.9894
+3632,WA,1,0,18-29,Hispanic,Some college,3.1791
+3635,MO,0,1,45-64,White,Some college,0.8277
+3636,NC,0,1,45-64,White,Some college,0.4646
+3637,GA,1,1,30-44,Black,HS or less,1.077
+3638,IA,0,0,45-64,White,Some college,0.6012
+3640,MD,1,0,65+,White,Postgrad,0.6254
+3641,FL,0,1,65+,Hispanic,HS or less,1.0889
+3644,PA,1,1,45-64,Hispanic,Some college,0.9758
+3645,MI,1,0,30-44,Black,HS or less,4.3232
+3646,OH,0,0,45-64,White,BA,0.9105
+3649,PA,1,1,65+,White,HS or less,0.6436
+3650,OH,1,1,45-64,White,Some college,0.8426
+3651,MA,1,1,45-64,White,Some college,0.7275
+3653,FL,0,1,18-29,White,Postgrad,0.413
+3654,CA,1,0,45-64,White,Some college,1.0613
+3656,GA,0,0,45-64,Other,Postgrad,0.6925
+3657,TX,0,0,18-29,White,HS or less,2.997
+3658,WA,0,1,45-64,White,Some college,0.7724
+3659,CA,1,1,18-29,Other,Some college,2.1552
+3660,MS,1,0,65+,Black,HS or less,1.5585
+3661,CA,1,1,65+,Black,Postgrad,1.2819
+3662,TX,1,0,45-64,White,Some college,0.6334
+3664,IL,0,0,45-64,White,Some college,0.6823
+3666,MO,0,0,65+,White,Postgrad,0.6324
+3667,OH,0,0,30-44,White,Postgrad,0.7438
+3668,TX,1,1,30-44,Hispanic,HS or less,1.486
+3669,TX,1,0,65+,White,Some college,0.7153
+3670,IL,1,1,30-44,White,Postgrad,0.806
+3671,MA,0,0,65+,White,Some college,0.6697
+3672,NC,0,1,45-64,White,BA,0.8221
+3674,KS,1,1,30-44,White,Some college,0.3777
+3676,SC,0,1,45-64,White,HS or less,1.2517
+3677,PA,1,0,45-64,White,HS or less,1.9265
+3678,CA,0,0,30-44,White,Some college,0.824
+3679,GA,0,0,30-44,White,Postgrad,0.7749
+3680,NJ,0,1,30-44,White,Postgrad,0.7875
+3683,NY,1,0,65+,White,Postgrad,0.6115
+3685,MA,1,0,18-29,Black,Some college,0.5306
+3686,NC,0,1,30-44,White,Postgrad,0.4646
+3688,CA,1,0,45-64,White,BA,0.6013
+3689,CO,1,1,30-44,White,Postgrad,0.8019
+3690,CO,0,0,65+,White,BA,0.6083
+3691,AZ,0,0,18-29,White,HS or less,2.685
+3693,WI,1,1,18-29,White,Some college,0.3695
+3694,KY,1,1,30-44,White,HS or less,1.5196
+3695,MI,1,1,18-29,White,Postgrad,0.7852
+3697,PA,1,1,65+,White,Some college,0.7259
+3698,KS,0,1,65+,White,HS or less,1.366
+3699,UT,1,0,45-64,White,Some college,0.8767
+3700,MA,1,0,18-29,Hispanic,BA,0.9158
+3702,MI,1,1,45-64,White,HS or less,0.6516
+3704,OH,1,0,18-29,White,HS or less,3.8276
+3705,FL,1,1,45-64,White,Postgrad,0.4357
+3708,MI,0,0,45-64,White,Some college,1.5637
+3711,GA,0,0,45-64,White,BA,1.6819
+3712,CA,1,0,18-29,Black,Some college,1.6056
+3715,TN,1,0,18-29,White,Some college,1.0158
+3717,CA,1,0,45-64,White,Some college,1.0413
+3718,CO,1,0,65+,White,Some college,0.6083
+3721,CA,1,0,30-44,Black,Some college,1.521
+3722,MD,1,1,45-64,White,Postgrad,0.861
+3724,WI,1,1,30-44,White,Postgrad,0.9126
+3727,TX,0,0,18-29,White,Some college,0.649
+3728,TX,1,0,18-29,Hispanic,HS or less,1.6006
+3732,MI,0,0,45-64,White,Some college,0.3524
+3734,NC,1,1,30-44,White,BA,0.4213
+3735,CO,0,1,65+,White,Some college,0.3102
+3736,GA,1,0,45-64,White,BA,0.2647
+3737,IL,1,1,18-29,Black,BA,0.3747
+3739,FL,0,1,65+,White,Postgrad,0.8221
+3740,TX,0,1,30-44,White,BA,0.9279
+3743,TX,1,0,45-64,White,BA,1.2226
+3744,CA,1,1,65+,White,Postgrad,0.3959
+3745,CA,0,0,45-64,Other,Postgrad,0.7754
+3746,NC,1,1,45-64,White,BA,0.47
+3747,WV,1,1,65+,White,HS or less,0.6256
+3748,AR,0,1,45-64,White,Some college,0.8001
+3749,OR,0,0,18-29,White,Some college,0.4764
+3751,GA,0,0,65+,White,HS or less,1.3185
+3753,GA,0,0,45-64,White,HS or less,1.1378
+3754,TX,1,1,30-44,Other,Some college,1.1764
+3755,AL,0,1,18-29,White,HS or less,3.4773
+3756,PA,1,1,18-29,White,BA,0.8395
+3757,CA,0,0,30-44,White,Some college,1.6423
+3759,IL,0,1,45-64,White,Some college,0.3679
+3761,IL,0,0,18-29,Other,BA,2.0377
+3763,CA,1,0,18-29,White,Some college,2.0056
+3764,IN,1,1,65+,Black,Some college,0.7883
+3765,NY,1,1,65+,White,Postgrad,0.4939
+3766,CA,0,1,65+,White,HS or less,1.8138
+3767,CA,1,0,65+,Black,BA,0.7805
+3768,CA,0,1,45-64,White,BA,1.0139
+3770,OR,1,1,65+,White,Postgrad,0.831
+3771,NE,0,1,45-64,White,Some college,1.1925
+3772,KY,0,1,65+,Other,BA,0.4389
+3773,IL,1,0,30-44,Hispanic,HS or less,0.8701
+3774,CT,1,0,65+,White,Some college,0.6697
+3775,TX,0,1,65+,White,HS or less,0.6756
+3776,FL,1,0,65+,Hispanic,HS or less,0.9178
+3777,MI,1,0,18-29,Black,HS or less,1.4292
+3782,IN,1,1,45-64,Black,Some college,0.4423
+3784,PA,0,0,65+,White,Postgrad,0.6115
+3785,GA,0,1,45-64,Other,HS or less,0.8453
+3786,AZ,1,0,45-64,Hispanic,BA,0.4614
+3788,PA,1,1,65+,White,BA,0.4157
+3789,TX,1,0,30-44,White,BA,0.7542
+3790,CA,0,0,65+,Other,BA,0.538
+3793,TX,1,1,30-44,Black,Postgrad,1.1311
+3794,LA,0,0,30-44,White,Some college,0.7855
+3795,MI,0,0,45-64,White,BA,0.4373
+3796,CO,0,0,45-64,White,Some college,1.4141
+3797,CO,1,0,65+,White,HS or less,1.2752
+3798,MI,0,1,18-29,White,BA,0.6022
+3799,NV,1,1,45-64,Black,Postgrad,1.1393
+3801,NY,0,0,65+,White,BA,0.3425
+3802,CA,1,1,18-29,White,Some college,1.8545
+3803,IA,1,0,30-44,Hispanic,Some college,0.7335
+3804,MN,0,1,18-29,White,BA,0.439
+3805,CA,1,0,18-29,Other,BA,0.3771
+3806,WA,0,0,45-64,White,Some college,0.9864
+3807,IL,1,1,45-64,White,BA,0.9164
+3808,TX,0,1,65+,Black,Postgrad,0.5004
+3809,NY,0,0,18-29,White,BA,0.8592
+3810,NY,1,0,65+,White,BA,0.6151
+3811,CA,1,1,65+,White,Postgrad,0.8742
+3812,NY,0,1,65+,White,Some college,1.5474
+3813,CA,0,1,45-64,White,BA,1.5067
+3814,NH,1,1,45-64,White,BA,0.8438
+3815,TX,1,0,30-44,Hispanic,HS or less,0.5178
+3816,OH,1,1,30-44,White,Postgrad,0.9151
+3817,NC,1,0,45-64,White,Some college,0.8567
+3819,IL,0,0,45-64,White,Some college,0.612
+3820,ME,1,0,45-64,White,HS or less,1.1584
+3821,KY,0,0,45-64,White,Some college,1.0934
+3822,MI,1,1,18-29,White,Some college,0.742
+3824,OH,1,1,30-44,White,Postgrad,0.8674
+3826,CT,1,1,18-29,Black,Some college,0.4729
+3827,PA,0,0,65+,White,HS or less,0.5992
+3828,NV,0,1,45-64,White,Postgrad,0.7365
+3830,KY,1,1,45-64,White,HS or less,0.9027
+3831,MI,1,1,65+,White,BA,0.3947
+3832,PA,0,0,30-44,White,Postgrad,0.6842
+3833,MD,1,1,45-64,White,BA,1.5243
+3834,TX,0,0,45-64,White,Some college,0.433
+3836,IL,0,1,30-44,White,Some college,0.9151
+3837,TN,0,0,65+,White,Postgrad,0.7153
+3839,NC,0,0,30-44,White,Some college,0.9487
+3841,OH,1,0,18-29,Other,Some college,0.6348
+3842,AZ,1,0,45-64,White,Some college,2.0131
+3843,NV,1,1,30-44,White,Some college,0.4435
+3844,TN,1,0,45-64,Black,HS or less,1.2067
+3845,MI,0,0,65+,White,HS or less,2.0381
+3846,NJ,0,0,30-44,White,BA,0.5062
+3849,CA,1,0,18-29,Hispanic,BA,2.3186
+3850,GA,0,0,65+,White,BA,0.6925
+3851,IL,1,1,18-29,Hispanic,HS or less,1.4461
+3852,CA,1,0,65+,Hispanic,BA,1.2605
+3853,MS,0,1,30-44,White,BA,0.7398
+3854,NY,1,0,65+,White,Postgrad,0.5031
+3855,LA,0,1,18-29,White,Some college,0.9334
+3856,CA,1,0,30-44,White,BA,0.8086
+3857,TN,0,1,45-64,White,BA,1.3575
+3862,OH,1,1,18-29,Other,Postgrad,0.3747
+3863,PA,0,0,45-64,White,BA,0.6115
+3864,DC,1,0,18-29,White,BA,0.4232
+3865,NJ,0,0,45-64,White,Some college,0.6519
+3867,OH,1,1,45-64,White,BA,0.9217
+3868,MA,1,1,45-64,White,Some college,0.3545
+3871,AZ,0,1,65+,White,Some college,0.738
+3872,NJ,0,0,65+,White,Some college,1.294
+3873,NJ,1,0,45-64,White,BA,1.2305
+3874,LA,0,0,45-64,White,BA,0.8102
+3876,AZ,1,1,65+,White,BA,0.3519
+3878,TN,1,1,45-64,Other,BA,0.5748
+3879,NJ,1,1,65+,White,HS or less,1.6701
+3880,DC,1,0,45-64,Hispanic,BA,0.4551
+3881,AL,0,1,65+,White,BA,0.8491
+3882,NV,0,1,30-44,White,Postgrad,0.3914
+3883,FL,0,0,65+,Hispanic,Some college,0.4225
+3884,PA,1,0,45-64,Black,Postgrad,0.6407
+3885,MI,0,1,45-64,White,Some college,0.3724
+3886,MO,0,0,45-64,White,Some college,0.3223
+3887,IL,1,0,45-64,White,Some college,0.4128
+3888,IL,1,0,45-64,White,Postgrad,0.3078
+3890,FL,1,1,30-44,Black,Postgrad,0.5057
+3893,OH,1,1,18-29,White,Some college,0.806
+3896,AZ,1,0,65+,White,BA,0.6083
+3897,CA,1,0,65+,White,Some college,0.8914
+3900,FL,1,0,45-64,Black,Postgrad,2.2449
+3901,CA,0,0,45-64,White,BA,1.0613
+3902,DC,1,1,18-29,White,Postgrad,0.48
+3903,FL,1,0,65+,Hispanic,Postgrad,1.1083
+3904,PA,0,1,18-29,White,Some college,0.7979
+3905,LA,1,1,30-44,White,Postgrad,0.8795
+3906,NC,1,1,65+,Black,Some college,0.4956
+3908,CA,0,0,65+,Other,Postgrad,0.5788
+3910,NC,1,1,65+,White,HS or less,0.6256
+3912,MO,1,0,65+,White,Postgrad,0.6324
+3913,FL,0,1,65+,White,BA,0.7424
+3914,FL,1,1,18-29,Hispanic,HS or less,0.6144
+3917,OR,0,1,45-64,White,Some college,0.494
+3919,IA,0,0,65+,White,HS or less,0.6973
+3921,VA,1,1,30-44,Other,Postgrad,0.4403
+3923,MI,1,1,18-29,White,HS or less,2.4443
+3924,WV,0,0,30-44,White,HS or less,1.2732
+3926,NY,1,1,45-64,White,BA,0.425
+3927,SC,1,1,65+,Other,Some college,1.5696
+3929,KY,1,1,30-44,White,Some college,0.8859
+3930,TX,0,1,45-64,White,Postgrad,0.9299
+3932,NC,1,1,45-64,Black,Some college,1.086
+3933,OK,1,1,18-29,Other,HS or less,1.5687
+3935,PA,1,0,65+,White,Postgrad,0.7678
+3936,OK,0,1,45-64,White,Some college,0.7606
+3937,PA,1,1,45-64,White,Postgrad,1.0571
+3938,CA,1,0,18-29,Hispanic,HS or less,4.3773
+3940,TN,0,1,65+,White,HS or less,1.5449
+3941,CA,1,1,45-64,White,Some college,0.3665
+3944,CO,1,0,45-64,Hispanic,Some college,0.6832
+3945,IL,0,1,45-64,White,Some college,1.2589
+3946,MN,0,0,65+,White,BA,0.6324
+3949,MI,1,1,65+,White,Some college,0.354
+3950,TX,0,0,65+,White,HS or less,0.7374
+3951,ME,0,1,45-64,White,HS or less,1.7575
+3952,KS,0,1,65+,Other,BA,0.7137
+3953,CA,1,1,45-64,White,Postgrad,2.1612
+3954,NC,0,1,65+,White,HS or less,0.8396
+3955,TX,0,1,30-44,White,BA,0.413
+3956,TN,0,1,30-44,White,Postgrad,0.4881
+3957,NY,0,0,45-64,White,Some college,1.1065
+3961,FL,1,0,30-44,Black,Some college,0.586
+3963,MI,0,1,65+,Black,BA,0.7581
+3965,MI,1,0,30-44,White,BA,0.4985
+3967,FL,0,0,65+,White,BA,0.6254
+3968,GA,1,1,30-44,White,HS or less,0.7769
+3969,WA,1,1,45-64,Other,BA,0.4428
+3970,MS,1,0,45-64,Black,Some college,0.7288
+3971,CO,1,0,65+,White,BA,0.4776
+3972,NY,1,0,65+,White,Postgrad,0.6115
+3975,GA,1,1,65+,Black,Postgrad,0.4828
+3976,OH,0,0,65+,White,Some college,0.5719
+3977,PA,0,0,65+,White,Postgrad,0.7678
+3978,VA,0,0,18-29,White,Some college,1.2773
+3979,TX,1,1,30-44,White,BA,0.8795
+3980,FL,1,1,18-29,White,BA,0.3834
+3981,VA,0,1,30-44,White,Some college,2.0089
+3982,CA,1,1,65+,Black,HS or less,1.2883
+3984,LA,0,1,45-64,White,HS or less,0.8731
+3985,MN,1,1,45-64,White,Postgrad,0.7508
+3987,NC,0,1,65+,White,HS or less,1.3507
+3989,MA,0,0,65+,White,HS or less,1.2186
+3990,FL,0,0,45-64,White,BA,1.4472
+3991,NJ,1,0,30-44,White,BA,0.4022
+3993,MD,1,1,45-64,White,Postgrad,0.6448
+3994,MO,0,1,65+,White,HS or less,1.2018
+3995,GA,0,0,30-44,White,Some college,0.998
+3996,MD,1,1,45-64,White,Postgrad,0.47
+3998,NY,0,0,45-64,White,Postgrad,0.6035
+3999,TX,1,1,45-64,Other,BA,1.1334
+4002,PA,0,0,45-64,White,HS or less,1.6034
+4004,MO,1,1,30-44,Black,HS or less,0.9459
+4005,NC,1,1,30-44,Black,BA,1.2542
+4006,NY,0,1,45-64,White,BA,0.4502
+4008,TX,0,0,65+,Other,Some college,0.6799
+4009,CA,1,0,18-29,Other,Some college,2.3307
+4011,CA,0,1,45-64,White,BA,1.3948
+4012,ME,0,0,45-64,White,Some college,1.5462
+4014,WV,0,0,65+,White,Some college,0.5944
+4016,OK,1,0,30-44,White,BA,0.7542
+4017,OH,0,0,18-29,White,BA,0.64
+4020,MA,1,1,65+,White,Postgrad,0.795
+4021,PA,1,1,45-64,White,Postgrad,0.7259
+4022,KY,1,1,45-64,White,Some college,0.4213
+4023,TN,1,1,45-64,Other,HS or less,2.3414
+4024,WA,1,0,65+,White,HS or less,3.3875
+4025,FL,0,0,45-64,White,Some college,0.5654
+4027,CA,0,1,45-64,White,Some college,0.426
+4028,IL,1,1,30-44,Black,Postgrad,1.3182
+4029,CO,0,0,30-44,Hispanic,BA,0.9463
+4031,SC,0,1,65+,White,Postgrad,0.7814
+4032,FL,1,0,45-64,White,BA,1.0751
+4033,CA,1,1,45-64,Other,BA,0.7407
+4036,MI,0,0,45-64,White,Some college,0.6647
+4037,CA,0,1,45-64,White,BA,0.3333
+4038,MN,1,1,45-64,White,Some college,0.8707
+4039,GA,0,0,45-64,White,Some college,0.998
+4042,NJ,1,1,45-64,White,Some college,1.1605
+4044,CA,1,1,30-44,White,Postgrad,0.8269
+4046,NC,1,1,45-64,Other,BA,1.2652
+4048,MI,0,1,45-64,White,Postgrad,0.9151
+4050,MD,0,0,45-64,White,HS or less,1.8891
+4052,SD,0,1,65+,White,HS or less,0.7118
+4053,FL,1,1,65+,White,HS or less,1.4957
+4054,NJ,1,0,65+,White,Some college,0.3603
+4055,FL,0,0,65+,Hispanic,BA,0.5293
+4056,KY,0,1,30-44,White,Some college,0.9361
+4058,CA,1,0,30-44,White,Some college,0.7833
+4059,MN,1,1,45-64,White,Some college,1.7644
+4060,NY,1,1,65+,White,Some college,1.4572
+4063,VA,1,1,18-29,White,HS or less,0.8673
+4065,NJ,0,1,45-64,White,Some college,1.0579
+4066,OK,1,0,45-64,Hispanic,HS or less,0.6139
+4067,GA,0,1,45-64,White,HS or less,2.2409
+4068,NV,1,1,18-29,White,BA,0.3353
+4069,AZ,1,1,45-64,White,BA,0.356
+4070,WI,1,1,45-64,White,Some college,0.9151
+4071,WV,0,0,30-44,White,HS or less,1.3402
+4073,OR,1,1,45-64,Other,Postgrad,1.6855
+4076,NY,0,0,30-44,White,Postgrad,0.8592
+4078,CT,0,1,45-64,White,Some college,1.9655
+4079,UT,0,1,45-64,White,Some college,0.738
+4080,FL,1,1,30-44,Black,Some college,0.5513
+4081,OR,1,0,18-29,White,BA,0.4581
+4082,PA,1,1,45-64,White,Postgrad,0.7259
+4084,CA,1,0,45-64,Other,Postgrad,1.0613
+4085,AR,1,0,45-64,Black,Some college,1.3041
+4086,IL,0,1,30-44,White,HS or less,1.4531
+4087,AL,1,1,30-44,Black,HS or less,4.6508
+4088,PA,1,1,30-44,White,HS or less,1.8354
+4089,OH,0,0,18-29,White,HS or less,3.5244
+4090,NE,1,1,30-44,White,Some college,0.4293
+4091,AL,1,0,30-44,Black,HS or less,1.8889
+4092,GA,1,0,45-64,Other,Some college,1.2029
+4093,FL,1,1,45-64,Black,Some college,0.9909
+4094,MO,0,0,45-64,White,Some college,1.536
+4095,ID,0,1,45-64,White,Some college,0.8559
+4096,IL,1,0,45-64,White,Postgrad,1.9894
+4097,MD,1,1,18-29,White,BA,0.8813
+4099,FL,0,1,45-64,White,Postgrad,0.8221
+4100,MA,1,0,18-29,Other,BA,0.9882
+4101,NY,1,1,45-64,White,Postgrad,1.0115
+4102,IN,0,1,45-64,White,Some college,0.9151
+4103,TX,0,0,30-44,Hispanic,Postgrad,0.8724
+4105,TX,1,0,45-64,Hispanic,BA,0.6289
+4106,MN,1,0,45-64,White,BA,0.5164
+4107,ID,1,0,65+,White,Postgrad,0.6083
+4108,PA,0,1,30-44,White,Postgrad,0.4102
+4109,OH,1,1,45-64,Black,Some college,0.8793
+4110,NE,0,1,45-64,White,Some college,0.8083
+4111,WA,0,0,45-64,White,Some college,0.59
+4113,NY,1,1,65+,Other,Some college,0.4939
+4115,PA,0,1,65+,White,HS or less,1.5764
+4117,CA,0,1,45-64,White,Some college,1.8484
+4118,AR,0,1,30-44,White,HS or less,1.6003
+4120,ID,1,1,45-64,White,Postgrad,0.422
+4121,WI,1,1,45-64,Other,Some college,0.8758
+4123,NJ,1,0,45-64,White,BA,0.8864
+4124,MA,1,1,18-29,Black,Postgrad,0.5177
+4125,IN,0,1,45-64,White,Postgrad,0.8864
+4126,MN,1,1,30-44,White,HS or less,1.4274
+4127,WA,1,1,45-64,White,BA,1.0139
+4128,NY,1,1,45-64,White,Postgrad,0.9096
+4129,MO,1,0,30-44,White,HS or less,1.8551
+4130,TX,0,0,45-64,Hispanic,Some college,0.3944
+4131,KY,0,0,45-64,White,BA,1.9193
+4132,NC,1,1,18-29,Black,BA,1.1764
+4135,TX,1,1,65+,Hispanic,Postgrad,0.4247
+4136,TX,1,1,18-29,Other,BA,1.1764
+4137,KY,0,0,65+,White,HS or less,1.5753
+4139,OK,1,0,65+,White,Postgrad,0.6407
+4140,MD,0,1,65+,White,HS or less,0.6756
+4141,OH,0,1,65+,White,Some college,0.75
+4142,MO,0,1,65+,White,HS or less,1.2985
+4143,OR,1,1,65+,White,Postgrad,0.4857
+4145,MN,1,1,18-29,Other,HS or less,0.7745
+4146,IN,1,1,45-64,White,Postgrad,0.9628
+4147,TX,0,0,65+,White,HS or less,1.2335
+4148,IN,0,1,18-29,White,BA,0.7229
+4149,CT,0,1,45-64,White,Some college,0.7275
+4150,CA,1,1,18-29,White,BA,0.9921
+4151,CO,0,1,45-64,White,HS or less,2.0509
+4152,OH,0,0,45-64,White,Some college,0.9579
+4153,NY,1,1,65+,White,Postgrad,0.43
+4155,CA,0,1,30-44,White,Some college,1.0139
+4157,MI,0,1,45-64,White,Some college,1.463
+4158,IL,1,0,30-44,Other,Postgrad,1.4697
+4160,TX,1,0,30-44,Hispanic,Some college,1.1099
+4161,NC,1,1,18-29,White,Postgrad,0.9037
+4162,TX,1,1,45-64,White,BA,0.8856
+4163,NV,1,0,18-29,Hispanic,Some college,2.1498
+4164,OH,0,1,30-44,White,Some college,0.9019
+4166,MN,0,0,18-29,Other,HS or less,2.4097
+4167,MA,1,0,45-64,Hispanic,BA,2.2346
+4169,AZ,0,0,45-64,White,Postgrad,0.6253
+4170,LA,1,1,65+,Black,HS or less,0.7627
+4171,OH,0,1,30-44,White,Some college,0.3777
+4172,OH,1,0,45-64,Hispanic,Some college,0.6637
+4173,AL,0,1,18-29,White,Some college,0.9411
+4174,IL,1,1,45-64,White,Some college,0.389
+4175,IL,1,1,45-64,White,Postgrad,0.437
+4176,FL,0,1,45-64,White,HS or less,0.8453
+4177,PA,1,0,65+,Hispanic,HS or less,1.06
+4179,NY,0,0,65+,White,Some college,0.4135
+4180,CO,1,1,65+,White,Postgrad,0.738
+4181,SC,1,1,65+,White,Postgrad,0.8856
+4182,RI,0,0,45-64,White,Some college,1.2727
+4183,IL,0,0,45-64,White,Some college,0.4689
+4185,PA,0,1,65+,White,HS or less,0.6436
+4186,OH,1,0,45-64,White,Some college,0.612
+4187,CA,1,0,30-44,Black,Some college,1.6056
+4188,NJ,0,1,30-44,White,Postgrad,1.0542
+4189,AL,1,1,18-29,White,BA,0.42
+4192,IN,0,0,45-64,White,Some college,0.6438
+4194,VA,1,1,65+,White,Postgrad,0.3617
+4195,IL,0,0,45-64,White,Some college,0.5793
+4196,NY,1,1,30-44,Other,Postgrad,0.963
+4197,FL,1,1,30-44,Other,Postgrad,0.5513
+4198,MN,0,0,45-64,White,HS or less,0.6814
+4199,IL,1,0,45-64,White,BA,0.5644
+4201,PA,1,0,18-29,White,HS or less,1.4959
+4203,LA,0,0,18-29,White,HS or less,1.3723
+4204,IN,0,1,30-44,White,Some college,0.7703
+4205,VA,1,1,30-44,White,HS or less,1.8945
+4206,NC,1,1,30-44,Hispanic,Some college,1.2901
+4208,AL,0,1,45-64,White,BA,0.4389
+4213,MI,1,1,30-44,White,HS or less,2.9511
+4214,OH,0,1,18-29,White,BA,0.8245
+4216,AL,1,0,30-44,Black,HS or less,2.1585
+4217,CA,1,1,30-44,White,Some college,0.8269
+4219,NC,0,1,65+,White,Some college,0.7424
+4220,UT,1,1,45-64,White,BA,0.4011
+4221,TX,0,1,18-29,Black,HS or less,1.8104
+4222,MA,1,1,45-64,White,Some college,0.3874
+4223,OH,0,1,45-64,Black,Some college,0.9077
+4224,MN,0,0,30-44,White,Postgrad,0.7397
+4225,MD,0,0,65+,White,Some college,1.0539
+4226,WI,0,1,45-64,White,Some college,0.7643
+4227,NJ,1,0,45-64,Other,Postgrad,1.9802
+4228,AZ,0,0,45-64,White,Some college,0.5235
+4229,NJ,1,0,18-29,White,Some college,1.2026
+4230,FL,0,1,65+,White,BA,0.7424
+4231,WI,1,1,30-44,White,Postgrad,0.8426
+4232,NJ,1,1,45-64,White,Postgrad,0.8754
+4233,FL,1,1,18-29,Hispanic,HS or less,1.6023
+4235,CA,1,0,65+,White,Postgrad,0.3204
+4238,VA,0,1,30-44,Other,BA,0.7757
+4239,IL,1,0,45-64,White,BA,0.9579
+4240,WA,1,0,30-44,White,BA,0.8086
+4241,PA,0,1,65+,White,Some college,0.7259
+4242,WI,0,1,45-64,White,Some college,0.9515
+4243,NV,0,0,45-64,White,HS or less,0.6409
+4245,NY,1,0,65+,Black,BA,0.3815
+4246,OK,0,1,30-44,White,Some college,0.9334
+4247,WA,1,1,45-64,White,BA,0.831
+4248,NJ,1,0,45-64,Other,Some college,0.5775
+4249,MI,0,0,45-64,White,Some college,0.9105
+4250,OR,1,1,45-64,White,Postgrad,1.0139
+4251,IL,1,0,45-64,White,BA,0.3916
+4253,MI,0,0,45-64,White,Some college,0.612
+4254,SC,1,0,30-44,Black,Some college,0.7547
+4256,MA,0,0,45-64,White,HS or less,1.0839
+4258,HI,1,0,45-64,Other,HS or less,1.2737
+4259,FL,1,0,45-64,White,Some college,0.9012
+4261,CA,1,1,65+,Hispanic,HS or less,1.7214
+4262,OH,0,1,45-64,White,Some college,0.7265
+4263,IA,0,1,18-29,White,BA,0.7845
+4265,IA,0,1,65+,White,Some college,0.7807
+4268,TX,1,1,18-29,White,BA,0.413
+4269,IN,0,0,30-44,White,HS or less,1.3533
+4270,AR,1,1,45-64,White,Some college,0.762
+4271,MD,1,0,30-44,White,Some college,1.6819
+4272,LA,0,0,30-44,White,Postgrad,0.7542
+4273,NY,0,0,65+,White,Some college,1.374
+4274,AL,1,0,65+,Black,HS or less,1.4693
+4275,TX,0,0,30-44,White,Some college,0.7542
+4276,FL,1,0,65+,White,BA,0.6254
+4277,CA,1,1,18-29,Hispanic,Postgrad,2.0886
+4278,OH,1,1,45-64,White,Some college,0.8699
+4279,MD,1,1,30-44,Black,BA,0.4453
+4281,GA,1,1,18-29,Other,BA,0.5513
+4283,IA,0,1,45-64,White,BA,0.91
+4284,OR,1,1,45-64,White,Postgrad,1.5067
+4285,WY,0,0,45-64,White,Some college,0.3866
+4286,KY,0,0,65+,White,BA,0.6799
+4287,IN,0,1,65+,White,HS or less,0.7202
+4289,IN,0,0,65+,White,Some college,0.3916
+4290,NY,1,1,30-44,White,BA,0.9588
+4291,SC,0,0,18-29,White,BA,0.7749
+4292,CA,1,0,65+,White,Some college,0.6845
+4293,TX,0,0,65+,White,Some college,0.6407
+4294,CA,1,1,65+,White,BA,0.3764
+4296,OK,0,1,30-44,Other,Some college,0.8795
+4297,IL,0,1,45-64,White,BA,1.4118
+4298,HI,0,0,45-64,Other,Some college,1.0613
+4300,FL,1,0,45-64,White,Postgrad,0.629
+4301,AZ,0,0,65+,White,Postgrad,0.6083
+4302,FL,1,0,18-29,Black,Some college,0.479
+4303,MI,0,1,30-44,White,Some college,1.791
+4304,GA,1,0,30-44,Black,BA,2.1941
+4305,TX,1,0,45-64,Other,Postgrad,0.4326
+4306,MI,1,0,30-44,White,Some college,0.9664
+4308,NJ,1,1,45-64,Black,BA,1.1222
+4309,MA,1,1,65+,White,HS or less,1.4466
+4310,MI,0,0,45-64,White,Some college,0.9278
+4311,CA,0,0,45-64,Other,BA,1.7885
+4313,FL,1,0,65+,Hispanic,Postgrad,0.6314
+4314,DC,1,0,65+,White,Postgrad,0.5864
+4315,NY,1,0,45-64,Other,Postgrad,0.2825
+4316,MS,1,1,30-44,Other,Some college,2.8174
+4317,WA,1,1,30-44,Hispanic,Some college,0.5359
+4318,CT,0,1,45-64,White,Postgrad,0.4546
+4321,SC,1,1,30-44,Black,BA,1.2062
+4322,FL,0,0,30-44,Hispanic,Postgrad,1.0746
+4323,GA,1,1,45-64,Other,Postgrad,0.861
+4324,NJ,1,1,45-64,White,HS or less,2.6513
+4326,NC,1,1,45-64,White,Some college,1.585
+4327,NH,1,0,30-44,White,BA,0.8503
+4329,KS,0,0,65+,White,Some college,0.6283
+4330,MN,1,0,45-64,White,Some college,0.4794
+4332,ND,0,0,45-64,White,HS or less,4.4869
+4333,NY,1,1,30-44,Hispanic,Some college,1.5741
+4334,KY,0,1,65+,White,HS or less,1.7799
+4335,NY,1,0,30-44,Other,Postgrad,1.1453
+4336,IL,0,1,30-44,White,Postgrad,0.8674
+4337,OH,1,1,45-64,White,Some college,0.4319
+4338,CA,1,0,45-64,White,BA,0.5174
+4340,WA,0,0,30-44,White,BA,0.9974
+4342,NY,0,1,45-64,White,Some college,0.4102
+4344,WV,0,1,45-64,Other,HS or less,0.7633
+4346,KY,0,0,45-64,White,Some college,0.7212
+4347,AZ,0,0,65+,White,HS or less,1.4237
+4348,FL,1,1,45-64,White,Some college,0.4306
+4349,AZ,0,0,45-64,White,HS or less,2.3638
+4351,FL,1,0,45-64,Black,Postgrad,0.8136
+4353,IL,1,1,45-64,Hispanic,HS or less,2.2125
+4354,NC,1,1,65+,White,HS or less,0.7582
+4356,CA,1,0,30-44,White,Postgrad,0.8086
+4360,VA,0,1,30-44,Other,Some college,0.7103
+4362,GA,1,0,45-64,White,Postgrad,0.9012
+4363,IA,0,1,65+,White,HS or less,0.6327
+4364,NC,0,1,45-64,White,BA,0.366
+4365,TX,1,1,30-44,Hispanic,HS or less,0.6949
+4366,IL,1,0,65+,White,HS or less,0.6686
+4369,SC,1,0,18-29,Black,Some college,1.1203
+4370,NM,1,0,30-44,Hispanic,Postgrad,0.7056
+4371,TN,0,0,45-64,White,BA,0.7153
+4372,AZ,1,0,45-64,Other,Some college,0.6543
+4373,NJ,1,1,65+,White,HS or less,1.3207
+4374,WI,1,0,65+,White,BA,0.6438
+4376,IA,0,1,45-64,White,BA,1.9399
+4379,AL,0,1,18-29,White,Some college,0.8334
+4380,CA,1,1,65+,Hispanic,BA,1.2152
+4383,SC,0,1,45-64,White,Some college,0.861
+4384,WI,1,1,65+,White,HS or less,0.6776
+4385,NC,1,1,65+,Black,Some college,0.4828
+4386,WI,1,1,30-44,White,Postgrad,0.4276
+4388,VA,1,1,65+,White,Some college,0.4006
+4390,AL,0,1,30-44,White,Some college,0.9901
+4391,PA,1,1,45-64,White,BA,1.69
+4393,MA,1,0,65+,White,BA,0.6638
+4394,FL,0,1,30-44,White,BA,0.6767
+4396,KY,0,1,45-64,White,Some college,0.4137
+4397,KY,0,1,30-44,White,BA,0.8859
+4398,CA,1,1,45-64,White,Postgrad,1.2991
+4399,SC,0,0,30-44,White,BA,0.7749
+4400,FL,0,1,30-44,White,BA,1.3116
+4402,MN,0,1,45-64,Other,Some college,0.7205
+4403,CA,0,0,45-64,Other,BA,0.8185
+4405,MD,0,0,65+,White,Some college,0.629
+4406,PA,1,1,65+,White,Some college,0.7259
+4407,VA,1,1,45-64,White,Some college,1.2459
+4408,OR,0,1,45-64,White,Some college,0.4251
+4409,CA,0,1,45-64,Other,HS or less,1.2888
+4410,WI,0,0,45-64,White,Some college,0.6647
+4412,CA,1,1,65+,White,Postgrad,0.8126
+4413,NY,1,1,65+,White,Some college,1.0136
+4416,LA,1,1,30-44,White,HS or less,2.9353
+4417,TX,0,0,30-44,Hispanic,HS or less,1.0516
+4420,CA,1,1,45-64,White,Postgrad,0.4751
+4421,FL,0,1,65+,White,Some college,0.7424
+4422,NY,1,0,45-64,White,HS or less,1.858
+4423,NV,1,0,65+,White,HS or less,1.1311
+4424,PA,1,0,65+,Hispanic,Postgrad,0.9571
+4425,WV,0,0,30-44,White,BA,0.6998
+4426,NY,0,0,65+,White,Postgrad,0.6115
+4428,CA,0,0,45-64,White,BA,0.7364
+4429,AZ,0,1,45-64,White,HS or less,1.8207
+4432,KS,0,0,65+,White,BA,0.6324
+4435,MO,1,0,45-64,Black,HS or less,0.5688
+4436,NJ,0,1,45-64,White,BA,0.3894
+4437,WI,0,1,65+,White,Postgrad,0.7947
+4438,IN,0,1,45-64,White,Some college,0.3837
+4439,NJ,0,0,45-64,White,Some college,0.7678
+4440,CA,1,0,45-64,Other,BA,1.3007
+4442,CA,1,0,18-29,Hispanic,HS or less,1.0568
+4443,CA,1,0,30-44,Hispanic,Some college,0.6622
+4445,GA,0,1,30-44,White,BA,0.859
+4446,GA,1,1,45-64,Hispanic,Some college,0.4637
+4447,CO,1,1,45-64,White,Postgrad,0.4129
+4448,TX,0,1,65+,White,BA,0.8001
+4450,PA,0,1,65+,White,Some college,0.9115
+4451,TX,0,1,65+,White,Postgrad,0.8491
+4453,IN,1,0,45-64,Black,HS or less,1.0843
+4455,CA,0,0,65+,White,BA,0.7
+4456,MA,0,1,65+,White,HS or less,1.4466
+4457,NC,0,0,30-44,White,BA,0.6998
+4458,NV,1,1,30-44,White,BA,1.3683
+4459,KS,0,1,45-64,White,BA,1.2003
+4461,CA,0,1,65+,White,Postgrad,0.3959
+4463,FL,1,0,45-64,Hispanic,HS or less,1.7264
+4464,AZ,0,0,45-64,Hispanic,BA,1.0984
+4465,CA,1,0,18-29,Black,Some college,1.866
+4467,IL,1,1,45-64,White,BA,0.4512
+4469,NY,1,1,45-64,Other,BA,1.0871
+4470,NY,1,0,45-64,Black,HS or less,3.5082
+4471,CA,1,1,18-29,Hispanic,Some college,0.4828
+4473,IN,1,0,45-64,Black,Some college,0.9502
+4474,IL,1,0,30-44,White,Postgrad,0.4498
+4475,AZ,1,1,65+,White,HS or less,1.3139
+4479,CA,1,1,65+,White,HS or less,1.5906
+4482,NH,0,0,45-64,White,HS or less,1.2186
+4483,CA,1,0,65+,Other,HS or less,1.0532
+4484,OH,0,0,65+,White,Some college,0.6438
+4486,MD,0,0,65+,White,Some college,0.6254
+4488,CA,1,0,18-29,Hispanic,Some college,2.178
+4489,TX,0,0,45-64,White,BA,0.9713
+4490,NY,1,1,45-64,White,Postgrad,1.3996
+4492,WA,1,1,30-44,Hispanic,HS or less,0.7161
+4493,TX,0,1,45-64,White,Postgrad,0.8001
+4494,PA,1,1,65+,White,Postgrad,0.69
+4496,TN,0,1,45-64,White,HS or less,2.7188
+4497,MI,1,1,18-29,Black,Some college,0.3747
+4498,OH,0,0,45-64,White,Some college,0.5427
+4500,TN,0,0,45-64,White,Some college,0.6442
+4501,TX,0,0,30-44,White,Some college,0.4498
+4502,SD,0,1,30-44,White,Postgrad,0.8626
+4503,GA,1,0,45-64,Hispanic,HS or less,2.2543
+4507,WI,1,1,45-64,White,BA,0.4512
+4509,OR,1,0,30-44,White,HS or less,1.2901
+4510,VA,0,1,30-44,White,Postgrad,0.8631
+4511,CA,1,1,18-29,Hispanic,HS or less,2.1594
+4512,CT,1,0,18-29,White,BA,0.398
+4513,FL,1,1,45-64,White,HS or less,1.1623
+4514,NY,1,0,65+,White,Postgrad,0.8538
+4515,OH,0,1,45-64,White,HS or less,2.5785
+4516,NY,1,0,18-29,White,Some college,1.0891
+4518,TX,0,1,30-44,Hispanic,Some college,0.4447
+4519,GA,0,1,45-64,Black,Some college,0.4194
+4520,AZ,0,1,65+,White,Some college,0.4082
+4522,PA,1,1,65+,White,BA,0.6495
+4523,PA,1,0,45-64,White,HS or less,1.1862
+4524,OR,1,0,45-64,White,BA,1.0613
+4525,OR,1,1,30-44,White,Postgrad,1.0139
+4526,FL,1,1,30-44,Black,HS or less,3.1175
+4527,OH,0,0,18-29,White,Some college,0.8269
+4528,MD,1,0,45-64,Black,Some college,0.8568
+4529,MD,0,0,45-64,White,BA,0.998
+4533,KY,0,0,65+,White,HS or less,1.3015
+4534,NC,0,0,65+,White,HS or less,1.2461
+4535,WI,1,0,45-64,White,Some college,0.9347
+4536,IL,1,0,30-44,Black,Some college,0.384
+4537,CA,1,0,45-64,Black,Postgrad,1.0799
+4538,MI,0,0,65+,White,Postgrad,0.3648
+4541,TN,0,1,65+,White,Some college,0.8071
+4542,GA,0,0,45-64,White,HS or less,1.0288
+4545,TX,1,1,30-44,Hispanic,Some college,0.4447
+4547,MA,1,1,30-44,White,BA,1.7986
+4548,MO,0,1,30-44,White,Some college,0.3695
+4549,MD,0,0,45-64,White,BA,0.9012
+4550,AL,0,1,18-29,White,HS or less,1.5501
+4551,GA,1,0,65+,White,BA,0.6254
+4552,FL,1,0,18-29,White,BA,0.8393
+4554,MS,1,1,18-29,Black,Some college,2.113
+4555,PA,0,1,45-64,White,Some college,0.8664
+4556,LA,0,1,65+,White,HS or less,1.6065
+4557,GA,1,0,30-44,Black,HS or less,3.5861
+4558,NY,1,0,18-29,White,HS or less,2.641
+4559,UT,1,1,45-64,White,BA,0.7598
+4560,MN,1,0,30-44,White,BA,0.7397
+4561,PA,0,0,18-29,White,Some college,0.6842
+4562,RI,1,0,18-29,White,BA,0.8503
+4563,OH,0,0,45-64,White,Some college,0.9579
+4564,VA,1,0,65+,White,Postgrad,0.629
+4565,CA,1,1,30-44,White,Postgrad,0.8269
+4566,NJ,1,1,45-64,White,Some college,1.1581
+4567,IL,0,1,45-64,White,Some college,0.3837
+4569,KY,1,1,30-44,White,Postgrad,1.6371
+4571,VA,1,0,65+,Black,BA,0.4729
+4572,PA,0,1,45-64,White,HS or less,1.5229
+4575,TN,0,1,65+,White,Postgrad,0.8491
+4576,CA,1,1,45-64,Black,BA,0.7886
+4578,TX,1,1,30-44,Black,HS or less,0.8385
+4579,MT,0,0,18-29,White,Some college,1.2421
+4580,WA,1,1,30-44,White,Some college,1.5075
+4581,CA,1,0,65+,White,Postgrad,0.3447
+4582,MI,1,0,18-29,White,BA,0.7803
+4584,MO,1,0,65+,White,Postgrad,0.6324
+4585,OR,1,0,45-64,White,Some college,0.8285
+4586,CA,0,1,65+,White,Some college,0.8126
+4587,OK,0,1,30-44,White,Postgrad,0.8361
+4588,CA,1,0,45-64,White,BA,1.7066
+4589,NY,1,1,65+,White,HS or less,0.5828
+4590,IA,0,1,45-64,White,Some college,1.4549
+4592,MS,1,0,45-64,Black,Some college,0.4937
+4593,CA,0,1,65+,White,Some college,0.8742
+4594,FL,0,1,30-44,White,BA,0.861
+4598,CA,0,1,65+,White,Some college,0.8126
+4599,WI,1,0,45-64,White,HS or less,0.9576
+4601,PA,0,1,45-64,White,Some college,1.162
+4602,RI,0,0,65+,White,BA,0.3795
+4603,NC,1,1,30-44,Black,Some college,1.2
+4604,NJ,1,1,65+,Black,Some college,0.4942
+4605,OH,0,0,45-64,White,BA,0.9278
+4606,KS,0,0,45-64,White,HS or less,2.7948
+4607,AL,1,1,45-64,Black,Some college,0.5528
+4608,CO,0,1,45-64,White,Postgrad,0.89
+4609,OR,1,0,65+,White,Postgrad,0.3447
+4610,FL,1,1,45-64,Black,HS or less,3.049
+4612,CA,0,1,30-44,White,Some college,0.9429
+4613,FL,0,0,65+,White,BA,0.6254
+4614,OH,1,0,45-64,White,BA,0.6438
+4615,KY,0,1,45-64,White,HS or less,0.9261
+4618,NE,1,0,18-29,Hispanic,HS or less,1.4835
+4619,MD,0,1,30-44,White,Some college,0.9508
+4620,OH,0,0,30-44,White,BA,0.9278
+4622,AR,0,0,45-64,White,Some college,1.0839
+4626,IN,0,0,45-64,White,HS or less,1.6882
+4628,IN,1,1,30-44,White,BA,0.3985
+4630,IN,0,1,45-64,White,Some college,1.2219
+4631,CA,1,1,45-64,Other,Postgrad,0.57
+4633,PA,1,0,18-29,White,Some college,1.4515
+4634,IL,1,1,45-64,White,Some college,0.9151
+4636,MN,1,0,18-29,Other,Some college,0.384
+4637,NY,1,1,45-64,White,BA,0.425
+4638,KY,1,0,45-64,White,HS or less,1.6139
+4640,IL,1,1,30-44,White,Some college,0.3637
+4641,IN,0,1,30-44,Black,Some college,0.6285
+4642,FL,0,1,45-64,Other,Some college,0.6767
+4643,KS,1,0,18-29,White,Some college,1.4915
+4644,OR,0,1,65+,White,BA,0.418
+4645,VA,0,1,45-64,White,Postgrad,0.4468
+4646,FL,1,1,45-64,Hispanic,HS or less,1.2636
+4647,CA,0,1,65+,White,Some college,0.3808
+4648,WA,0,1,30-44,White,BA,0.961
+4650,CA,0,0,30-44,White,Some college,2.0123
+4651,IN,1,0,65+,White,HS or less,1.2094
+4652,IL,1,0,18-29,Black,HS or less,1.6292
+4653,KY,1,1,18-29,Black,Some college,2.4948
+4655,WI,1,1,45-64,White,Postgrad,0.8426
+4657,OH,1,1,65+,White,HS or less,1.3906
+4658,MI,1,0,45-64,Black,Some college,0.9502
+4659,NJ,1,1,30-44,Black,Some college,0.6301
+4661,VT,1,1,65+,White,Some college,0.6916
+4665,WI,1,1,65+,Other,BA,0.6202
+4666,PA,1,1,45-64,White,Postgrad,0.8419
+4668,MI,0,1,65+,White,HS or less,1.3906
+4669,IL,0,0,45-64,White,BA,1.3891
+4670,GA,0,0,65+,White,Some college,0.5944
+4671,MO,1,1,18-29,White,HS or less,1.5558
+4672,TX,1,1,45-64,White,Some college,0.7985
+4673,NC,0,0,65+,White,HS or less,1.0816
+4674,OH,1,1,30-44,Hispanic,Some college,0.4216
+4675,OH,1,1,18-29,White,BA,1.8843
+4678,CA,1,0,30-44,White,BA,0.766
+4679,MA,1,0,45-64,White,HS or less,3.611
+4680,NJ,0,1,65+,White,Postgrad,0.4939
+4681,KY,1,0,30-44,White,Some college,0.5112
+4682,TX,1,0,65+,Hispanic,HS or less,2.1118
+4683,IL,1,1,18-29,Black,Postgrad,0.3747
+4685,OH,1,0,65+,White,HS or less,1.2094
+4686,IL,1,1,30-44,White,Postgrad,0.439
+4688,FL,0,1,45-64,White,Some college,0.861
+4689,NM,1,0,45-64,White,Some college,1.8726
+4690,NC,0,1,30-44,White,BA,0.9037
+4691,NY,0,1,30-44,White,Some college,0.5151
+4692,AZ,0,1,65+,White,Some college,0.3596
+4693,CT,0,1,30-44,White,Postgrad,0.8438
+4694,CA,1,0,45-64,Other,Some college,0.8342
+4695,FL,0,0,65+,White,BA,0.3084
+4696,GA,1,1,30-44,Hispanic,HS or less,2.57
+4697,TN,0,0,30-44,White,Some college,1.0158
+4698,AR,0,1,18-29,Hispanic,Some college,0.8149
+4699,NC,0,1,45-64,White,Some college,1.5243
+4700,MT,0,1,30-44,White,Some college,0.7365
+4701,KY,0,0,45-64,White,Some college,0.3852
+4703,NJ,1,1,65+,White,Postgrad,0.7259
+4705,OH,0,1,18-29,White,Some college,1.6214
+4706,WI,1,1,30-44,Other,BA,0.4276
+4707,LA,0,0,45-64,Other,Some college,0.4735
+4708,OH,1,1,30-44,White,Postgrad,0.8864
+4709,NY,1,0,65+,White,HS or less,1.328
+4710,NY,1,1,65+,Hispanic,Some college,1.7955
+4713,MN,1,0,65+,White,Postgrad,0.6524
+4714,FL,0,0,65+,White,BA,0.6254
+4715,CA,1,1,45-64,Other,Postgrad,1.2741
+4717,FL,1,0,45-64,White,HS or less,1.7673
+4722,MD,1,0,65+,White,Some college,0.3543
+4723,TX,1,0,65+,Hispanic,Some college,1.5712
+4724,CA,1,1,65+,White,Postgrad,0.8742
+4725,OR,1,1,18-29,White,Some college,1.3909
+4727,MO,1,1,18-29,White,Some college,0.3538
+4728,PA,0,0,45-64,White,BA,0.2723
+4729,WI,1,0,30-44,White,HS or less,0.8836
+4733,TX,0,0,45-64,White,BA,0.9774
+4735,TX,1,1,18-29,Hispanic,Some college,0.8574
+4737,FL,0,0,45-64,White,BA,0.998
+4738,NY,1,1,30-44,Hispanic,Some college,1.7339
+4739,PA,1,1,45-64,White,Some college,0.3537
+4740,MA,1,1,45-64,White,BA,0.2745
+4742,LA,1,1,30-44,Other,Some college,1.2351
+4744,OH,0,1,18-29,White,HS or less,1.646
+4745,NY,1,0,45-64,White,Some college,1.0667
+4746,NY,1,0,45-64,White,Postgrad,0.596
+4748,ID,1,1,45-64,White,Postgrad,0.8136
+4751,MT,0,1,18-29,White,Some college,0.3367
+4752,PA,0,0,45-64,White,BA,0.6115
+4753,NY,1,0,18-29,White,BA,1.0349
+4754,OH,1,0,30-44,White,Some college,2.0377
+4755,SC,1,0,18-29,Hispanic,HS or less,0.7698
+4756,NY,1,0,45-64,Black,Some college,0.8151
+4757,TX,0,0,30-44,White,HS or less,1.1808
+4758,LA,0,0,65+,White,HS or less,0.5979
+4759,AL,0,1,45-64,White,Some college,0.8491
+4760,OH,0,0,65+,White,HS or less,0.6637
+4761,OH,1,1,18-29,White,Some college,0.7852
+4762,CA,0,1,65+,White,BA,0.8126
+4763,CA,1,0,45-64,Black,Some college,0.8488
+4764,GA,1,0,18-29,Black,HS or less,5.6504
+4766,NC,0,1,30-44,Other,Postgrad,1.0793
+4768,OR,1,1,45-64,White,Postgrad,0.9948
+4769,CO,0,0,30-44,White,HS or less,2.4575
+4770,FL,0,1,45-64,White,Some college,0.861
+4772,MO,1,1,30-44,White,Postgrad,0.8626
+4773,FL,0,0,30-44,White,Postgrad,0.4865
+4774,TX,0,1,45-64,White,Postgrad,0.7251
+4775,FL,0,0,30-44,Hispanic,HS or less,1.4461
+4776,MD,1,0,45-64,Black,BA,0.4506
+4778,NC,0,0,45-64,White,Some college,0.9012
+4779,DE,1,1,18-29,White,Some college,1.52
+4780,MI,1,1,65+,White,BA,0.75
+4781,WI,0,1,30-44,White,Some college,0.7229
+4782,MI,0,1,65+,White,HS or less,0.7806
+4783,MO,1,1,18-29,Black,HS or less,0.5766
+4784,CA,1,0,18-29,White,BA,1.0178
+4786,GA,1,0,45-64,White,Some college,0.6419
+4787,GA,0,0,65+,White,Postgrad,0.6254
+4788,NY,1,0,18-29,Other,Some college,0.9306
+4791,WI,0,0,30-44,White,Some college,0.4689
+4792,SC,1,1,45-64,Black,Some college,1.095
+4793,PA,1,0,65+,White,Postgrad,0.7678
+4794,RI,1,0,18-29,Black,Postgrad,1.1335
+4795,VA,0,0,65+,White,HS or less,2.1
+4796,MI,1,0,30-44,White,BA,0.5427
+4797,IL,1,0,18-29,Other,Postgrad,1.2013
+4798,NC,0,0,18-29,White,BA,0.7749
+4799,SC,1,1,65+,White,BA,0.2843
+4800,SC,0,0,65+,White,BA,0.3637
+4801,NY,0,1,18-29,White,Some college,0.8621
+4802,NC,1,0,45-64,Black,Some college,1.5578
+4803,CO,1,0,65+,White,Some college,0.5783
+4805,PA,1,0,45-64,Black,Postgrad,0.6921
+4806,MN,1,1,45-64,White,BA,0.3396
+4807,CA,0,1,30-44,White,Some college,0.7992
+4808,PA,0,0,45-64,White,BA,1.0588
+4809,NY,1,1,45-64,White,Some college,1.0928
+4811,WA,1,1,18-29,White,HS or less,1.8051
+4813,IL,1,1,65+,White,Postgrad,0.3993
+4814,IN,1,1,45-64,White,Some college,1.8895
+4815,GA,0,0,65+,White,Postgrad,0.629
+4816,OH,0,0,18-29,White,Some college,0.7438
+4819,MI,1,1,30-44,White,Postgrad,0.8674
+4821,MS,1,1,65+,Black,Some college,0.504
+4822,MA,1,1,30-44,Hispanic,HS or less,2.4553
+4823,UT,0,0,45-64,White,HS or less,1.1311
+4824,WI,1,1,45-64,White,Some college,0.7643
+4825,TX,0,1,18-29,Hispanic,Some college,0.902
+4827,WI,1,1,30-44,White,BA,0.8674
+4828,FL,0,0,65+,Hispanic,HS or less,1.546
+4829,FL,1,1,30-44,Black,BA,0.5239
+4830,TX,1,0,30-44,White,Postgrad,0.7542
+4831,FL,1,0,65+,White,Some college,0.7213
+4832,MI,0,1,30-44,White,BA,0.8674
+4833,MT,0,0,30-44,White,HS or less,1.5163
+4834,CA,0,1,45-64,White,Some college,0.8742
+4838,IL,1,0,45-64,White,Some college,0.5644
+4841,WA,1,1,45-64,White,Postgrad,1.2991
+4842,FL,0,0,45-64,White,Some college,0.5654
+4843,ME,0,1,45-64,White,Some college,0.3545
+4844,UT,1,0,65+,White,Some college,0.6083
+4845,IL,0,0,65+,White,BA,0.3326
+4848,OH,1,1,30-44,White,Postgrad,0.7986
+4850,NC,0,1,18-29,White,HS or less,1.7299
+4851,CA,0,1,30-44,White,Some college,0.4428
+4853,TX,0,1,65+,White,Some college,0.8001
+4855,FL,1,0,45-64,Black,Some college,1.047
+4856,CT,0,1,30-44,White,Some college,0.6286
+4857,PA,0,0,45-64,White,Some college,1.1065
+4859,AZ,0,0,65+,White,Some college,0.3522
+4860,MT,0,1,45-64,White,Some college,0.8375
+4861,MN,1,1,45-64,White,Postgrad,0.3132
+4862,NC,1,0,45-64,White,BA,0.998
+4864,LA,0,0,30-44,White,HS or less,1.7273
+4865,KS,0,0,65+,White,Postgrad,0.661
+4866,WY,0,0,30-44,White,HS or less,1.0716
+4867,AL,0,0,65+,White,Some college,0.6799
+4869,IA,0,0,65+,White,Some college,0.6012
+4870,VA,0,0,30-44,White,Some college,0.998
+4871,CA,1,1,45-64,White,BA,1.0139
+4873,NM,0,1,45-64,White,BA,0.8559
+4874,NY,1,1,45-64,Black,HS or less,1.6524
+4876,NY,0,1,45-64,White,Postgrad,0.8003
+4877,TX,1,0,18-29,Hispanic,HS or less,1.1983
+4880,PA,1,1,45-64,White,Postgrad,0.8419
+4881,MS,0,1,65+,White,HS or less,0.8745
+4882,CA,1,0,45-64,Hispanic,Some college,3.315
+4883,TX,0,0,45-64,White,BA,0.9713
+4885,CA,1,1,18-29,Hispanic,Some college,1.7972
+4886,CO,1,1,30-44,White,BA,0.6828
+4887,FL,1,1,45-64,White,BA,0.4195
+4888,NC,1,1,30-44,Other,Some college,0.5117
+4889,WI,1,0,30-44,White,BA,0.7438
+4890,MS,0,0,30-44,White,HS or less,1.4684
+4891,NC,1,1,18-29,White,HS or less,0.7142
+4893,MI,1,1,30-44,White,Some college,0.4142
+4894,CA,1,1,65+,Hispanic,HS or less,0.7915
+4895,IL,1,0,45-64,White,Some college,0.5257
+4896,GA,1,1,30-44,White,Some college,0.9534
+4897,LA,0,0,65+,White,Some college,0.7153
+4899,NC,1,1,18-29,White,Postgrad,0.9735
+4901,FL,1,0,30-44,Other,BA,0.7844
+4902,NJ,0,0,18-29,White,Some college,0.3979
+4905,IL,1,1,18-29,White,Some college,0.9126
+4906,DE,1,1,45-64,White,Postgrad,0.7424
+4907,MO,0,1,45-64,White,Some college,0.3938
+4908,KY,0,1,18-29,White,HS or less,1.5954
+4909,NY,1,0,45-64,Black,Some college,0.6537
+4913,IL,1,0,45-64,Black,Some college,1.0218
+4914,NY,0,1,65+,White,HS or less,3.676
+4916,IA,0,1,45-64,White,Postgrad,0.8651
+4919,IL,1,0,30-44,White,Some college,0.5846
+4920,NJ,1,0,65+,White,Some college,0.81
+4921,TX,1,0,30-44,White,BA,0.5451
+4922,MA,1,0,30-44,White,Postgrad,0.6755
+4923,AZ,0,0,30-44,White,Some college,0.4599
+4924,TX,1,0,30-44,White,BA,0.7542
+4925,MD,1,1,45-64,White,Postgrad,0.47
+4926,TX,0,1,65+,White,Some college,0.8491
+4928,PA,0,0,30-44,White,Some college,1.1984
+4930,WI,0,0,30-44,White,Some college,0.4382
+4931,CA,0,0,45-64,White,HS or less,2.2246
+4932,MO,0,1,18-29,White,Some college,1.3882
+4933,VA,0,1,45-64,White,HS or less,1.4045
+4934,TN,0,1,18-29,White,HS or less,1.6309
+4935,KY,1,0,45-64,White,HS or less,0.9699
+4937,PA,0,1,65+,White,Some college,0.7259
+4938,CA,0,0,45-64,Other,Postgrad,0.7754
+4939,KY,0,0,45-64,White,Some college,0.9799
+4940,MI,0,1,45-64,White,Some college,1.463
+4941,IA,0,0,65+,White,Postgrad,0.2814
+4942,IL,1,1,30-44,Black,Postgrad,0.3747
+4946,MD,0,0,45-64,White,Some college,0.9012
+4948,CA,0,0,45-64,White,HS or less,1.2454
+4949,FL,1,1,45-64,White,Some college,1.5243
+4950,WV,1,1,18-29,White,Some college,0.9736
+4951,ID,0,1,30-44,White,BA,0.7711
+4953,SC,0,0,18-29,White,HS or less,1.3402
+4954,IA,1,0,45-64,White,BA,0.661
+4956,TX,1,1,45-64,Black,Some college,0.6405
+4957,FL,0,0,45-64,White,BA,0.9012
+4958,TN,0,1,30-44,White,Some college,1.068
+4959,IN,0,0,65+,White,HS or less,0.6637
+4960,AZ,0,0,30-44,Hispanic,Some college,0.967
+4961,AK,1,1,18-29,White,Some college,0.3611
+4962,WI,0,1,30-44,White,Some college,0.4276
+4963,GA,1,0,30-44,Black,HS or less,1.6745
+4965,NC,0,0,65+,White,HS or less,3.1006
+4967,IL,0,0,65+,White,BA,0.5363
+4968,NJ,0,0,65+,Other,BA,0.6035
+4972,IN,1,1,45-64,White,Postgrad,0.4459
+4973,CA,1,0,30-44,White,HS or less,1.2901
+4974,TX,0,0,18-29,White,Some college,1.5999
+4975,NY,1,0,30-44,Hispanic,HS or less,5.7976
+4976,AL,1,1,30-44,Black,BA,1.1305
+4977,SC,0,1,45-64,White,Some college,1.1868
+4980,CA,0,1,45-64,White,HS or less,1.2502
+4982,PA,0,1,30-44,White,BA,0.7979
+4984,NC,1,1,45-64,White,HS or less,1.7347
+4985,WI,1,1,45-64,Black,BA,0.955
+4986,MA,0,1,65+,White,Some college,0.3874
+4988,OR,0,0,18-29,White,HS or less,1.8872
+4989,FL,0,1,30-44,White,BA,0.6584
+4990,CO,0,1,45-64,White,BA,0.718
+4991,MN,1,0,65+,White,HS or less,1.3929
+4992,OK,0,0,65+,White,Some college,0.6799
+4993,IL,1,1,30-44,White,Postgrad,0.8083
+4994,FL,0,1,65+,White,Some college,0.7424
+4995,IN,0,1,30-44,White,BA,0.7986
+4997,AL,0,1,45-64,White,Postgrad,0.4389
+4998,NV,1,1,30-44,White,Some college,0.8112
+4999,FL,1,1,45-64,Hispanic,BA,0.7617
+5000,OK,1,1,65+,White,Postgrad,1.3575
+5001,TX,0,0,45-64,White,BA,0.777
+5002,TX,0,1,45-64,White,Some college,0.9848
+5003,TN,0,0,45-64,White,Some college,0.7587
+5004,CA,1,1,30-44,White,BA,0.9429
+5005,OH,0,0,65+,White,BA,0.6438
+5006,MI,0,0,45-64,White,Some college,0.9105
+5009,PA,0,0,65+,White,HS or less,0.8745
+5010,WI,1,1,45-64,White,BA,0.8426
+5012,TX,1,1,65+,White,HS or less,0.8673
+5014,CA,1,1,45-64,Hispanic,HS or less,1.7347
+5016,CO,1,1,30-44,White,Postgrad,0.8112
+5019,IL,1,0,18-29,White,HS or less,1.7334
+5020,AL,0,1,65+,White,HS or less,1.5449
+5021,PA,0,0,65+,White,Some college,0.3743
+5023,TN,0,1,45-64,White,Some college,1.024
+5026,IA,1,1,30-44,White,Postgrad,0.91
+5027,WA,1,0,65+,White,BA,0.8397
+5028,MI,1,1,30-44,White,Some college,0.3599
+5029,LA,0,1,45-64,White,BA,1.024
+5030,TX,0,1,45-64,White,Postgrad,0.9279
+5032,IN,0,1,45-64,White,Some college,0.8699
+5033,WI,1,0,45-64,White,BA,0.8461
+5034,CA,1,1,45-64,White,BA,0.7522
+5035,NY,1,1,65+,White,Postgrad,0.4441
+5036,FL,0,1,65+,White,BA,0.4006
+5039,CA,1,0,45-64,Other,Postgrad,0.3218
+5040,VT,1,1,65+,White,Some college,0.7557
+5041,MI,1,1,45-64,Black,Some college,0.955
+5043,NC,0,0,65+,White,BA,0.6254
+5046,MI,1,1,45-64,White,Postgrad,0.2921
+5048,PA,1,1,30-44,Black,Postgrad,0.6585
+5049,IA,0,0,30-44,White,HS or less,1.7332
+5050,FL,1,1,30-44,Hispanic,BA,1.5172
+5051,GA,0,0,30-44,White,Some college,0.7749
+5053,NJ,1,1,45-64,White,Postgrad,1.0115
+5056,CA,0,0,45-64,White,BA,0.6013
+5057,CA,0,0,65+,White,Some college,0.7976
+5058,TX,0,0,45-64,White,Some college,0.5723
+5059,AL,0,0,30-44,Other,HS or less,1.6441
+5061,MS,1,1,45-64,Black,HS or less,1.2051
+5062,NM,1,0,30-44,Hispanic,Some college,1.1838
+5064,MD,0,1,18-29,Hispanic,HS or less,1.764
+5065,IL,0,0,45-64,White,Some college,2.0849
+5067,OH,1,1,45-64,White,Some college,0.4459
+5068,CO,0,1,65+,White,Some college,0.3345
+5069,MT,1,0,65+,White,BA,0.5783
+5071,PA,0,1,30-44,White,BA,0.3888
+5072,CA,1,1,30-44,White,Postgrad,0.4503
+5075,FL,0,0,45-64,White,HS or less,2.1979
+5077,CA,1,1,18-29,Hispanic,Some college,0.6142
+5080,AL,0,0,30-44,White,Some college,0.807
+5081,CA,1,0,45-64,White,BA,0.713
+5082,GA,1,1,30-44,White,BA,0.8531
+5084,PA,0,1,45-64,White,HS or less,2.4206
+5085,WA,1,0,18-29,Other,Some college,1.1828
+5086,VA,1,1,30-44,White,BA,0.8377
+5087,VA,0,0,65+,White,HS or less,1.3109
+5089,NC,1,1,30-44,Black,Some college,1.1923
+5090,MO,1,0,45-64,White,BA,1.4601
