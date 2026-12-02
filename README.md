@@ -9,6 +9,7 @@ statistical-models-social-sciences/
 ├── data/
 │   ├── raw/                         original data files (never modified)
 │   │   ├── anes2016_mrp.csv, us_pres_2012_2016_state.csv, poststrat_acs2016.csv
+│   │   ├── anes2024_state.csv, us_pres_2020_2024_state.csv
 │   │   ├── divorce_NLSY.csv
 │   │   ├── Mortality_mun_Veneto_2018.csv
 │   │   ├── IDEA_TOT.csv
@@ -21,14 +22,14 @@ statistical-models-social-sciences/
 │   │   ├── olympics_first_gold_clean.rds
 │   │   ├── olympics_spells_clean.rds
 │   │   ├── zenica_penalties_clean.rds
-│   │   ├── election2016_clean.rds
+│   │   ├── election2016_clean.rds, election2024_clean.rds
 │   │   └── veneto_mortality_clean.rds, veneto_municipalities_clean.rds
 │   ├── codebooks/                   variable descriptions
 │   │   ├── NLSY_divorce_codebook.md / .csv
 │   │   ├── IDEA_TOT_codebook.md / .csv
 │   │   ├── WinterOlympics_codebook.md / .csv
 │   │   ├── zenica_penalties_codebook.md
-│   │   ├── us_election_2016_codebook.md
+│   │   ├── us_election_2016_codebook.md, us_election_2024_codebook.md
 │   │   └── veneto_mortality_codebook.md
 │   ├── external/                    downloaded by the user, not in git (IPUMS, ANES, ISTAT)
 │   │   └── README.md                what to download and from where
@@ -76,7 +77,9 @@ statistical-models-social-sciences/
 │   ├── 15-us-election-mrp/          US election 2016: multilevel logistic models, MRP, DHARMa (+ README)
 │   ├── 16-veneto-data/              Veneto mortality: data (+ README)
 │   ├── 17-veneto-glmm/              Veneto mortality: Poisson / negative binomial GLMM, DHARMa (+ README)
-│   └── 18-veneto-bym/               Veneto mortality: spatial BYM2 model with INLA (+ README)
+│   ├── 18-veneto-bym/               Veneto mortality: spatial BYM2 model with INLA (+ README)
+│   ├── 19-us-election-2024-data/    US election 2024: data, ANES/results preparation (+ README)
+│   └── 20-us-election-2024-shrinkage/ US election 2024: James-Stein, multilevel models (+ README)
 │
 ├── output/
 │   ├── figures/                     created by analysis/*/02-grafici.R
@@ -97,6 +100,7 @@ statistical-models-social-sciences/
 | Winter Olympics 1968-2014 | `WinterOlympics.csv` | [codebook](data/codebooks/WinterOlympics_codebook.md) | `olympics_first_gold_clean.rds`, `olympics_spells_clean.rds` | "120 years of Olympic history" (sports-reference.com), [Kaggle](https://www.kaggle.com/heesoo37/120-years-of-olympic-history-athletes-and-results) |
 | Zenica penalty takers (2026) | `zenica_penalties.csv` | [codebook](data/codebooks/zenica_penalties_codebook.md) | `zenica_penalties_clean.rds` | Career records collected from Transfermarkt, FBref, FootyStats, Goal.com, Datasport, 7M Sports |
 | US presidential election 2016 | `anes2016_mrp.csv`, `us_pres_2012_2016_state.csv`, `poststrat_acs2016.csv` | [codebook](data/codebooks/us_election_2016_codebook.md) | `election2016_clean.rds` | ANES 2016 (electionstudies.org); MIT Election Data and Science Lab; IPUMS USA, ACS 2016 (**microdata to be downloaded from [usa.ipums.org](https://usa.ipums.org)**) |
+| US presidential election 2024 | `anes2024_state.csv`, `us_pres_2020_2024_state.csv` | [codebook](data/codebooks/us_election_2024_codebook.md) | `election2024_clean.rds` | ANES 2024 preliminary release (electionstudies.org, **full file to be downloaded**); county results compiled by T. McGovern (GitHub) |
 | Veneto municipalities, mortality 2018 | `Mortality_mun_Veneto_2018.csv` | [codebook](data/codebooks/veneto_mortality_codebook.md) | `veneto_mortality_clean.rds`, `veneto_municipalities_clean.rds` | ISTAT; boundaries to be downloaded from [istat.it](https://www.istat.it/it/archivio/222527) |
 | IDEA Giovani (2004) | `IDEA_TOT.csv` | [codebook](data/codebooks/IDEA_TOT_codebook.md) | `idea_jobs_clean.rds`, `idea_leaving_home_clean.rds` | Mazzuco, Mencarini and Rettaroli (2006), *Demographic Research* 15(5), [link](https://www.demographic-research.org/articles/volume/15/5) |
 
@@ -113,7 +117,8 @@ into `data/external/` (see [`data/external/README.md`](data/external/README.md))
   rebuild the table, download an extract from <https://usa.ipums.org> (free
   registration) following the instructions in
   `analysis/14-us-election-data/00-prepare-from-ipums-anes.R`.
-- **ANES 2016** Stata file, to rebuild `data/raw/anes2016_mrp.csv`
+- **ANES 2016** Stata file and **ANES 2024** CSV file, to rebuild
+  `data/raw/anes2016_mrp.csv` and `data/raw/anes2024_state.csv`
   (<https://electionstudies.org>).
 - **ISTAT municipal boundaries** at 1 January 2018, needed only for the
   spatial model of `analysis/18-veneto-bym`
@@ -156,6 +161,9 @@ for (d in c("11-zenica-james-stein", "12-zenica-mixed-model", "13-zenica-bayes")
 }
 source("analysis/14-us-election-data/01-import.R")
 source("analysis/16-veneto-data/01-import.R")
+source("analysis/19-us-election-2024-data/01-import.R")
+source("analysis/20-us-election-2024-shrinkage/01-modelli.R")
+source("analysis/20-us-election-2024-shrinkage/02-grafici.R")
 for (d in c("15-us-election-mrp", "17-veneto-glmm"))
   for (f in c("01-modelli.R", "02-grafici.R", "03-diagnostica.R"))
     source(file.path("analysis", d, f))
@@ -174,7 +182,7 @@ Lab 1 and Lab 2 read the raw files; Lab 3 reads
 1. Put the original file in `data/raw/` (do not edit it afterwards) and its
    codebook in `data/codebooks/`; add a section to `data/README.md`.
 2. Add a section with its cleaning functions to `R/clean_data.R`.
-3. Create the next numbered chapter, e.g. `analysis/19-<data>-data/01-import.R` (chapters are numbered in the order of the book),
+3. Create the next numbered chapter, e.g. `analysis/21-<data>-data/01-import.R` (chapters are numbered in the order of the book),
    saving the clean data as `data/processed/<data>_*_clean.rds`.
 4. Use a `<data>_` prefix for files in `output/figures` and `output/tables`.
    When the text of an application is in the book, a short `README.md` in the
