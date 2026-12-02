@@ -27,6 +27,3 @@ the GLMM random effects. In INLA's `bym2` model the first n rows of
 `summary.random$idx` are the total area effect b_i and the next n its spatial
 part u_i (the two must not be added).
 
-Note: this analysis could not be run when the repository was prepared
-(INLA and the ISTAT boundaries were not available); the data preparation
-steps have been checked on a mock map.
