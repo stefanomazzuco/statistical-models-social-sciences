@@ -1,0 +1,7 @@
+"model","test","statistic","p"
+"Poisson","dispersion ratio",1.13,0.184
+"negative binomial","dispersion ratio",0.903,0.608
+"Poisson","zero-inflation ratio",0.965,0
+"negative binomial","zero-inflation ratio",0.962,0
+"Poisson","Levene across CV classes",0.582,0.559
+"negative binomial","Levene across CV classes",0.198,0.821

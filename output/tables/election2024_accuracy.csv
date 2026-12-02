@@ -1,0 +1,5 @@
+"model","states","rmse.points","mean.error.small.red","mean.error.all","states.called"
+"MLE (state sample share)",50,13.2,15.5,8,34
+"James-Stein",51,12.2,17.6,8.3,33
+"Multilevel, no predictors (M0)",51,12.1,18.2,7.8,33
+"Multilevel + Biden 2020 (M1)",51,6.3,4.8,6.1,42

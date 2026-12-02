@@ -1,0 +1,5 @@
+"model","rmse.points","mean.error.small.red","mean.error.all","states.called"
+"Raw state share",10.5,0.3,2.7,41
+"Multilevel, no predictors (M0)",8.9,13.8,4,40
+"MRP, demographics (M1)",7.3,8.4,3.5,37
+"MRP, demographics + Obama 2012 (M2)",5.6,-2.5,2.9,40
