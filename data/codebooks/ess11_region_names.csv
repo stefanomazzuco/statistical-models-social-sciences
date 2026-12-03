@@ -1,0 +1,329 @@
+cntry,region,region_name
+AT,AT11,Burgenland
+AT,AT12,Niederösterreich
+AT,AT13,Wien
+AT,AT21,Kärnten
+AT,AT22,Steiermark
+AT,AT31,Oberösterreich
+AT,AT32,Salzburg
+AT,AT33,Tirol
+AT,AT34,Vorarlberg
+BE,BE10,Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest
+BE,BE21,Prov. Antwerpen
+BE,BE22,Prov. Limburg (BE)
+BE,BE23,Prov. Oost-Vlaanderen
+BE,BE24,Prov. Vlaams-Brabant
+BE,BE25,Prov. West-Vlaanderen
+BE,BE31,Prov. Brabant Wallon
+BE,BE32,Prov. Hainaut
+BE,BE33,Prov. Liège
+BE,BE34,Prov. Luxembourg (BE)
+BE,BE35,Prov. Namur
+BG,BG311,Видин
+BG,BG312,Монтана
+BG,BG313,Враца
+BG,BG314,Плевен
+BG,BG315,Ловеч
+BG,BG321,Велико Търново
+BG,BG322,Габрово
+BG,BG323,Русе
+BG,BG324,Разград
+BG,BG325,Силистра
+BG,BG331,Варна
+BG,BG332,Добрич
+BG,BG333,Шумен
+BG,BG334,Търговище
+BG,BG341,Бургас
+BG,BG342,Сливен
+BG,BG343,Ямбол
+BG,BG344,Стара Загора
+BG,BG411,София (столица)
+BG,BG412,София
+BG,BG413,Благоевград
+BG,BG414,Перник
+BG,BG415,Кюстендил
+BG,BG421,Пловдив
+BG,BG422,Хасково
+BG,BG423,Пазарджик
+BG,BG424,Смолян
+BG,BG425,Кърджали
+CH,CH01,Région lémanique
+CH,CH02,Espace Mittelland
+CH,CH03,Nordwestschweiz
+CH,CH04,Zürich
+CH,CH05,Ostschweiz
+CH,CH06,Zentralschweiz
+CH,CH07,Ticino
+CY,CY0,Κύπρος
+DE,DE1,Baden-Württemberg
+DE,DE2,Bayern
+DE,DE3,Berlin
+DE,DE4,Brandenburg
+DE,DE6,Hamburg
+DE,DE7,Hessen
+DE,DE8,Mecklenburg-Vorpommern
+DE,DE9,Niedersachsen
+DE,DEA,Nordrhein-Westfalen
+DE,DEB,Rheinland-Pfalz
+DE,DEC,Saarland
+DE,DED,Sachsen
+DE,DEE,Sachsen-Anhalt
+DE,DEF,Schleswig-Holstein
+DE,DEG,Thüringen
+EE,EE001,Põhja-Eesti
+EE,EE004,Lääne-Eesti
+EE,EE008,Lõuna-Eesti
+EE,EE009,Kesk-Eesti
+EE,EE00A,Kirde-Eesti
+ES,ES11,Galicia
+ES,ES12,Principado de Asturias
+ES,ES13,Cantabria
+ES,ES21,País Vasco
+ES,ES22,Comunidad Foral de Navarra
+ES,ES23,La Rioja
+ES,ES24,Aragón
+ES,ES30,Comunidad de Madrid
+ES,ES41,Castilla y León
+ES,ES42,Castilla-La Mancha
+ES,ES43,Extremadura
+ES,ES51,Cataluña
+ES,ES52,Comunitat Valenciana
+ES,ES53,Illes Balears
+ES,ES61,Andalucía
+ES,ES62,Región de Murcia
+ES,ES64,Ciudad de Melilla
+ES,ES70,Canarias
+FI,FI193,Keski-Suomi
+FI,FI194,Etelä-Pohjanmaa
+FI,FI195,Pohjanmaa
+FI,FI196,Satakunta
+FI,FI197,Pirkanmaa
+FI,FI1B1,Helsinki-Uusimaa
+FI,FI1C1,Varsinais-Suomi
+FI,FI1C2,Kanta-Häme
+FI,FI1C3,Päijät-Häme
+FI,FI1C4,Kymenlaakso
+FI,FI1C5,Etelä-Karjala
+FI,FI1D1,Etelä-Savo
+FI,FI1D2,Pohjois-Savo
+FI,FI1D3,Pohjois-Karjala
+FI,FI1D4,Kainuu
+FI,FI1D5,Keski-Pohjanmaa
+FI,FI1D6,Pohjois-Pohjanmaa
+FI,FI1D7,Lappi
+FI,FI200,Åland
+FR,FR10,Ile-de-France
+FR,FRB0,Centre — Val de Loire
+FR,FRC1,Bourgogne
+FR,FRC2,Franche-Comté
+FR,FRD1,Basse-Normandie
+FR,FRD2,Haute-Normandie
+FR,FRE1,Nord-Pas de Calais
+FR,FRE2,Picardie
+FR,FRF1,Alsace
+FR,FRF2,Champagne-Ardenne
+FR,FRF3,Lorraine
+FR,FRG0,Pays de la Loire
+FR,FRH0,Bretagne
+FR,FRI1,Aquitaine
+FR,FRI2,Limousin
+FR,FRI3,Poitou-Charentes
+FR,FRJ1,Languedoc-Roussillon
+FR,FRJ2,Midi-Pyrénées
+FR,FRK1,Auvergne
+FR,FRK2,Rhône-Alpes
+FR,FRL0,Provence-Alpes-Côte d’Azur
+GB,UKC,North East (England)
+GB,UKD,North West (England)
+GB,UKE,Yorkshire and the Humber
+GB,UKF,East Midlands (England)
+GB,UKG,West Midlands (England)
+GB,UKH,East of England
+GB,UKI,London
+GB,UKJ,South East (England)
+GB,UKK,South West (England)
+GB,UKL,Wales
+GB,UKM,Scotland
+GB,UKN,Northern Ireland
+GR,EL30,Aττική
+GR,EL41,Βόρειο Αιγαίο
+GR,EL42,Νότιο Αιγαίο
+GR,EL43,Κρήτη
+GR,EL51,"Aνατολική Μακεδονία, Θράκη"
+GR,EL52,Κεντρική Μακεδονία
+GR,EL53,Δυτική Μακεδονία
+GR,EL54,Ήπειρος
+GR,EL61,Θεσσαλία
+GR,EL62,Ιόνια Νησιά
+GR,EL63,Δυτική Ελλάδα
+GR,EL64,Στερεά Ελλάδα
+GR,EL65,Πελοπόννησος
+HR,HR021,Bjelovarsko-bilogorska županija
+HR,HR022,Virovitičko-podravska županija
+HR,HR023,Požeško-slavonska županija
+HR,HR024,Brodsko-posavska županija
+HR,HR025,Osječko-baranjska županija
+HR,HR026,Vukovarsko-srijemska županija
+HR,HR027,Karlovačka županija
+HR,HR028,Sisačko-moslavačka županija
+HR,HR031,Primorsko-goranska županija
+HR,HR032,Ličko-senjska županija
+HR,HR033,Zadarska županija
+HR,HR034,Šibensko-kninska županija
+HR,HR035,Splitsko-dalmatinska županija
+HR,HR036,Istarska županija
+HR,HR037,Dubrovačko-neretvanska županija
+HR,HR050,Grad Zagreb
+HR,HR061,Međimurska županija
+HR,HR062,Varaždinska županija
+HR,HR063,Koprivničko-križevačka županija
+HR,HR064,Krapinsko-zagorska županija
+HR,HR065,Zagrebačka županija
+HU,HU110,Budapest
+HU,HU120,Pest
+HU,HU211,Fejér
+HU,HU212,Komárom-Esztergom
+HU,HU213,Veszprém
+HU,HU221,Győr-Moson-Sopron
+HU,HU222,Vas
+HU,HU223,Zala
+HU,HU231,Baranya
+HU,HU232,Somogy
+HU,HU233,Tolna
+HU,HU311,Borsod-Abaúj-Zemplén
+HU,HU312,Heves
+HU,HU313,Nógrád
+HU,HU321,Hajdú-Bihar
+HU,HU322,Jász-Nagykun-Szolnok
+HU,HU323,Szabolcs-Szatmár-Bereg
+HU,HU331,Bács-Kiskun
+HU,HU332,Békés
+HU,HU333,Csongrád
+IE,IE041,Border
+IE,IE042,West
+IE,IE051,Mid-West
+IE,IE052,South-East
+IE,IE053,South-West
+IE,IE061,Dublin
+IE,IE062,Mid-East
+IE,IE063,Midland
+IL,IL,Israel
+IS,IS001,Höfuðborgarsvæði
+IS,IS002,Landsbyggð
+IT,ITC,Nord-Ovest
+IT,ITF,Sud
+IT,ITG,Isole
+IT,ITH,Nord-Est
+IT,ITI,Centro (IT)
+LT,LT011,Vilniaus apskritis
+LT,LT021,Alytaus apskritis
+LT,LT022,Kauno apskritis
+LT,LT023,Klaipėdos apskritis
+LT,LT024,Marijampolės apskritis
+LT,LT025,Panevėžio apskritis
+LT,LT026,Šiaulių apskritis
+LT,LT027,Tauragės apskritis
+LT,LT028,Telšių apskritis
+LT,LT029,Utenos apskritis
+LV,LV003,Kurzeme
+LV,LV005,Latgale
+LV,LV006,Rīga
+LV,LV007,Pierīga
+LV,LV008,Vidzeme
+LV,LV009,Zemgale
+ME,ME0,Црна Гора
+NL,NL11,Groningen
+NL,NL12,Friesland (NL)
+NL,NL13,Drenthe
+NL,NL21,Overijssel
+NL,NL22,Gelderland
+NL,NL23,Flevoland
+NL,NL31,Utrecht
+NL,NL32,Noord-Holland
+NL,NL33,Zuid-Holland
+NL,NL34,Zeeland
+NL,NL41,Noord-Brabant
+NL,NL42,Limburg (NL)
+NO,NO02,Innlandet
+NO,NO06,Trøndelag
+NO,NO07,Nord-Norge
+NO,NO08,Oslo og Viken
+NO,NO09,Agder og Sør-Østlandet
+NO,NO0A,Vestlandet
+PL,PL21,Małopolskie
+PL,PL22,Śląskie
+PL,PL41,Wielkopolskie
+PL,PL42,Zachodniopomorskie
+PL,PL43,Lubuskie
+PL,PL51,Dolnośląskie
+PL,PL52,Opolskie
+PL,PL61,Kujawsko-pomorskie
+PL,PL62,Warmińsko-mazurskie
+PL,PL63,Pomorskie
+PL,PL71,Łódzkie
+PL,PL72,Świętokrzyskie
+PL,PL81,Lubelskie
+PL,PL82,Podkarpackie
+PL,PL84,Podlaskie
+PL,PL91,Warszawski stołeczny
+PL,PL92,Mazowiecki regionalny
+PT,PT11,Norte
+PT,PT15,Algarve
+PT,PT16,Centro (PT)
+PT,PT17,Área Metropolitana de Lisboa
+PT,PT18,Alentejo
+RS,RS11,Београдски регион
+RS,RS12,Регион Војводине
+RS,RS21,Регион Шумадије и Западне Србије
+RS,RS22,Регион Јужне и Источне Србије
+SE,SE11,Stockholm
+SE,SE12,Östra Mellansverige
+SE,SE21,Småland med öarna
+SE,SE22,Sydsverige
+SE,SE23,Västsverige
+SE,SE31,Norra Mellansverige
+SE,SE32,Mellersta Norrland
+SE,SE33,Övre Norrland
+SI,SI031,Pomurska
+SI,SI032,Podravska
+SI,SI033,Koroška
+SI,SI034,Savinjska
+SI,SI035,Zasavska
+SI,SI036,Posavska
+SI,SI037,Jugovzhodna Slovenija
+SI,SI038,Primorsko-notranjska
+SI,SI041,Osrednjeslovenska
+SI,SI042,Gorenjska
+SI,SI043,Goriška
+SI,SI044,Obalno-kraška
+SK,SK010,Bratislavský kraj
+SK,SK021,Trnavský kraj
+SK,SK022,Trenčiansky kraj
+SK,SK023,Nitriansky kraj
+SK,SK031,Žilinský kraj
+SK,SK032,Banskobystrický kraj
+SK,SK041,Prešovský kraj
+SK,SK042,Košický kraj
+UA,UA11,Полтавська Область
+UA,UA12,Сумська Область
+UA,UA13,Харківська Область
+UA,UA14,Чернігівська Область
+UA,UA31,Дніпропетровська Область
+UA,UA32,Запорізька Область
+UA,UA33,Кіровоградська Область
+UA,UA41,Миколаївська Область
+UA,UA42,Одеська Область
+UA,UA43,Херсонська Область
+UA,UA51,Вінницька Область
+UA,UA52,Тернопільська Область
+UA,UA53,Хмельницька Область
+UA,UA61,Київська Область
+UA,UA62,Черкаська Область
+UA,UA63,М. Київ
+UA,UA71,Закарпатська Область
+UA,UA72,Івано-Франківська Область
+UA,UA73,Львівська Область
+UA,UA74,Чернівецька Область
+UA,UA81,Волинська Область
+UA,UA82,Житомирська Область
+UA,UA83,Рівненська Область

@@ -368,3 +368,134 @@ build_election2024 <- function(dir = "data/raw") {
   list(anes = anes, res = res,
        nat_true = sum(res$dem24) / sum(res$dem24 + res$rep24))
 }
+
+## ---------------------------------------------------------------------------
+## ESS Round 11: attitudes towards immigrants in European regions
+## ---------------------------------------------------------------------------
+
+## Share of foreign citizens in the labour force 15-74 by NUTS region
+## (Eurostat LFS 2023, table lfst_r_lfsd2pwn). Returns a data frame with one
+## row per geo code: TOTAL, NAT (nationals), FOR (foreigners), for_share.
+## When the count of foreigners is suppressed (low reliability) the share is
+## computed as (TOTAL - NAT) / TOTAL.
+## The ESS uses NUTS 2016/2021 codes, Eurostat NUTS 2024: rows with the old
+## codes are added for Portugal (PT16-PT18) and the Netherlands (NL31, NL33).
+read_eurostat_foreigners <- function(file = "data/raw/eurostat_foreigners.csv") {
+  eu  <- read.csv(file)
+  geo <- unique(eu$geo)
+  cnt <- function(cit) {
+    x <- eu[eu$citizen == cit, ]
+    setNames(x$OBS_VALUE, x$geo)[geo]
+  }
+  w <- data.frame(geo = geo, TOTAL = cnt("TOTAL"), NAT = cnt("NAT"),
+                  FOR = cnt("FOR"), row.names = NULL)
+  old <- function(new.codes, old.code)
+    data.frame(geo = old.code,
+               t(colSums(w[w$geo %in% new.codes, c("TOTAL", "NAT", "FOR")])))
+  w <- rbind(w,
+             old("PT19", "PT16"),                  # Centro
+             old(c("PT1A", "PT1B"), "PT17"),       # Lisboa
+             old("PT1C", "PT18"),                  # Alentejo
+             old("NL35", "NL31"),                  # Utrecht
+             old("NL36", "NL33"))                  # Zuid-Holland
+  w$for_share <- ifelse(!is.na(w$FOR), w$FOR, w$TOTAL - w$NAT) / w$TOTAL
+  w
+}
+
+## Share for each ESS region: same code, else NUTS-2 parent, else NUTS-1
+## parent. `level` says which one was used (NA: no Eurostat data).
+ess_region_share <- function(regions, eu) {
+  share <- setNames(eu$for_share, eu$geo)
+  s0 <- share[regions]; s2 <- share[substr(regions, 1, 4)]
+  s1 <- share[substr(regions, 1, 3)]
+  data.frame(region = regions,
+             for_share = unname(ifelse(!is.na(s0), s0, ifelse(!is.na(s2), s2, s1))),
+             level = ifelse(!is.na(s0), "same", ifelse(!is.na(s2), "NUTS-2 parent",
+                     ifelse(!is.na(s1), "NUTS-1 parent", NA))))
+}
+
+## Analysis file: native-born respondents aged 18+, attitude score (mean of
+## imbgeco, imueclt, imwbcnt, at least two valid items), years of education
+## top-coded at 25 and centred at 13, controls, region and its share of
+## foreign citizens. Regions without Eurostat data (GB, IL, ME, UA) are
+## dropped. Returns a list: d (respondents), regions (region table).
+build_ess_attitudes <- function(ess_file = "data/external/ESS11e04_2-subset.csv",
+                                eurostat_file = "data/raw/eurostat_foreigners.csv",
+                                names_file = "data/codebooks/ess11_region_names.csv") {
+  if (!file.exists(ess_file))
+    stop("ESS file not found: download it as explained in data/external/README.md")
+  ess <- read.csv(ess_file)
+  eu  <- read_eurostat_foreigners(eurostat_file)
+  regs <- unique(ess[, c("cntry", "region")])
+  regs <- cbind(regs["cntry"], ess_region_share(regs$region, eu))
+  if (file.exists(names_file)) {
+    nm <- read.csv(names_file, encoding = "UTF-8")
+    regs$region_name <- nm$region_name[match(regs$region, nm$region)]
+  }
+  items <- c("imbgeco", "imueclt", "imwbcnt")
+  d <- ess[ess$brncntr == 1 & ess$agea >= 18 & ess$agea < 999, ]
+  for (v in items) d[[v]][d[[v]] > 10] <- NA          # 77, 88, 99: missing
+  n_ok  <- rowSums(!is.na(d[, items]))
+  d$att <- ifelse(n_ok >= 2, rowMeans(d[, items], na.rm = TRUE), NA)
+  d$eduyrs <- ifelse(d$eduyrs > 50, NA, pmin(d$eduyrs, 25))
+  d$edu_c  <- d$eduyrs - 13
+  d$female <- as.integer(d$gndr == 2)
+  d$age10  <- (d$agea - 50) / 10
+  d$urban  <- cut(d$domicil, breaks = c(0, 2, 3, 5),   # 7, 8, 9: missing
+                  labels = c("city", "town", "rural"))
+  d$reg    <- paste(d$cntry, d$region, sep = "_")
+  d <- d[!is.na(d$att) & !is.na(d$eduyrs) & d$gndr %in% 1:2 & !is.na(d$urban), ]
+  d <- merge(d, regs[, c("cntry", "region", "for_share")], by = c("cntry", "region"))
+  d <- d[!is.na(d$for_share), ]
+  d$for10 <- 10 * d$for_share                          # 10-point units
+  d <- d[order(d$cntry, d$region, d$idno), ]
+  rownames(d) <- NULL
+  regs$reg <- paste(regs$cntry, regs$region, sep = "_")
+  regs$n   <- as.vector(table(d$reg)[regs$reg]); regs$n[is.na(regs$n)] <- 0
+  list(d = d, regions = regs[order(regs$cntry, regs$region), ])
+}
+
+## ---------------------------------------------------------------------------
+## Contraceptive use dynamics, Indonesia DHS 1997 (Steele et al. 2004)
+## ---------------------------------------------------------------------------
+
+## Person-period file (six-month intervals). Returns a list: cc (all records),
+## use (state 1, with counts none / disc / switch out of `atrisk` months),
+## non (state 2, with the indicator `start`).
+build_contracept <- function(file = "data/external/contracept.csv") {
+  if (!file.exists(file))
+    stop("contracept.csv not found: see data/external/README.md")
+  cc <- read.csv(file)
+  use <- subset(cc, state == 1)
+  use$disc   <- as.integer(use$y == 2)
+  use$switch <- as.integer(use$y == 3)
+  use$none   <- use$atrisk - use$disc - use$switch   # months without event
+  non <- subset(cc, state == 2)
+  non$start <- as.integer(non$y == 2)
+  list(cc = cc, use = use, non = non)
+}
+
+## ---------------------------------------------------------------------------
+## VAERS: adverse events after COVID-19 vaccination (2021)
+## ---------------------------------------------------------------------------
+
+## Reads the course subset, drops the empty rows (time missing), recodes the
+## manufacturer and the dates. Event: life-threatening adverse event (time =
+## days from vaccination to onset); otherwise censored at the report (time =
+## days from vaccination to the date of the report form).
+build_vaers <- function(file = "data/external/VAERS_SUBSET.csv") {
+  if (!file.exists(file))
+    stop("VAERS_SUBSET.csv not found: see data/external/README.md")
+  v <- read.csv(file)
+  v <- v[!is.na(v$time), ]
+  v$manu <- factor(v$VAX_MANU,
+                   levels = c("JANSSEN", "MODERNA", "PFIZER\\BIONTECH", "UNKNOWN MANUFACTURER"),
+                   labels = c("Janssen", "Moderna", "Pfizer-BioNTech", "Unknown"))
+  for (x in c("VAX_DATE", "ONSET_DATE", "RECVDATE", "TODAYS_DATE"))
+    v[[x]] <- as.Date(v[[x]], "%m/%d/%Y")
+  v$sex   <- factor(v$SEX, levels = c("F", "M", "U"))
+  v$age_c <- cut(v$AGE_YRS, c(0, 40, 65, Inf), right = FALSE,
+                 labels = c("<40", "40-64", "65+"))
+  rownames(v) <- NULL
+  v
+}

@@ -8,7 +8,7 @@
 \usepackage{graphicx}
 \usepackage[hmargin=2.8cm,vmargin=2.5cm]{geometry}
 \title{Statistical Models for Social Sciences}
-\author{Lab 1 -- Marriage durations in the USA (NLSY79)}
+\author{Lab 1 -- Kaplan-Meier estimates and Logrank tests:\\ marriage durations (NLSY79) and adverse events after COVID-19 vaccination (VAERS)}
 \date{December 2026}
 
 \begin{document}
@@ -116,15 +116,85 @@ legend("topleft", c("1957-1958", "1959-1960", "1961-1962", "1963-1964"),
 @
 As can be seen from Figure \ref{fig:loglog}, the cohorts 1961-62 and 1963-64 are proportional to each other, but they clearly are not proportional to the two older cohorts. This should be kept in mind in the following analyses.
 
+\section{A second example: adverse events after COVID-19 vaccination}
+The Vaccine Adverse Event Reporting System (VAERS) is the US system, run by the Centers for Disease Control and Prevention and the Food and Drug Administration, that collects reports of adverse events after a vaccination \cite{VAERS}. Anybody can submit a report: patients, relatives, health care providers, manufacturers. We use a subset of the reports of adverse events after a COVID-19 vaccine received in 2021. Keep in mind that these are events \emph{reported} by patients or relatives: they are not necessarily diagnosed, and not necessarily caused by the vaccine.
+
+The VAERS files are public but large, so the subset is not in the repository: it must be saved as \path{data/external/VAERS_SUBSET.csv} (see \path{data/external/README.md}). Besides the original VAERS variables (described in the VAERS user guide), the file contains four variables built for this lab. The ones we use are:
+\begin{center}
+\small
+\begin{tabular}{lp{11cm}}
+\hline
+\verb@VAERS_ID@ & report identifier \\
+\verb@VAX_MANU@ & manufacturer of the vaccine: JANSSEN (Johnson \& Johnson), MODERNA, PFIZER\textbackslash BIONTECH, UNKNOWN MANUFACTURER \\
+\verb@VAX_DATE@ & date of vaccination \\
+\verb@ONSET_DATE@ & date of onset of the adverse event \\
+\verb@AGE_YRS@, \verb@SEX@ & age in years; sex (F, M, U = unknown) \\
+\verb@L_THREAT@ & life-threatening event (Y if yes) \\
+\verb@DIED@ & the patient died (Y if yes) \\
+\verb@time@ & days from vaccination to the onset of the life-threatening event, or to the date of the report if the event was not life-threatening \\
+\verb@Event@ & 1 = life-threatening adverse event, 0 = no life-threatening event \\
+\verb@Covid@ & 1 = COVID-19 reported among the patient's illnesses at the time of vaccination \\
+\hline
+\end{tabular}
+\end{center}
+We study the time from vaccination to the onset of a \emph{life-threatening} adverse event and ask two questions:
+\begin{enumerate}
+\item Does the risk of a life-threatening adverse event differ by manufacturer, and is the difference significant?
+\item What is the probability of a life-threatening adverse event within 100 days of vaccination, for each manufacturer?
+\end{enumerate}
+The file has 90,000 rows, but some of them are empty: we drop them.
+<<vaers-data>>=
+vaers <- read.csv("../data/external/VAERS_SUBSET.csv")
+table(is.na(vaers$time))
+vaers <- vaers[!is.na(vaers$time), ]
+table(vaers$VAX_MANU, vaers$Event)
+@
+To answer the first question we estimate the survival function separately for each manufacturer (Figure~\ref{fig:vaers-km}). Here ``survival'' means not having had a life-threatening adverse event.
+<<vaers-km, fig.cap="Kaplan-Meier estimates of the time from vaccination to a life-threatening adverse event, by manufacturer (note the scale of the $y$ axis)">>=
+fit.v <- survfit(Surv(time, Event) ~ VAX_MANU, data = vaers)
+plot(fit.v, ylim = c(0.8, 1), col = 1:4, lwd = 2,
+     xlab = "Days from vaccination", ylab = "Survival function")
+legend("bottomleft", c("Janssen", "Moderna", "Pfizer-BioNTech", "Unknown"),
+       col = 1:4, lty = 1, lwd = 2)
+@
+The curves are clearly different. Assuming proportional hazards, we can check whether the differences are significant with a Logrank test:
+<<vaers-logrank, size="footnotesize">>=
+survdiff(Surv(time, Event) ~ VAX_MANU, data = vaers)
+@
+The test rejects the hypothesis of equal survival functions. Janssen, and the small group of unknown manufacturer, have many more observed events than expected under the null hypothesis; Moderna has fewer. The same test is also available as \verb@logrank()@ in the package \verb@eha@.
+
+For the second question we need the value of the estimated survival function at $t=100$ days; its complement is the probability of a life-threatening event within 100 days:
+<<vaers-100>>=
+s100 <- summary(fit.v, times = 100)
+data.frame(manufacturer = s100$strata, surv = round(s100$surv, 3),
+           lower = round(s100$lower, 3), upper = round(s100$upper, 3),
+           prob.event = round(1 - s100$surv, 3))
+@
+<<vaers-numbers, include=FALSE>>=
+p100 <- setNames(1 - s100$surv, c("J", "M", "P", "U"))
+cov.share <- tapply(vaers$Covid, vaers$VAX_MANU, mean)
+@
+The Janssen vaccine is associated with a higher probability of a reported life-threatening event within 100 days (\Sexpr{sprintf("%.1f", 100*p100["J"])}\%, against \Sexpr{sprintf("%.1f", 100*p100["M"])}\% for Moderna and \Sexpr{sprintf("%.1f", 100*p100["P"])}\% for Pfizer-BioNTech).
+
+This result must be interpreted with great caution.
+\begin{itemize}
+\item The data are \emph{reports} of adverse events, not a cohort of vaccinated people: the probabilities refer to people who reported some adverse event, and a report is censored at the date on which it was submitted.
+\item There may be confounding factors. For example, a vaccine may have been given more often to people already ill with COVID-19 or with other conditions, so that the reported event may be due to the illness rather than to the vaccine. In this subset this specific explanation does not hold for Janssen: the share of patients with COVID-19 is \Sexpr{round(100*cov.share[1],1)}\% for Janssen, against \Sexpr{round(100*cov.share[2],1)}\% for Moderna and \Sexpr{round(100*cov.share[3],1)}\% for Pfizer-BioNTech. Other factors (age, health conditions, who was offered which vaccine, the publicity given to the Janssen vaccine in 2021, which may have encouraged reporting) remain possible.
+\end{itemize}
+Adjusting for such factors requires regression models, which we will see in the next labs.
+
 \section*{Exercises}
 \begin{enumerate}
 \item Check whether premarital cohabitation (variable \verb@COHA@) has an effect on the duration of marriage, and whether any such effect is proportional or not.
 \item Compute the median duration of first and higher-order marriages (variable \verb@MAR2@); if the median cannot be computed, compute a percentile that is comparable between the two groups.
+\item VAERS: compare the survival functions of the time to a life-threatening event by sex (\verb@SEX@) and by age group (e.g.\ \verb@cut(AGE_YRS, c(0, 40, 65, Inf))@). Are the differences significant? Are the log cumulative hazards parallel?
+\item VAERS: the variable \verb@Covid@ says whether the patient had COVID-19 at the time of vaccination. Does it change the risk of a life-threatening event? Use a stratified Logrank test (\verb@strata()@ in \verb@survdiff@) to compare the manufacturers within the two groups.
 \end{enumerate}
 
 \begin{thebibliography}{9}
 % TODO: complete the reference used in the book
 \bibitem{Mazzuco2009} Mazzuco, S. (2009). [Reference to be completed: analysis of marriage durations with NLSY data.]
 \bibitem{PetoPeto1972} Peto, R. and Peto, J. (1972). Asymptotically efficient rank invariant test procedures. \emph{Journal of the Royal Statistical Society, Series A}, 135(2), 185--207.
+\bibitem{VAERS} Vaccine Adverse Event Reporting System (VAERS), U.S. Centers for Disease Control and Prevention and Food and Drug Administration. \url{https://vaers.hhs.gov}
 \end{thebibliography}
 \end{document}

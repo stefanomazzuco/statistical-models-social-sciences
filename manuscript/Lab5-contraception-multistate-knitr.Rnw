@@ -1,0 +1,300 @@
+
+\documentclass[a4paper, 11pt]{article}
+ \usepackage[usenames,dvipsnames]{pstricks}
+ \usepackage{epsfig}
+ \usepackage{pst-grad} % For gradients
+ \usepackage{pst-plot} % For axes
+ \usepackage[space]{grffile} % For spaces in paths
+ \usepackage{etoolbox} % For spaces in paths
+ \makeatletter % For spaces in paths
+ \patchcmd\Gread@eps{\@inputcheck#1 }{\@inputcheck"#1"\relax}{}{}
+ \makeatother
+
+\usepackage[english]{babel}
+\usepackage{t1enc}
+\usepackage{url}
+\usepackage{tensor}
+\usepackage{amssymb,amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{psfrag}
+ \renewcommand{\headrulewidth}{0.6pt}
+ \renewcommand{\footrulewidth}{0.6pt}
+%\pagestyle{plain}
+\fancyhead{} % Clear all header fields
+\setlength{\headheight}{0.6in}
+\setlength{\headwidth}{\textwidth}
+%\addtolength{\headheight}{2.5mm}
+\fancypagestyle{content}{
+%\lhead{\leftmark}
+%\fancyhead[C]{\includegraphics[width=0.15\textwidth]{unipd-logo.eps}}
+\chead{\includegraphics[width=0.10\textwidth]{unipd-logo.eps}}%
+\fancyfoot{}
+}
+%\fancypagestyle{plain}{\fancyhf}
+% Number of the case study: change it here, it is used in the title and
+% in the numbering of figures and tables (e.g. Figure 3.1)
+\newcommand{\casenum}{5}
+\renewcommand{\thefigure}{\casenum.\arabic{figure}}
+\renewcommand{\thetable}{\casenum.\arabic{table}}
+% title for each block of R code
+\newcommand{\Rtitle}[1]{\par\medskip\noindent\textbf{\small R: #1}\par\nopagebreak}
+\title{Statistical Models for Social Sciences}
+\author{Case study \casenum: Contraceptive use dynamics in Indonesia:\\ a multilevel multistate competing risks model in discrete time}
+\date{December 2026}
+%\headheight = 60pt
+%\addtolength{\textwidth}{1cm}
+%\addtolength{\hoffset}{-2cm}
+\usepackage[hmargin=2.8cm,vmargin=2.5cm]{geometry}
+\usepackage{booktabs}
+
+\begin{document}
+\maketitle
+
+<<setup, include=FALSE>>=
+knitr::opts_chunk$set(fig.width=7, fig.height=4.5, out.width="0.85\\textwidth",
+                      fig.align="center", fig.pos="htbp", message=FALSE,
+                      warning=FALSE, comment="##", size="footnotesize")
+options(width=76, digits=3)
+@
+
+\section{Research question and data}
+How long do women use a contraceptive method, why do they stop, and how quickly do they start again? \cite{Steele2004} study these questions with the contraceptive histories of the 1997 Indonesia Demographic and Health Survey. The histories were collected retrospectively with a monthly calendar covering the six years before the survey, for women who were married during the whole period and had used contraception at some point. Two states are considered: contraceptive \emph{use} (state 1) and \emph{non-use} (state 2).
+\begin{itemize}
+\item An episode of use can end in two ways: \emph{discontinuation} (transition to non-use) or \emph{switch} to another method (a new episode of use). These are \emph{competing risks}.
+\item An episode of non-use can only end by starting to use a method.
+\end{itemize}
+Women experience many episodes, so the transitions are \emph{repeated events}. This allows us to estimate woman-specific frailties for each transition and, above all, the correlations between them: do women who stop quickly also resume quickly?
+
+The file \path{contracept.csv} is a sub-sample of the data used in the paper. The DHS data are free, but they are distributed only by The DHS Program after registration and cannot be redistributed: the file is not in the repository and must be saved as \path{data/external/contracept.csv} (see \path{data/external/README.md}). It is already in discrete-time format: durations are grouped in six-month intervals and each record is a six-month interval of an episode. The variables are described in \path{data/codebooks/contracept_codebook.md}; the main ones are:
+\begin{center}
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Variable & Description \\
+\midrule
+\verb@woman@, \verb@episode@ & woman identifier, episode number within woman \\
+\verb@dur@, \verb@dursq@ & six-month interval within the episode ($1 =$ 0--5 months, $2 =$ 6--11, \ldots), its square \\
+\verb@dur6_11@, \ldots, \verb@dur36@ & dummies for the duration of use: 6--11, 12--23, 24--35, 36+ months \\
+\verb@atrisk@ & number of months at risk in the interval (exposure, 1--6) \\
+\verb@state@ & origin state: 1 = use, 2 = non-use \\
+\verb@y@ & 1 = no event; 2 = discontinuation (state 1) or start of use (state 2);\\
+ & 3 = switch to another method (state 1 only) \\
+\verb@m1@--\verb@m4@ & method (state 1): pill/injectable, Norplant/IUD, other modern, traditional\\
+\verb@birth@ & non-use episode following a live birth (state 2) \\
+\verb@age2@, \verb@age3@ & age 25--34, 35--49 (reference $<25$; time-varying) \\
+\verb@educ2@, \verb@educ3@ & education: primary, secondary or higher (reference none)\\
+\verb@urban@ & urban residence \\
+\verb@socio2@, \verb@socio3@ & socio-economic status: medium, high (reference low)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Rtitle{reading the data}
+<<cc_data>>=
+cc <- read.csv("../data/external/contracept.csv")
+c(records = nrow(cc), women = length(unique(cc$woman)),
+  episodes = nrow(unique(cc[, c("woman", "episode")])))
+table(state = cc$state, y = cc$y)
+cc[cc$woman == 5, c("woman", "episode", "state", "dur", "atrisk", "y",
+                    "m1", "m2", "m3", "m4", "birth")]
+@
+Woman 5 uses a traditional method (\verb@m4@) for 14 months and then stops (the third interval has 2 months at risk and \verb@y@ = 2); she then starts a non-use episode which is censored after 45 months, at the time of the survey.
+
+\section{Competing risks in discrete time}
+Let $T$ be the discrete duration of an episode and $D\in\{1,\ldots,R\}$ the type of event that ends it. The \emph{cause-specific} discrete hazard is
+\[
+h_r(j) = \Pr(T=j, D=r \mid T\geq j), \qquad r=1,\ldots,R,
+\]
+and the probability of no event in interval $j$, given survival up to $j-1$, is $h_0(j)=1-\sum_r h_r(j)$. If we define, for each person-period, a response equal to 0 when there is no event and to $r$ when the episode ends with an event of type $r$, the likelihood of the competing risks model is exactly the likelihood of a \emph{multinomial} model fitted to the person-period records \cite{Allison1982, Steele1996}. With the multinomial (baseline-category) logit
+\[
+\log\frac{h_{r}(k; x_{ik})}{h_{0}(k; x_{ik})} = \alpha_r(k) + x_{ik}'\beta_r,
+\qquad r = 1,\ldots,R,
+\]
+each event type has its own baseline hazard $\alpha_r(k)$ and its own covariate effects $\beta_r$, and $\exp(\beta_{rk})$ multiplies the odds of an event of type $r$ against no event.
+
+\paragraph{Exposure.} The variable \verb@atrisk@ is the number of months of the interval in which the woman was at risk. Following \cite{Steele2004}, we assume that the \emph{monthly} hazards are constant within each six-month interval. An interval with $e$ months of exposure ending with an event of type $r$ then contributes $h_0^{\,e-1}h_r$ to the likelihood, and an interval without events contributes $h_0^{\,e}$: this is a multinomial likelihood with $e$ trials, of which $e-1$ (or $e$) fall in the ``no event'' category.
+
+\subsection{The model without frailty}
+We first consider the episodes of use. Duration is modelled by a step function (five duration groups) and the covariates are age, education, urban residence, socio-economic status and the method used. The multinomial response is a matrix of counts: months without event, discontinuation, switch. The model can be fitted with \verb@mblogit()@ from the package \verb@mclogit@ \cite{Elff2024}.
+
+\Rtitle{multinomial logit for the episodes of use}
+<<cc_use>>=
+use <- subset(cc, state == 1)
+use$disc   <- as.integer(use$y == 2)
+use$switch <- as.integer(use$y == 3)
+use$none   <- use$atrisk - use$disc - use$switch
+f.use <- ~ dur6_11 + dur12_23 + dur24_35 + dur36 + age2 + age3 + educ2 + educ3 +
+  urban + socio2 + socio3 + m2 + m3 + m4
+library(mclogit)
+cr0 <- mblogit(update(f.use, cbind(none, disc, switch) ~ .), data = use,
+               control = mclogit.control(trace = FALSE))
+round(coef(summary(cr0)), 3)
+@
+The multinomial logit has the property of \emph{independence of irrelevant alternatives}: conditional on being in categories 0 or $r$, it is a binary logit. As a consequence $\beta_r$ can also be estimated, with some loss of efficiency, by a binary model fitted to the intervals that do not end with the competing event, i.e.\ treating the other event as censoring (\emph{individualised regressions}, \cite{Begg1984}). This is the discrete-time analogue of what is usually done with the Cox model.
+
+\Rtitle{individualised binary regressions}
+<<cc_individualised>>=
+ind.disc <- glm(update(f.use, cbind(disc, none) ~ .), family = binomial,
+                data = subset(use, switch == 0))
+ind.switch <- glm(update(f.use, cbind(switch, none) ~ .), family = binomial,
+                  data = subset(use, disc == 0))
+b.cr0 <- coef(cr0)          # names: "disc~(Intercept)", "switch~(Intercept)", ...
+round(cbind(mlogit.disc   = b.cr0[grep("^disc~", names(b.cr0))],
+            indiv.disc    = coef(ind.disc),
+            mlogit.switch = b.cr0[grep("^switch~", names(b.cr0))],
+            indiv.switch  = coef(ind.switch)), 3)
+@
+The two sets of estimates are very close. Older women discontinue less; education and socio-economic status increase the odds of switching; Norplant and IUD users have much lower hazards of both discontinuation and switching than pill and injectable users. The multinomial logit, however, estimates the two equations jointly, and this is essential when frailties are introduced.
+
+\section{The multistate model with correlated frailties}
+The competing events are assumed to be independent \emph{conditionally on the covariates}. If there are unobserved characteristics of the woman that affect several transitions, this assumption fails. We follow \cite{Steele2004} and add woman-specific frailties, shared by all her episodes, to the three transitions. For interval $t$ of episode $j$ of woman $k$:
+\begin{eqnarray*}
+  \log\frac{h^{(r)}_{tjk}}{h^{(0)}_{tjk}} &=& \alpha^{(r)}(t) + \beta^{(r)\prime}x_{tjk} + u^{(r)}_k,
+  \qquad r = 1 \mbox{ (discontinuation)}, 2 \mbox{ (switch)} \\
+  \log\frac{h^{(3)}_{tjk}}{1-h^{(3)}_{tjk}} &=& \alpha^{(3)}(t) + \beta^{(3)\prime}x_{tjk} + u^{(3)}_k
+  \qquad\qquad\qquad \mbox{(start of use)} \\
+  (u^{(1)}_k, u^{(2)}_k, u^{(3)}_k)' &\sim& \mathcal{N}_3(0, \Sigma_u).
+\end{eqnarray*}
+The variances in $\Sigma_u$ measure the unobserved heterogeneity of each transition; the correlations measure the presence of \emph{shared unmeasured risk factors} \cite{Hill1993}. In particular, the correlation between $u^{(1)}$ and $u^{(3)}$ tells us whether women who stop using contraception quickly also resume quickly. Conditional on the frailties the competing risks are independent; marginally they are not.
+
+For non-use episodes the baseline hazard is a quadratic polynomial in \verb@dur@, and we include the indicator of a non-use episode following a live birth, also interacted with duration. We estimate two models: \texttt{ms0}, with the duration terms only, and \texttt{ms1}, with the covariates.
+
+\paragraph{Bayesian estimation.} The likelihood requires integrating out the three frailties of each woman, and has no closed form. Like \cite{Steele2004}, who used MLwiN, we estimate the model by Markov chain Monte Carlo, using Stan \cite{Carpenter2017} through its R interface \verb@rstan@. Stan's Hamiltonian Monte Carlo sampler copes well with the thousands of correlated frailties, and it returns the whole posterior distribution of the variances and correlations of the frailties, not only point estimates. The priors are:
+\begin{itemize}
+\item regression coefficients: $\mathcal{N}(0, 5^2)$, centred at $-4$ for the intercepts (a monthly hazard of about 2\%);
+\item covariance matrix of the frailties: $\Sigma_u = \mathrm{diag}(\tau)\,\Omega\,\mathrm{diag}(\tau)$, with half-normal priors $\mathcal{N}^+(0,2^2)$ on the standard deviations $\tau$ and an LKJ(2) prior on the correlation matrix $\Omega$ \cite{Lewandowski2009}, which mildly favours smaller correlations. Separating standard deviations and correlations is a common alternative to the inverse-Wishart prior, whose implications for the individual variances are hard to control \cite{Gelman2006}.
+\end{itemize}
+Two devices make the sampler efficient. The frailties are written in the \emph{non-centred} parameterisation $u_k = \mathrm{diag}(\tau)\, L_\Omega\, z_k$, with $z_k \sim \mathcal{N}_3(0, I)$ and $L_\Omega$ the Cholesky factor of $\Omega$, which avoids the ``funnel'' between frailties and their variances; and the covariates are centred (the intercepts on the original scale are recovered in the \verb@generated quantities@ block).
+
+The Stan program is in \path{analysis/26-contracept-multistate/mscr.stan}:
+<<stan_code, eval=FALSE, highlight=FALSE, code=readLines("../analysis/26-contracept-multistate/mscr.stan")>>=
+@
+The likelihood translates the exposure assumption directly: for a use interval with $e$ months at risk, $\log \mathcal{L} = y_d\,\eta_d + y_s\,\eta_s - e\log(1+e^{\eta_d}+e^{\eta_s})$, which is the logarithm of $h_0^{\,e-1}h_r$ (or $h_0^{\,e}$ without events); for non-use intervals the likelihood is binomial with $e$ trials.
+
+\Rtitle{data for Stan and compilation of the model}
+<<cc_stan_prepare>>=
+library(rstan)
+rstan_options(auto_write = TRUE)              # keep the compiled model on disk
+options(mc.cores = parallel::detectCores())   # run the chains in parallel
+non <- subset(cc, state == 2)
+women <- sort(unique(cc$woman))
+## design matrices (the first column must be the intercept)
+X.use0 <- model.matrix(~ dur6_11 + dur12_23 + dur24_35 + dur36, use)
+X.non0 <- model.matrix(~ dur + dursq, non)
+X.use  <- model.matrix(f.use, use)
+X.non  <- model.matrix(~ dur + dursq + birth + dur:birth + age2 + age3 + educ2 +
+                         educ3 + urban + socio2 + socio3, non)
+stan_data <- function(Xu, Xn)
+  list(K = length(women), Nu = nrow(use), Nn = nrow(non),
+       pu = ncol(Xu), pn = ncol(Xn), Xu = Xu, Xn = Xn,
+       yu = use$y - 1, yn = non$y - 1, eu = use$atrisk, en = non$atrisk,
+       wu = match(use$woman, women), wn = match(non$woman, women))
+mscr <- stan_model("../analysis/26-contracept-multistate/mscr.stan")
+## table of posterior summaries with readable labels
+post_table <- function(fit, Xu, Xn) {
+  s <- summary(fit, pars = c("b_disc", "b_switch", "b_start", "sigma2",
+                             "Omega[2,1]", "Omega[3,1]", "Omega[3,2]"),
+               probs = c(0.025, 0.975))$summary
+  rownames(s) <- c(paste0("disc:", colnames(Xu)), paste0("switch:", colnames(Xu)),
+                   paste0("start:", colnames(Xn)),
+                   "var(u.disc)", "var(u.switch)", "var(u.start)",
+                   "cor(disc,switch)", "cor(disc,start)", "cor(switch,start)")
+  round(s[, c("mean", "sd", "2.5%", "97.5%", "n_eff", "Rhat")], 3)
+}
+@
+We run four chains of 3000 iterations each, the first 1000 of which are warm-up. The frailties of the \Sexpr{length(women)} women are \Sexpr{3*length(women)} parameters: we do not save them, to keep the fitted objects small. The parameters of the frailty distribution, in particular the correlations, mix much more slowly than the regression coefficients, which is why we need fairly long chains. With four cores each model takes about a quarter of an hour (twice as long with two); the script \path{analysis/26-contracept-multistate/02-stan.R} saves the fitted models in \path{output/}, and this handout reads them from there if they exist.
+
+\Rtitle{MCMC estimation}
+<<cc_fit_show, eval=FALSE>>=
+ms0 <- sampling(mscr, data = stan_data(X.use0, X.non0), chains = 4,
+                iter = 3000, warmup = 1000, seed = 2026,
+                pars = c("z", "u"), include = FALSE, refresh = 0)
+ms1 <- sampling(mscr, data = stan_data(X.use, X.non), chains = 4,
+                iter = 3000, warmup = 1000, seed = 2026,
+                pars = c("z", "u"), include = FALSE, refresh = 0)
+@
+<<cc_fit, include=FALSE>>=
+fit_or_read <- function(file, Xu, Xn) {
+  if (file.exists(file)) return(readRDS(file))
+  fit <- sampling(mscr, data = stan_data(Xu, Xn), chains = 4,
+                  iter = 3000, warmup = 1000, seed = 2026,
+                  pars = c("z", "u"), include = FALSE, refresh = 0)
+  saveRDS(fit, file)
+  fit
+}
+ms0 <- fit_or_read("../output/contracept_ms0.rds", X.use0, X.non0)
+ms1 <- fit_or_read("../output/contracept_ms1.rds", X.use, X.non)
+@
+\Rtitle{posterior summaries: model with duration terms only}
+<<cc_tab0>>=
+post_table(ms0, X.use0, X.non0)
+@
+\Rtitle{posterior summaries: model with covariates}
+<<cc_tab1>>=
+post_table(ms1, X.use, X.non)
+@
+
+\section{Convergence diagnostics}
+Before interpreting the results we must check that the chains have converged. The columns \verb@Rhat@ and \verb@n_eff@ of the tables above report the potential scale reduction factor (which should be close to 1, say below 1.01) and the effective sample size. We also check the diagnostics specific to Hamiltonian Monte Carlo (divergent transitions, maximum tree depth, energy) and look at the trace plots of the frailty parameters, which are usually the slowest to mix.
+
+\Rtitle{HMC diagnostics and trace plots (model \texttt{ms1})}
+<<cc_diag, fig.width=8, fig.height=4.5, out.width="\\textwidth", fig.cap="Trace plots of the standard deviations and correlations of the frailties, model \\texttt{ms1} (post-warm-up draws of the four chains).">>=
+c(divergent = get_num_divergent(ms1), max.treedepth = get_num_max_treedepth(ms1))
+get_bfmi(ms1)                     # E-BFMI of each chain (problematic if < 0.3)
+s.ms1 <- summary(ms1)$summary
+head(s.ms1[order(-s.ms1[, "Rhat"]), c("mean", "n_eff", "Rhat")], 5)
+traceplot(ms1, pars = c("tau", "Omega[2,1]", "Omega[3,1]", "Omega[3,2]"), ncol = 3)
+@
+There are no divergent transitions, no iterations hit the maximum tree depth, and the E-BFMI values are well above 0.3: the sampler explores the posterior without geometric problems. The regression coefficients have large effective sample sizes and $\hat R$ values close to 1. The parameters of the frailty distribution, however, mix much more slowly. The worst case is the correlation between the frailties of discontinuation and start, with $\hat R = \Sexpr{round(s.ms1["Omega[3,1]", "Rhat"], 3)}$ and an effective sample size of only \Sexpr{round(s.ms1["Omega[3,1]", "n_eff"])}, followed by the standard deviation of the discontinuation frailty ($\hat R = \Sexpr{round(s.ms1["tau[1]", "Rhat"], 3)}$). This is not surprising: the variance of the discontinuation frailty is small and each woman experiences few discontinuations, so this frailty, and the correlations involving it, are weakly identified, and the chains move slowly in that direction of the parameter space (Figure~\ref{fig:cc_diag}). The posterior summaries of these parameters therefore carry a non-negligible Monte Carlo error, although, as we will see, the substantive conclusion is not affected. For publication-quality results we should run longer chains (see the exercises). Slow mixing of the variance components is common in MCMC for multilevel models with discrete responses, and \cite{Steele2004} also needed long chains.
+
+\section{Interpretation}
+<<cc_post, include=FALSE>>=
+p0 <- extract(ms0); p1 <- extract(ms1)
+pp <- function(x) { p <- mean(x); if (p > 0.999) "greater than 0.999" else
+                    if (p < 0.001) "less than 0.001" else round(p, 3) }
+ci <- function(x, d = 2) paste0("[", paste(format(round(quantile(x, c(.025, .975)), d),
+                                                  nsmall = d), collapse = ", "), "]")
+rho0.ds <- p0$Omega[, 1, 3]; rho1.ds <- p1$Omega[, 1, 3]
+rho0.dsw <- p0$Omega[, 1, 2]; rho1.dsw <- p1$Omega[, 1, 2]
+rho1.sws <- p1$Omega[, 2, 3]
+sd0 <- colMeans(p0$tau); sd1 <- colMeans(p1$tau)
+b1.start <- colMeans(p1$b_start); names(b1.start) <- colnames(X.non)
+b1.disc <- colMeans(p1$b_disc); names(b1.disc) <- colnames(X.use)
+b1.switch <- colMeans(p1$b_switch); names(b1.switch) <- colnames(X.use)
+b0 <- coef(cr0)
+@
+\paragraph{Frailties.} In the model with duration terms only (\texttt{ms0}) all three transitions show unobserved heterogeneity, and the frailties of discontinuation and of starting use are strongly and negatively correlated (posterior mean \Sexpr{round(mean(rho0.ds), 2)}, 95\% credible interval \Sexpr{ci(rho0.ds)}): women with a high (unobserved) propensity to stop using contraception have a low propensity to resume it, i.e.\ short episodes of use go together with long episodes of non-use. \cite{Steele2004} find the same pattern (a correlation of about $-0.71$) and explain it with the post-partum behaviour of women: short periods of non-use after a birth are followed by long periods of use of the same method. Indeed, once the indicator of a non-use episode following a birth and the other covariates are included (\texttt{ms1}), the correlation vanishes (posterior mean \Sexpr{round(mean(rho1.ds), 2)}, 95\% interval \Sexpr{ci(rho1.ds)}; \cite{Steele2004} report a moderate positive correlation, $0.28$). This is an important general lesson: the correlation between frailties is a correlation between \emph{residual} propensities, and an omitted covariate that affects several transitions induces correlation between their frailties. The correlation between the frailties of the two competing events from the use state is small and very uncertain (posterior mean \Sexpr{round(mean(rho1.dsw), 2)}, 95\% interval \Sexpr{ci(rho1.dsw)}), so there is little evidence of shared unmeasured risk factors between discontinuation and switch.
+
+The heterogeneity is substantial, in particular for the transition from non-use to use: in \texttt{ms1} the posterior means of the standard deviations of the frailties are \Sexpr{round(sd1[1], 2)} (discontinuation), \Sexpr{round(sd1[2], 2)} (switch) and \Sexpr{round(sd1[3], 2)} (start of use). The odds of starting to use contraception for a woman with a frailty one standard deviation above the mean are about \Sexpr{round(exp(sd1[3]), 1)} times those of an average woman with the same covariates. Note that the standard deviation of the start frailty \emph{increases} from \texttt{ms0} (\Sexpr{round(sd0[3], 2)}) to \texttt{ms1}: in a logit model the residual variance on the latent scale is fixed, so adding a strong covariate such as \verb@birth@ rescales the other parameters, frailty variances included. Variances of frailties in models with different covariates are not directly comparable.
+
+A great advantage of the Bayesian approach is that the uncertainty about these quantities, and about any function of them, is directly available from the posterior draws. For instance, the posterior probability that the correlation between the frailties of discontinuation and start is negative is \Sexpr{pp(rho0.ds < 0)} in \texttt{ms0} and \Sexpr{pp(rho1.ds < 0)} in \texttt{ms1}.
+
+\paragraph{Fixed effects.} The effects of the covariates are close to those found by \cite{Steele2004}. Older women have lower hazards of all transitions. Education and socio-economic status increase the hazard of switching and of starting use, while high socio-economic status reduces the hazard of discontinuation. Urban women are more likely to discontinue and to start using. Norplant and IUD users have much lower hazards of both discontinuation and switching than pill and injectable users, while users of other modern methods (mainly condoms) are more likely to switch. A non-use episode following a live birth strongly increases the odds of starting to use ($\exp(\Sexpr{round(b1.start["birth"], 2)}) = \Sexpr{round(exp(b1.start["birth"]), 1)}$), and the hazard of starting decreases steeply with the duration of non-use.
+
+Comparing \texttt{ms1} with the model without frailty (\texttt{cr0}), several covariate effects are slightly larger in absolute value, as usual when unobserved heterogeneity is taken into account (e.g.\ the coefficient of Norplant/IUD on discontinuation goes from \Sexpr{round(b0["disc~m2"], 2)} to \Sexpr{round(b1.disc["m2"], 2)}). The most interesting change concerns duration dependence: the decline of the hazard of switching with duration is weaker in the frailty model (for 36+ months \Sexpr{round(b1.switch["dur36"], 2)} versus \Sexpr{round(b0["switch~dur36"], 2)}). Part of the decline estimated by the model without frailty is due to selection: women prone to switching leave the episodes of use early, so that long episodes are increasingly made of women with a low propensity to switch.
+
+Finally, keep in mind that we are using a sub-sample of the women analysed by \cite{Steele2004}, that the model specification is slightly simpler, and that priors and MCMC algorithm differ from those used in the paper, so the results cannot be expected to coincide exactly.
+
+\section*{Exercises}
+\begin{enumerate}
+\item \emph{Prior sensitivity.} Re-estimate \texttt{ms1} with an LKJ(1) prior (uniform on the correlation matrices) and with half-Cauchy$(0, 2.5)$ priors on the standard deviations (edit a copy of \path{mscr.stan}). Which posterior summaries change?
+\item Re-run \texttt{ms1} with longer chains (e.g.\ \verb@iter = 6000, warmup = 2000@). Do $\hat R$ and the effective sample sizes of the correlations improve? Do the posterior summaries change?
+\item Compare the fixed effects of \texttt{ms1} with those of the model without frailty \texttt{cr0}. Which effects change most, and why?
+\item Fit the ``stacked'' individualised regressions with \verb@glmer()@: stack the use intervals not ending in a switch (response: discontinuation), the use intervals not ending in a discontinuation (response: switch) and the non-use intervals (response: start), create the indicators \verb@Id@, \verb@Is@, \verb@In@ of the three transitions, and fit a binomial model with denominator \verb@atrisk@ and random part \verb@(0 + Id + Is + In | woman)@ (use \verb@nAGQ = 0@ for speed). Compare the estimated correlations with the posterior of \texttt{ms1}: why is the correlation between the frailties of discontinuation and switch so different? (Hint: how many times is each ``no event'' interval used?)
+\item Try \verb@mblogit(..., random = ~ 1 | woman)@ on the use episodes and compare the estimated variances with the posterior of \texttt{ms1}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Allison1982} Allison, P.D. (1982). Discrete-time methods for the analysis of event histories. \emph{Sociological Methodology}, 13, 61--98.
+\bibitem{Begg1984} Begg, C.B. and Gray, R. (1984). Calculation of polychotomous logistic regression parameters using individualized regressions. \emph{Biometrika}, 71(1), 11--18.
+\bibitem{Carpenter2017} Carpenter, B., Gelman, A., Hoffman, M.D., Lee, D., Goodrich, B., Betancourt, M., Brubaker, M., Guo, J., Li, P. and Riddell, A. (2017). Stan: a probabilistic programming language. \emph{Journal of Statistical Software}, 76(1), 1--32.
+\bibitem{Elff2024} Elff, M. (2024). \emph{mclogit: Multinomial Logit Models, with or without Random Effects or Overdispersion}. R package.
+\bibitem{Gelman2006} Gelman, A. (2006). Prior distributions for variance parameters in hierarchical models. \emph{Bayesian Analysis}, 1(3), 515--534.
+\bibitem{Hill1993} Hill, D.H., Axinn, W.G. and Thornton, A. (1993). Competing hazards with shared unmeasured risk factors. \emph{Sociological Methodology}, 23.
+\bibitem{Lewandowski2009} Lewandowski, D., Kurowicka, D. and Joe, H. (2009). Generating random correlation matrices based on vines and extended onion method. \emph{Journal of Multivariate Analysis}, 100(9), 1989--2001.
+\bibitem{Steele1996} Steele, F., Diamond, I. and Wang, D. (1996). The determinants of the duration of contraceptive use in China: a multilevel multinomial discrete-hazards modeling approach. \emph{Demography}, 33(1), 12--23.
+\bibitem{Steele2004} Steele, F., Goldstein, H. and Browne, W. (2004). A general multilevel multistate competing risks model for event history data, with an application to a study of contraceptive use dynamics. \emph{Statistical Modelling}, 4(2), 145--159.
+\end{thebibliography}
+\end{document}

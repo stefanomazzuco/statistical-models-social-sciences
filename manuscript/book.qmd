@@ -8,13 +8,14 @@ format:
 
 This folder collects the lab handouts of the book. Each handout is a
 self-contained knitr (`.Rnw`) document that reads the data from
-`../data/raw` or `../data/processed` and is compiled from this folder.
+`../data/raw` or `../data/processed` (Labs 1, 4 and 5 also read files to be
+downloaded into `../data/external`) and is compiled from this folder.
 
-## NLSY79: marriage durations
+## Kaplan-Meier and Logrank: NLSY79 marriage durations and VAERS adverse events
 
 | Handout | Topic | Data | Analysis scripts |
 |---------|-------|------|------------------|
-| [Lab 1](Lab1-NLSY-divorce-knitr.pdf) | Marriage durations: Kaplan-Meier and Nelson-Aalen estimates, quantiles, Logrank and Peto & Peto tests, graphical check of proportional hazards | `data/raw/divorce_NLSY.csv` | `analysis/02-nlsy-divorce-km/` |
+| [Lab 1](Lab1-NLSY-divorce-knitr.pdf) | Marriage durations: Kaplan-Meier and Nelson-Aalen estimates, quantiles, Logrank and Peto & Peto tests, graphical check of proportional hazards. Second example: time from COVID-19 vaccination to a life-threatening adverse event by manufacturer | `data/raw/divorce_NLSY.csv`; `data/external/VAERS_SUBSET.csv` (to be downloaded) | `analysis/02-nlsy-divorce-km/`, `analysis/24-vaers-km/` |
 
 ## IDEA Giovani survey (2004)
 
@@ -44,5 +45,29 @@ each folder's `README.md`, is in `analysis/`.
 | James-Stein | Shrinkage towards the team average; simulation of bias, variance and MSE | `analysis/11-zenica-james-stein/` |
 | Mixed model | Player-specific shrinkage factors; logistic random-intercept model | `analysis/12-zenica-mixed-model/` |
 | Bayes | Beta-binomial model with a prior elicited from (invented) training ratings | `analysis/13-zenica-bayes/` |
+
+## Hierarchical models and GLMMs: US elections 2016 and 2024, Veneto mortality
+
+No handout: the text is in the book (GLMM chapter; the spatial model is in
+chapter 10).
+
+| Application | Topic | Analysis scripts |
+|-------------|-------|------------------|
+| US election 2016 | Multilevel logistic models, MRP, DHARMa diagnostics | `analysis/15-us-election-mrp/` |
+| US election 2024 | James-Stein and multilevel estimates of the state vote shares | `analysis/20-us-election-2024-shrinkage/` |
+| Veneto mortality | Poisson and negative binomial GLMMs, DHARMa diagnostics | `analysis/17-veneto-glmm/` |
+| Veneto mortality (ch. 10) | Spatial BYM2 model with INLA | `analysis/18-veneto-bym/` |
+
+## ESS Round 11: education and attitudes towards immigrants
+
+| Handout | Topic | Data | Analysis scripts |
+|---------|-------|------|------------------|
+| [Lab 4](Lab4-ESS-immigration-knitr.pdf) | Linear hierarchical models: ICC, James-Stein and empirical Bayes shrinkage, complete / no / partial pooling, random slopes, group-level predictors, cross-level interaction | `data/external/ESS11e04_2-subset.csv` (to be downloaded from the ESS Data Portal), `data/raw/eurostat_foreigners.csv` | `analysis/21-ess-data/`, `analysis/22-ess-multilevel/` |
+
+## Discrete-time competing risks with frailty: contraceptive use in Indonesia
+
+| Handout | Topic | Data | Analysis scripts |
+|---------|-------|------|------------------|
+| [Lab 5](Lab5-contraception-multistate-knitr.pdf) | Competing risks as a multinomial logit on person-period data, individualised regressions, multilevel multistate model with correlated frailties (Steele et al. 2004), Bayesian estimation with Stan, MCMC diagnostics | `data/external/contracept.csv` (to be requested from the DHS Program) | `analysis/25-contracept-data/`, `analysis/26-contracept-multistate/` |
 
 <!-- Add a section for each new data set / group of labs. -->

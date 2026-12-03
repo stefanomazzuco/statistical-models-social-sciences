@@ -1,0 +1,507 @@
+
+\documentclass[a4paper, 11pt]{article}
+ \usepackage[usenames,dvipsnames]{pstricks}
+ \usepackage{epsfig}
+ \usepackage{pst-grad} % For gradients
+ \usepackage{pst-plot} % For axes
+ \usepackage[space]{grffile} % For spaces in paths
+ \usepackage{etoolbox} % For spaces in paths
+ \makeatletter % For spaces in paths
+ \patchcmd\Gread@eps{\@inputcheck#1 }{\@inputcheck"#1"\relax}{}{}
+ \makeatother
+
+\usepackage[english]{babel}
+\usepackage{t1enc}
+\usepackage{url}
+\usepackage{tensor}
+\usepackage{amssymb,amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{psfrag}
+ \renewcommand{\headrulewidth}{0.6pt}
+ \renewcommand{\footrulewidth}{0.6pt}
+%\pagestyle{plain}
+\fancyhead{} % Clear all header fields
+\setlength{\headheight}{0.6in}
+\setlength{\headwidth}{\textwidth}
+%\addtolength{\headheight}{2.5mm}
+\fancypagestyle{content}{
+%\lhead{\leftmark}
+%\fancyhead[C]{\includegraphics[width=0.15\textwidth]{unipd-logo.eps}}
+\chead{\includegraphics[width=0.10\textwidth]{unipd-logo.eps}}%
+\fancyfoot{}
+}
+%\fancypagestyle{plain}{\fancyhf}
+% Number of the case study: change it here, it is used in the title and
+% in the numbering of figures and tables (e.g. Figure 3.1)
+\newcommand{\casenum}{4}
+\renewcommand{\thefigure}{\casenum.\arabic{figure}}
+\renewcommand{\thetable}{\casenum.\arabic{table}}
+% title for each block of R code
+\newcommand{\Rtitle}[1]{\par\medskip\noindent\textbf{\small R: #1}\par\nopagebreak}
+\title{Statistical Models for Social Sciences}
+\author{Case study \casenum: Education and attitudes towards immigrants\\ in European regions (ESS Round 11)}
+\date{December 2026}
+%\headheight = 60pt
+%\addtolength{\textwidth}{1cm}
+%\addtolength{\hoffset}{-2cm}
+\usepackage{booktabs}
+
+\begin{document}
+\maketitle
+
+<<setup, include=FALSE>>=
+knitr::opts_chunk$set(fig.width=7, fig.height=4.5, out.width="0.85\\textwidth",
+                      fig.align="center", fig.pos="htbp", message=FALSE,
+                      warning=FALSE, comment="##", size="footnotesize")
+options(width=76, digits=3)
+@
+
+\section{Research question}
+Education is one of the most robust predictors of attitudes towards immigration: in all European countries, the more educated are more favourable to immigrants. Two families of explanations have been proposed.
+\begin{itemize}
+\item \textbf{Labour-market competition}. Low-educated natives compete with immigrants, who are mostly low-skilled, and therefore perceive them as an economic threat.
+\item \textbf{Socialisation}. Education fosters tolerance and exposure to diversity, whatever one's position in the labour market. \cite{Hainmueller2007} find that the education gradient is as strong among people out of the labour force as among workers, which is hard to reconcile with labour-market competition.
+\end{itemize}
+The context matters too. The size of the immigrant population in the area where one lives may increase the perceived threat (\emph{group threat} theory, \cite{Quillian1995}) or, on the contrary, create opportunities for contact and reduce prejudice (\emph{contact hypothesis}, \cite{Allport1954}).
+
+This is a hierarchical problem: individuals (level 1) live in regions (level 2). Regions differ in their \emph{average} attitude and possibly in the \emph{strength of the education gradient}, and regional characteristics, such as the share of immigrants, may explain both. The methodological challenge is that there are many heterogeneous regions, some of which are represented in the survey by a handful of respondents: estimating a separate model in each region (\emph{no pooling}) is not feasible, while ignoring the regions (\emph{complete pooling}) does not fit the data. In this case study we see how linear hierarchical models, estimated with \texttt{lme4}, provide the compromise (\emph{partial pooling}).
+
+\section{Data}
+We use Round 11 (2023/24) of the European Social Survey \cite{ESS11}, which has a module on immigration. The data are free but cannot be redistributed: they must be downloaded from the ESS Data Portal as explained in \path{data/external/README.md}. We use a subset of 35 variables, described in \path{data/codebooks/ESS11e04_2-subset_codebook.html}.
+\begin{itemize}
+\item \textbf{Outcome}: the mean of three items on a 0--10 scale, where higher values mean more positive attitudes:
+  \texttt{imbgeco} (immigration is bad or good for the country's economy), \texttt{imueclt} (the country's cultural life is undermined or enriched by immigrants) and \texttt{imwbcnt} (immigrants make the country a worse or better place to live). The score is computed if at least two items are valid.
+\item \textbf{Sample}: respondents born in the country (\texttt{brncntr} = 1) and aged 18 or more.
+\item \textbf{Main covariate}: years of full-time education (\texttt{eduyrs}), top-coded at 25 and centred at 13, so that the intercept refers to a respondent with 13 years of education.
+\item \textbf{Controls}: age (in decades, centred at 50), gender, area of residence (\texttt{domicil}: big city or suburbs, town, rural area).
+\item \textbf{Groups}: region of residence (\texttt{region}). Regions are NUTS units, but the level depends on the country: NUTS-1 in Germany and Italy, NUTS-2 in Spain, France and most other countries, NUTS-3 in Finland, Croatia, Hungary and others.
+\item \textbf{Regional context}: share of foreign citizens in the labour force aged 15--74, from the Eurostat Labour Force Survey 2023 (table \path{lfst_r_lfsd2pwn}, file \path{data/raw/eurostat_foreigners.csv}).
+\end{itemize}
+
+\subsection{The regional share of foreign citizens}
+The Eurostat file has, for each NUTS region (\texttt{geo}), the labour force by citizenship: total (\texttt{TOTAL}), nationals (\texttt{NAT}), foreigners (\texttt{FOR}) and some subgroups we do not use. Two problems have to be solved before merging it with the ESS.
+\begin{itemize}
+\item Counts below the reliability threshold are suppressed (flag \texttt{u}). When the number of foreigners is missing but the total and the number of nationals are available, we compute the foreigners as the difference.
+\item Eurostat uses the NUTS 2024 classification, while the ESS uses older codes for some regions. For Portugal and the Netherlands we add rows with the old codes, aggregating the new regions.
+\end{itemize}
+NUTS-3 regions of the ESS are not in the Eurostat file (the LFS is not reliable at that level): they take the value of their NUTS-2 region.
+
+\Rtitle{share of foreign citizens by region (Eurostat LFS 2023)}
+<<eurostat>>=
+eu  <- read.csv("../data/raw/eurostat_foreigners.csv")
+geo <- unique(eu$geo)
+cnt <- function(cit) {             # counts for one citizenship, by geo
+  x <- eu[eu$citizen == cit, ]
+  setNames(x$OBS_VALUE, x$geo)[geo]
+}
+eu.w <- data.frame(geo = geo, TOTAL = cnt("TOTAL"), NAT = cnt("NAT"),
+                   FOR = cnt("FOR"))
+# ESS codes (NUTS 2016/2021) built from the NUTS 2024 regions
+old <- function(new.codes, old.code) {
+  x <- eu.w[eu.w$geo %in% new.codes, c("TOTAL", "NAT", "FOR")]
+  data.frame(geo = old.code, t(colSums(x)))
+}
+eu.w <- rbind(eu.w, old("PT19", "PT16"), old(c("PT1A", "PT1B"), "PT17"),
+              old("PT1C", "PT18"), old("NL35", "NL31"), old("NL36", "NL33"))
+# suppressed counts of foreigners: total minus nationals
+eu.w$for_share <- with(eu.w, ifelse(!is.na(FOR), FOR, TOTAL - NAT) / TOTAL)
+share <- setNames(eu.w$for_share, eu.w$geo)
+@
+
+\Rtitle{matching the ESS regions: same code, else NUTS-2 parent, else NUTS-1 parent}
+<<match>>=
+ess  <- read.csv("../data/external/ESS11e04_2-subset.csv")
+regs <- unique(ess[, c("cntry", "region")])
+regs$for_share <- ifelse(!is.na(share[regs$region]), share[regs$region],
+                  ifelse(!is.na(share[substr(regs$region, 1, 4)]),
+                         share[substr(regs$region, 1, 4)],
+                         share[substr(regs$region, 1, 3)]))
+table(regs$cntry[is.na(regs$for_share)])   # regions without Eurostat data
+@
+The United Kingdom (no longer in the EU Labour Force Survey), Israel, Montenegro and Ukraine have no Eurostat data and are excluded.
+
+\subsection{The analysis file}
+\Rtitle{selection of the sample and construction of the variables}
+<<ess-prep>>=
+library(dplyr)
+d <- ess |>
+  filter(brncntr == 1, agea >= 18, agea < 999) |>
+  mutate(across(c(imbgeco, imueclt, imwbcnt), ~ ifelse(.x > 10, NA, .x)),
+         n_ok   = (!is.na(imbgeco)) + (!is.na(imueclt)) + (!is.na(imwbcnt)),
+         att    = ifelse(n_ok >= 2,
+                         rowMeans(cbind(imbgeco, imueclt, imwbcnt),
+                                  na.rm = TRUE), NA),
+         eduyrs = ifelse(eduyrs > 50, NA, pmin(eduyrs, 25)),
+         edu_c  = eduyrs - 13,
+         female = as.integer(gndr == 2),
+         age10  = (agea - 50) / 10,
+         urban  = cut(domicil, breaks = c(0, 2, 3, 5),
+                      labels = c("city", "town", "rural")),
+         reg    = paste(cntry, region, sep = "_")) |>
+  filter(!is.na(att), !is.na(eduyrs), gndr %in% 1:2, !is.na(urban)) |>
+  left_join(regs, by = c("cntry", "region")) |>
+  filter(!is.na(for_share)) |>
+  mutate(for10 = 10 * for_share)        # units of 10 percentage points
+nj <- table(d$reg)
+c(respondents = nrow(d), regions = length(nj),
+  countries = length(unique(d$cntry)))
+@
+The same steps are in the function \texttt{build\_ess\_attitudes()} of \path{R/clean_data.R}, used by the scripts in \path{analysis/21-ess-data}.
+
+Do the three items measure the same thing? Cronbach's $\alpha$,
+\[
+\alpha=\frac{k}{k-1}\left(1-\frac{\sum_{i=1}^k s^2_i}{s^2_{\text{tot}}}\right),
+\]
+where $s^2_i$ is the variance of item $i$ and $s^2_{\text{tot}}$ the variance of the sum of the $k$ items, is close to one when the items are strongly correlated.
+
+\Rtitle{reliability of the score and number of respondents per region}
+<<alpha>>=
+X <- na.omit(d[, c("imbgeco", "imueclt", "imwbcnt")])
+alpha <- 3/2 * (1 - sum(apply(X, 2, var)) / var(rowSums(X)))
+alpha
+summary(as.numeric(nj))
+sort(nj)[1:6]
+@
+With $\alpha=\Sexpr{round(alpha,2)}$ the three items can be summarised by their mean. The \Sexpr{format(nrow(d), big.mark=",")} respondents live in \Sexpr{length(nj)} regions of \Sexpr{length(unique(d$cntry))} countries. The median region has \Sexpr{round(median(nj))} respondents, but \Sexpr{sum(nj<20)} regions have fewer than 20 and \Sexpr{sum(nj<10)} fewer than 10; Melilla, the Spanish city in North Africa, has a single respondent.
+
+<<ess-descr, echo=FALSE, fig.width=9, fig.height=4, fig.cap="Left: mean attitude by years of education (the size of the points is proportional to the square root of the number of respondents; dashed line: least squares fit). Right: distribution of the number of respondents per region (log scale).">>=
+par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+m.edu <- tapply(d$att, d$eduyrs, mean)
+n.edu <- tapply(d$att, d$eduyrs, length)
+plot(as.numeric(names(m.edu)), m.edu, pch = 19, cex = sqrt(n.edu) / 20,
+     xlab = "Years of education", ylab = "Mean attitude (0-10)")
+abline(lm(att ~ eduyrs, data = d), col = "red", lty = 2)
+hist(log10(as.numeric(nj)), breaks = 30, col = "grey80", border = "white",
+     xlab = "Respondents per region", main = "", xaxt = "n")
+axis(1, at = 0:3, labels = c(1, 10, 100, 1000))
+@
+Figure~\ref{fig:ess-descr} shows a clear and almost linear education gradient and the very skewed distribution of the regional sample sizes.
+
+\section{How much do regions differ? The null model}
+The simplest hierarchical model has no covariates:
+\[
+y_{ij} = \alpha_j + \varepsilon_{ij}, \qquad \varepsilon_{ij}\sim \mathcal{N}(0,\sigma^2_\varepsilon),
+\qquad \alpha_j \sim \mathcal{N}(\gamma_{00},\sigma^2_\alpha),
+\]
+where $y_{ij}$ is the attitude of respondent $i$ in region $j$. The regional means $\alpha_j$ are random draws from a normal distribution with mean $\gamma_{00}$ (the ``average European region'') and variance $\sigma^2_\alpha$.
+
+\Rtitle{null model}
+<<null>>=
+library(lme4)
+ctrl <- lmerControl(optimizer = "bobyqa")
+m0 <- lmer(att ~ 1 + (1 | reg), data = d, control = ctrl)
+VarCorr(m0)
+vc0 <- as.data.frame(VarCorr(m0))$vcov
+icc <- vc0[1] / sum(vc0)
+icc
+@
+The intraclass correlation coefficient
+\[
+\rho^{IC}=\frac{\hat\sigma^2_\alpha}{\hat\sigma^2_\alpha+\hat\sigma^2_\varepsilon}
+=\frac{\Sexpr{round(vc0[1],2)}}{\Sexpr{round(vc0[1],2)}+\Sexpr{round(vc0[2],2)}}=\Sexpr{round(icc,3)}
+\]
+says that about \Sexpr{round(100*icc)}\% of the variability of attitudes lies between regions. Part of it is, as we will see, variability between countries.
+
+\section{Estimating regional means: shrinkage}
+Suppose we want to estimate the mean attitude in each region, $\theta_j$. There are three possibilities.
+\begin{itemize}
+\item \textbf{No pooling}: $\hat\theta_j=\bar y_j$, the sample mean of the region. It is unbiased, but its variance $\sigma^2_\varepsilon/n_j$ is huge when $n_j$ is small: Melilla's estimate is the answer of one person.
+\item \textbf{Complete pooling}: $\hat\theta_j=\bar y$, the overall mean. Its variance is small, but it ignores the heterogeneity between regions (ICC $=\Sexpr{round(icc,2)}$).
+\item \textbf{Partial pooling}: a compromise between the two.
+\end{itemize}
+
+\subsection{The James--Stein and empirical Bayes estimators}
+When $J\geq 4$ group means have a \emph{common} sampling variance $\sigma^2/n$, the James--Stein estimator
+\[
+\hat\theta_j^{JS}=\bar y + \left(1-\frac{(J-3)\,\sigma^2/n}{\sum_{j}(\bar y_j-\bar y)^2}\right)(\bar y_j-\bar y)
+\]
+has a smaller total mean squared error than the sample means, whatever the true $\theta_j$'s: each mean is pulled towards $\bar y$ by the same proportion. With \emph{unequal} $n_j$ we would like to shrink more the means based on few observations. The empirical Bayes generalisation \cite{Efron1975} does exactly this:
+\[
+\hat\theta_j^{EB}=\bar y + (1-B_j)(\bar y_j-\bar y),
+\qquad
+B_j=\frac{\sigma^2_\varepsilon/n_j}{\sigma^2_\varepsilon/n_j+\tau^2},
+\]
+where $B_j$ is the \emph{shrinkage factor} and $\tau^2$ the variance of the true regional means. $B_j$ compares the sampling variance of $\bar y_j$ with the variance of the true means: when $\bar y_j$ is imprecise ($n_j$ small) or regions are similar ($\tau^2$ small), $B_j$ is close to one and the estimate is pulled towards $\bar y$.
+
+We estimate $\sigma^2_\varepsilon$ with the pooled within-region variance and $\tau^2$ by the method of moments: the variance of the observed means is the variance of the true means plus the average sampling variance.
+
+\Rtitle{empirical Bayes estimates of the regional means}
+<<js>>=
+reg.stats <- d |>
+  group_by(reg, cntry) |>
+  summarise(n = n(), ybar = mean(att), s2 = var(att),
+            for_share = first(for_share), .groups = "drop")
+J        <- nrow(reg.stats)
+ybar.all <- mean(d$att)
+sig2 <- sum((reg.stats$n - 1) * reg.stats$s2, na.rm = TRUE) / (nrow(d) - J)
+tau2 <- max(0, var(reg.stats$ybar) - mean(sig2 / reg.stats$n))
+reg.stats <- reg.stats |>
+  mutate(B  = (sig2 / n) / (sig2 / n + tau2),
+         js = ybar.all + (1 - B) * (ybar - ybar.all))
+c(sigma2 = sig2, tau2 = tau2)
+@
+
+\subsection{Empirical Bayes and the random-intercept model}
+The random-intercept model \emph{is} the model behind the empirical Bayes estimator. The predicted intercepts of the null model, $\hat\gamma_{00}+\hat u_j$, have the same form as $\hat\theta_j^{EB}$, with $\gamma_{00}$, $\sigma^2_\alpha$ and $\sigma^2_\varepsilon$ estimated by REML instead of the method of moments.
+
+\Rtitle{empirical Bayes estimates vs predicted intercepts of the null model}
+<<js-vs-lmer>>=
+reg.stats$pp <- coef(m0)$reg[reg.stats$reg, "(Intercept)"]
+cor(reg.stats$js, reg.stats$pp)
+reg.stats |> filter(n < 10) |> select(reg, n, ybar, B, js, pp)
+@
+The two estimates are practically identical ($\hat\tau^2=\Sexpr{round(tau2,2)}$ vs $\hat\sigma^2_\alpha=\Sexpr{round(vc0[1],2)}$). Melilla's respondent gave a score of \Sexpr{round(reg.stats$ybar[reg.stats$reg=="ES_ES64"],1)}; with $B_j=\Sexpr{round(reg.stats$B[reg.stats$reg=="ES_ES64"],2)}$, the estimate of the regional mean is \Sexpr{round(reg.stats$pp[reg.stats$reg=="ES_ES64"],1)}, much closer to the overall mean \Sexpr{round(ybar.all,1)}.
+
+<<shrink-plot, echo=FALSE, fig.width=10, fig.height=4, out.width="\\textwidth", fig.cap="Regional means against the number of respondents. Left: sample means (no pooling); centre: predicted intercepts of the null model (partial pooling), with the movement of the regions with fewer than 30 respondents (open circles: sample means); right: shrinkage factor $B_j$. Dashed line: overall mean.">>=
+par(mfrow = c(1, 3), mar = c(4, 4, 2, 1))
+yl <- range(reg.stats$ybar)
+small <- reg.stats$n < 30
+plot(reg.stats$n, reg.stats$ybar, log = "x", ylim = yl, pch = 20,
+     xlab = "Respondents in region (log scale)", ylab = "Mean attitude",
+     main = "No pooling")
+abline(h = mean(d$att), lty = 2, col = "red")
+plot(reg.stats$n, reg.stats$pp, log = "x", ylim = yl, pch = 20,
+     xlab = "Respondents in region (log scale)", ylab = "Mean attitude",
+     main = "Partial pooling")
+segments(reg.stats$n[small], reg.stats$ybar[small],
+         reg.stats$n[small], reg.stats$pp[small], col = "grey60")
+points(reg.stats$n[small], reg.stats$ybar[small], pch = 1, col = "grey40")
+abline(h = mean(d$att), lty = 2, col = "red")
+plot(reg.stats$n, reg.stats$B, log = "x", pch = 20, ylim = c(0, 1),
+     xlab = "Respondents in region (log scale)",
+     ylab = expression("Shrinkage factor " * B[j]), main = "Shrinkage")
+curve((sig2 / x) / (sig2 / x + tau2), add = TRUE, col = "blue")
+@
+Figure~\ref{fig:shrink-plot} shows that the extreme sample means all belong to small regions, and that shrinkage removes them. The share of the distance $\bar y_j-\bar y$ that is kept, $1-B_j$, is \Sexpr{round(100*tau2/(tau2+sig2/5))}\% for a region with 5 respondents, \Sexpr{round(100*tau2/(tau2+sig2/20))}\% with 20 and \Sexpr{round(100*tau2/(tau2+sig2/200))}\% with 200: large regions keep their own mean.
+
+\section{Adding education}
+We now add years of education as an individual-level covariate, with a common slope:
+\[
+y_{ij}=\alpha_j+\beta\,\mathtt{edu}_{ij}+\varepsilon_{ij},\qquad
+\alpha_j\sim\mathcal{N}(\gamma_{00},\sigma^2_\alpha).
+\]
+Again we can ignore the regions (complete pooling), give each region its own fixed intercept (no pooling) or treat the intercepts as random (partial pooling).
+
+\Rtitle{complete pooling, no pooling, partial pooling}
+<<three-models>>=
+pool     <- lm(att ~ edu_c, data = d)                     # complete pooling
+unpool   <- lm(att ~ edu_c + factor(reg) - 1, data = d)   # no pooling
+partpool <- lmer(att ~ edu_c + (1 | reg), data = d,       # partial pooling
+                 control = ctrl)
+c(pool = coef(pool)[2], unpool = coef(unpool)["edu_c"],
+  partpool = fixef(partpool)[2])
+@
+Accounting for regions, the effect of education decreases by about \Sexpr{round(100*(1-fixef(partpool)[2]/coef(pool)[2]))}\%: part of the pooled association is \emph{between regions}, because more educated regions (urban and richer) are also more open. Within regions, no pooling and partial pooling give practically the same slope: with so many respondents, the estimate of $\beta$ is driven by the large regions, where the two methods agree.
+
+\Rtitle{which model? likelihood ratio tests}
+<<lrt>>=
+partpool.ml <- update(partpool, REML = FALSE)   # ML, to compare with lm()
+anova(partpool.ml, pool)
+anova(partpool.ml, unpool)
+bic <- BIC(pool, partpool.ml, unpool)
+bic
+@
+The likelihood ratio test prefers partial pooling to complete pooling, and no pooling to partial pooling. However, the no-pooling model has \Sexpr{length(coef(unpool))} parameters against 4, and BIC, which penalises them, clearly prefers partial pooling (\Sexpr{format(round(bic["partpool.ml","BIC"]), big.mark=",")} vs \Sexpr{format(round(bic["unpool","BIC"]), big.mark=",")}). And would we trust a regional intercept based on one respondent?
+
+<<eight-regions, echo=FALSE, fig.width=10, fig.height=5.5, out.width="\\textwidth", fig.cap="Education and attitude in eight regions. Red dashed line: complete pooling; blue dashed line: no pooling; black line: partial pooling. Top: small regions; bottom: large regions.">>=
+display8 <- c("ES_ES23", "FI_FI200", "HU_HU233", "SI_SI038",
+              "IT_ITC", "DE_DE1", "FR_FR10", "PL_PL91")
+labs8 <- c("La Rioja (ES)", "Aland (FI)", "Tolna (HU)",
+           "Primorsko-notranjska (SI)", "Nord-Ovest (IT)",
+           "Baden-Wurttemberg (DE)", "Ile-de-France (FR)",
+           "Warszawski stoleczny (PL)")
+a.hat.M <- coef(partpool)$reg[, "(Intercept)"]
+names(a.hat.M) <- rownames(coef(partpool)$reg)
+b.hat.M <- fixef(partpool)["edu_c"]
+a.unp   <- coef(unpool)[paste0("factor(reg)", display8)]
+par(mfrow = c(2, 4), mar = c(4, 4, 3, 1))
+for (k in seq_along(display8)) {
+  j  <- display8[k]
+  dj <- d[d$reg == j, ]
+  plot(jitter(dj$eduyrs), dj$att, pch = 20, col = "grey50",
+       xlim = c(5, 25), ylim = c(0, 10),
+       xlab = "Years of education", ylab = "Attitude",
+       main = paste0(labs8[k], "\nn = ", nrow(dj)), cex.main = 0.95)
+  curve(coef(pool)[1] + coef(pool)[2] * (x - 13),
+        lty = 2, col = "red", add = TRUE, lwd = 1.5)
+  curve(a.unp[k] + coef(unpool)["edu_c"] * (x - 13),
+        lty = 2, col = "blue", add = TRUE, lwd = 1.5)
+  curve(a.hat.M[j] + b.hat.M * (x - 13), col = "black", add = TRUE, lwd = 1.5)
+}
+@
+Figure~\ref{fig:eight-regions} shows the three fitted lines in eight regions. In the large regions (bottom row) the partial pooling line coincides with the no-pooling one. In the small ones (top row) it lies between the no-pooling line, which follows the few observations, and the complete pooling line.
+
+\section{Does the education gradient vary across regions? Random slopes}
+Labour-market competition and socialisation need not work in the same way everywhere. We let both the intercept and the slope of education vary by region:
+\[
+y_{ij}=\beta_{0j}+\beta_{1j}\,\mathtt{edu}_{ij}+\varepsilon_{ij},\quad
+\begin{pmatrix}\beta_{0j}\\ \beta_{1j}\end{pmatrix}\sim
+\mathcal{N}\left(\begin{pmatrix}\gamma_{00}\\ \gamma_{10}\end{pmatrix},
+\begin{pmatrix}\sigma^2_{\beta_0} & \rho\,\sigma_{\beta_0}\sigma_{\beta_1}\\
+\rho\,\sigma_{\beta_0}\sigma_{\beta_1} & \sigma^2_{\beta_1}\end{pmatrix}\right).
+\]
+
+\Rtitle{random intercept and random slope of education}
+<<slopes>>=
+partpool.s <- lmer(att ~ edu_c + (1 + edu_c | reg), data = d,
+                   control = ctrl)
+fixef(partpool.s)
+VarCorr(partpool.s)
+sd.b1 <- attr(VarCorr(partpool.s)$reg, "stddev")["edu_c"]
+anova(partpool.s, partpool)          # anova() refits both models by ML
+@
+The random slope significantly improves the fit\footnote{The likelihood ratio test of a variance component is conservative, because under the null hypothesis $\sigma^2_{\beta_1}=0$ lies on the boundary of the parameter space; here the result is clear-cut anyway.}. The average slope is \Sexpr{round(fixef(partpool.s)[2],3)} points per year of education, and 95\% of the regions have a slope between \Sexpr{round(fixef(partpool.s)[2]-1.96*sd.b1,2)} and \Sexpr{round(fixef(partpool.s)[2]+1.96*sd.b1,2)}: positive almost everywhere, but of very different intensity. Ten years of education are worth \Sexpr{round(10*(fixef(partpool.s)[2]-1.96*sd.b1),1)} points of the 0--10 scale in the regions with the weakest gradient and \Sexpr{round(10*(fixef(partpool.s)[2]+1.96*sd.b1),1)} in those with the strongest.
+
+No pooling is even less feasible for slopes than for intercepts: a slope estimated on a dozen respondents with similar education is pure noise.
+
+\Rtitle{no-pooling vs partial pooling regional slopes}
+<<np-slopes>>=
+np.slopes <- d |> group_by(reg) |> filter(n() >= 3, sd(eduyrs) > 0) |>
+  summarise(n = n(), b = coef(lm(att ~ edu_c))[2])
+pp.slopes <- coef(partpool.s)$reg[np.slopes$reg, "edu_c"]
+rbind(no.pooling = range(np.slopes$b), partial.pooling = range(pp.slopes))
+@
+<<slopes-plot, echo=FALSE, fig.width=9, fig.height=3.6, fig.cap="Regional slopes of education against the number of respondents: separate regressions (no pooling, left) and random-slope model (partial pooling, right). Dashed line: average slope.">>=
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+yl <- range(np.slopes$b)
+plot(np.slopes$n, np.slopes$b, log = "x", pch = 20, ylim = yl,
+     xlab = "Respondents in region (log scale)", ylab = "Slope of education",
+     main = "No pooling")
+abline(h = fixef(partpool.s)[2], lty = 2, col = "red")
+plot(np.slopes$n, pp.slopes, log = "x", pch = 20, ylim = yl,
+     xlab = "Respondents in region (log scale)", ylab = "Slope of education",
+     main = "Partial pooling")
+abline(h = fixef(partpool.s)[2], lty = 2, col = "red")
+@
+The separate regressions give slopes from \Sexpr{round(min(np.slopes$b),2)} to \Sexpr{round(max(np.slopes$b),2)}, with the classic funnel shape of Figure~\ref{fig:slopes-plot}: the extreme values are in small regions. The partial pooling slopes range from \Sexpr{round(min(pp.slopes),2)} to \Sexpr{round(max(pp.slopes),2)}.
+
+\section{Group-level predictors and the target of shrinkage}
+So far every region has been shrunk towards the \emph{same} value $\gamma_{00}$, the ``average European region''. With a group-level predictor $z_j$ the intercept becomes
+\[
+\beta_{0j}=\gamma_{00}+\gamma_{01}z_j+u_{0j},\qquad u_{0j}\sim\mathcal{N}(0,\sigma^2_{\beta_0}).
+\]
+Two things change.
+\begin{itemize}
+\item The \textbf{target} of shrinkage: each region is pulled towards its own prediction $\gamma_{00}+\gamma_{01}z_j$, that is, towards regions with a similar $z_j$.
+\item The \textbf{strength} of shrinkage: if $z_j$ explains part of the differences between regions, $\sigma^2_{\beta_0}$ decreases, so that
+$B_j=(\sigma^2_\varepsilon/n_j)/(\sigma^2_\varepsilon/n_j+\sigma^2_{\beta_0})$ increases. We rely more on the model prediction because it is a better prediction.
+\end{itemize}
+Our $z_j$ is the share of foreign citizens in the regional labour force, measured in units of 10 percentage points (\texttt{for10}). We first add the controls (model A), then the share (model B), and finally country fixed effects (model C), which compare regions within the same country.
+
+\Rtitle{adding the share of foreign citizens and country effects}
+<<grouplevel>>=
+mA <- lmer(att ~ edu_c + age10 + female + urban + (1 + edu_c | reg),
+           data = d, control = ctrl)
+mB <- update(mA, . ~ . + for10)            # + share of foreign citizens
+mC <- update(mB, . ~ . + cntry)            # + country fixed effects
+round(coef(summary(mB)), 3)
+sd.int <- sapply(list(A = mA, B = mB, C = mC), function(m)
+  attr(VarCorr(m)$reg, "stddev")["(Intercept)"])
+red.B <- 1 - sd.int[2]^2 / sd.int[1]^2
+red.C <- 1 - sd.int[3]^2 / sd.int[1]^2
+@
+\begin{table}[htbp]
+\centering
+\caption{Random-intercept standard deviation and effect of the share of foreign citizens.}
+\small
+\begin{tabular}{lccc}
+\toprule
+& A: no $z_j$ & B: + share & C: + share + country \\
+\midrule
+$\hat\sigma_{\beta_0}$ & \Sexpr{round(sd.int[1],3)} & \Sexpr{round(sd.int[2],3)} & \Sexpr{round(sd.int[3],3)} \\
+Intercept variance explained & -- & \Sexpr{round(100*red.B)}\% & \Sexpr{round(100*red.C)}\% \\
+Effect of share (+10 pp) & -- & \Sexpr{round(fixef(mB)["for10"],2)} & \Sexpr{round(fixef(mC)["for10"],2)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Older respondents and people living in towns and rural areas are less favourable, women slightly more. A region with 10 more percentage points of foreign citizens in its labour force has an average attitude \Sexpr{round(fixef(mB)["for10"],2)} points higher: more immigrants, more favourable natives, in line with the contact hypothesis rather than group threat. But at this level of aggregation the share largely reflects the concentration of immigrants in large, dynamic metropolitan areas, and it explains only \Sexpr{round(100*red.B)}\% of the variance of the intercepts. Most regional heterogeneity is \emph{between countries}: with country effects \Sexpr{round(100*red.C)}\% is explained, each region is shrunk towards the mean of its own country, and the effect of the share within countries is weaker (\Sexpr{round(fixef(mC)["for10"],2)}).
+
+<<target-plot, echo=FALSE, fig.width=10, fig.height=4.5, out.width="\\textwidth", fig.cap="Regional intercepts (adjusted for education and controls) against the share of foreign citizens. Open circles: no pooling; black points: partial pooling, regions with fewer than 30 respondents; grey points: other regions; red line: shrinkage target.">>=
+unpoolA <- lm(att ~ factor(reg) + edu_c + age10 + female + urban - 1, data = d)
+a.np <- coef(unpoolA)[paste0("factor(reg)", reg.stats$reg)]
+z    <- reg.stats$for_share * 10
+a.A  <- coef(mA)$reg[reg.stats$reg, "(Intercept)"]
+a.B  <- coef(mB)$reg[reg.stats$reg, "(Intercept)"] + fixef(mB)["for10"] * z
+small <- reg.stats$n < 30
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+for (k in 1:2) {
+  a.pp <- if (k == 1) a.A else a.B
+  plot(100 * reg.stats$for_share, a.np, type = "n",
+       xlab = "Foreign citizens in regional labour force (%)",
+       ylab = "Region intercept",
+       main = if (k == 1) "Without group-level predictor"
+              else "With share of foreign citizens")
+  points(100 * reg.stats$for_share[small], a.np[small], pch = 1, col = "grey40")
+  segments(100 * reg.stats$for_share[small], a.np[small],
+           100 * reg.stats$for_share[small], a.pp[small], col = "grey60")
+  points(100 * reg.stats$for_share, a.pp, pch = 20,
+         col = ifelse(small, "black", "grey70"))
+  if (k == 1) abline(h = fixef(mA)[1], col = "red", lwd = 2)
+  else abline(a = fixef(mB)[1], b = fixef(mB)["for10"] / 10,
+              col = "red", lwd = 2)
+}
+@
+Figure~\ref{fig:target-plot} shows how the group-level predictor changes the target: without it the small regions are pulled towards a horizontal line; with it, towards the regression line on the share of foreign citizens.
+
+\section{Does the education gradient depend on context? Cross-level interaction}
+If labour-market competition drives the education gradient, the gap between low- and high-educated natives should be larger where immigrants are more numerous. This is a \emph{cross-level interaction}: a group-level predictor explains the variation of an individual-level slope,
+\[
+\beta_{1j}=\gamma_{10}+\gamma_{11}z_j+u_{1j}.
+\]
+
+\Rtitle{cross-level interaction between education and the share of foreign citizens}
+<<cross-level>>=
+mD <- lmer(att ~ edu_c * for10 + age10 + female + urban +
+             (1 + edu_c | reg), data = d, control = ctrl)
+round(coef(summary(mD)), 3)
+mB.ml <- update(mB, REML = FALSE); mD.ml <- update(mD, REML = FALSE)
+anova(mB.ml, mD.ml)
+sd.slope <- attr(VarCorr(mD)$reg, "stddev")["edu_c"]
+@
+The interaction is positive and significant: 10 more percentage points of foreign citizens increase the slope of education by \Sexpr{round(fixef(mD)["edu_c:for10"],3)}, about \Sexpr{round(100*fixef(mD)["edu_c:for10"]/fixef(mD)["edu_c"])}\% of the average slope. The direction is the one predicted by labour-market competition. However, the share of foreign citizens explains little of the variability of the slopes: their standard deviation goes from \Sexpr{round(attr(VarCorr(mB)$reg,"stddev")["edu_c"],3)} to \Sexpr{round(sd.slope,3)}.
+
+\section{Caveats}
+\begin{itemize}
+\item \textbf{Measurement error in $z_j$}. The Eurostat estimates are flagged as unreliable for many small regions, and NUTS-3 regions take the value of their NUTS-2 region. Measurement error in a predictor attenuates its estimated coefficient.
+\item \textbf{Regions are not comparable units}. The NUTS level differs by country: the five Italian macro-areas have millions of inhabitants, Croatian counties tens of thousands.
+\item \textbf{Survey design}. We have not used the ESS weights (\texttt{anweight}) or the design variables (\texttt{stratum}, \texttt{psu}).
+\item A natural extension is a \textbf{three-level model} (individuals in regions in countries), with random country effects instead of the fixed ones of model C: \texttt{(1 | cntry) + (1 + edu\_c | reg)}.
+\end{itemize}
+
+\section*{Exercises}
+\begin{enumerate}
+\item Fit the three-level model \texttt{att $\sim$ edu\_c + age10 + female + urban + for10 + (1 | cntry) + (1 + edu\_c | reg)}. How is the variance of the intercepts divided between countries and regions? How does the effect of the share compare with models B and C?
+\item The variable \texttt{mnactic} records the main activity of all respondents. Following \cite{Hainmueller2007}, estimate the education gradient separately for respondents in paid work and for those out of the labour force. Is the gradient weaker among the latter, as labour-market competition would predict?
+\item Replace the attitude score with each of the three items in turn. Is the effect of education the same on the economic (\texttt{imbgeco}) and on the cultural (\texttt{imueclt}) item?
+\end{enumerate}
+
+\appendix
+\section*{Appendix: variables used}
+\begin{center}
+\begin{tabular}{lp{10.5cm}}
+\hline
+\verb@cntry@ & country (ISO code) \\
+\verb@region@ & region of residence (NUTS code; level in \verb@regunit@) \\
+\verb@imbgeco@ & immigration bad (0) or good (10) for the country's economy \\
+\verb@imueclt@ & the country's cultural life is undermined (0) or enriched (10) by immigrants \\
+\verb@imwbcnt@ & immigrants make the country a worse (0) or better (10) place to live \\
+\verb@brncntr@ & born in the country: 1 = yes, 2 = no \\
+\verb@gndr@ & gender: 1 = male, 2 = female \\
+\verb@agea@ & age in years (999 = not available) \\
+\verb@domicil@ & area: 1 = big city, 2 = suburbs of a big city, 3 = town or small city, 4 = country village, 5 = farm or home in the countryside \\
+\verb@eduyrs@ & years of full-time education completed \\
+\hline
+\end{tabular}
+\end{center}
+In all items, codes 7, 8, 9 (or 77, 88, 99, 999) are refusals, ``don't know'' and no answer, and are set to missing. The complete description of the 35 variables of the subset is in \path{data/codebooks/ESS11e04_2-subset_codebook.html}.
+
+\begin{thebibliography}{9}
+\bibitem{Allport1954} Allport, G.W. (1954). \emph{The Nature of Prejudice}. Cambridge, MA: Addison-Wesley.
+\bibitem{Efron1975} Efron, B. and Morris, C. (1975). Data analysis using Stein's estimator and its generalizations. \emph{Journal of the American Statistical Association}, 70(350), 311--319.
+\bibitem{ESS11} European Social Survey European Research Infrastructure (ESS ERIC) (2026). \emph{ESS11 -- integrated file, edition 4.2} [data set]. Sikt -- Norwegian Agency for Shared Services in Education and Research. \url{https://doi.org/10.21338/ess11e04_2}
+\bibitem{Hainmueller2007} Hainmueller, J. and Hiscox, M.J. (2007). Educated preferences: explaining attitudes toward immigration in Europe. \emph{International Organization}, 61(2), 399--442.
+\bibitem{Quillian1995} Quillian, L. (1995). Prejudice as a response to perceived group threat: population composition and anti-immigrant and racial prejudice in Europe. \emph{American Sociological Review}, 60(4), 586--611.
+\end{thebibliography}
+\end{document}

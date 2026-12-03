@@ -4,7 +4,10 @@
 data/
 ├── raw/          original files, never modified
 ├── processed/    clean data sets, created by analysis/*/01-import.R
-└── codebooks/    descriptions of the variables
+├── codebooks/    descriptions of the variables
+└── external/     large or non-redistributable files downloaded by the user
+                  (IPUMS USA, ANES, ISTAT boundaries, ESS, VAERS, DHS):
+                  see external/README.md
 ```
 
 | Data set | Raw file | Codebook | Processed files |
@@ -12,6 +15,12 @@ data/
 | NLSY79 marriage durations | `raw/divorce_NLSY.csv` | [`codebooks/NLSY_divorce_codebook.md`](codebooks/NLSY_divorce_codebook.md) (also [`.csv`](codebooks/NLSY_divorce_codebook.csv)) | `processed/nlsy_divorce_clean.rds` |
 | Winter Olympics 1968-2014 | `raw/WinterOlympics.csv` | [`codebooks/WinterOlympics_codebook.md`](codebooks/WinterOlympics_codebook.md) (also [`.csv`](codebooks/WinterOlympics_codebook.csv)) | `processed/olympics_first_gold_clean.rds`, `processed/olympics_spells_clean.rds` |
 | Zenica penalty takers (2026) | `raw/zenica_penalties.csv` | [`codebooks/zenica_penalties_codebook.md`](codebooks/zenica_penalties_codebook.md) | `processed/zenica_penalties_clean.rds` |
+| US presidential election 2016 | `raw/anes2016_mrp.csv`, `raw/us_pres_2012_2016_state.csv`, `raw/poststrat_acs2016.csv` | [`codebooks/us_election_2016_codebook.md`](codebooks/us_election_2016_codebook.md) | `processed/election2016_clean.rds` |
+| US presidential election 2024 | `raw/anes2024_state.csv`, `raw/us_pres_2020_2024_state.csv` | [`codebooks/us_election_2024_codebook.md`](codebooks/us_election_2024_codebook.md) | `processed/election2024_clean.rds` |
+| Veneto municipalities, mortality 2018 | `raw/Mortality_mun_Veneto_2018.csv` | [`codebooks/veneto_mortality_codebook.md`](codebooks/veneto_mortality_codebook.md) | `processed/veneto_mortality_clean.rds`, `processed/veneto_municipalities_clean.rds` |
+| ESS Round 11, attitudes towards immigrants | `external/ESS11e04_2-subset.csv` (**not in the repository**), `raw/eurostat_foreigners.csv` | [`codebooks/ess11_codebook.md`](codebooks/ess11_codebook.md), [`codebooks/ESS11e04_2-subset_codebook.html`](codebooks/ESS11e04_2-subset_codebook.html), [`codebooks/ess11_region_names.csv`](codebooks/ess11_region_names.csv) | `processed/ess_attitudes_clean.rds` (not in git) |
+| VAERS 2021, adverse events after COVID-19 vaccination | `external/VAERS_SUBSET.csv` (**not in the repository**) | [`codebooks/vaers_codebook.md`](codebooks/vaers_codebook.md) | `processed/vaers_clean.rds` (not in git) |
+| Contraceptive histories, Indonesia DHS 1997 | `external/contracept.csv` (**not in the repository**) | [`codebooks/contracept_codebook.md`](codebooks/contracept_codebook.md) | `processed/contracept_clean.rds` (not in git) |
 | IDEA Giovani (2004) | `raw/IDEA_TOT.csv` | [`codebooks/IDEA_TOT_codebook.md`](codebooks/IDEA_TOT_codebook.md) (also [`.csv`](codebooks/IDEA_TOT_codebook.csv)) | `processed/idea_jobs_clean.rds`, `processed/idea_leaving_home_clean.rds` |
 
 ---
@@ -139,3 +148,119 @@ Bayesian Beta-binomial model.
 - **Processed data:** `processed/zenica_penalties_clean.rds`, created by
   `analysis/10-zenica-data/01-import.R` with `build_zenica()`.
 
+---
+
+## US presidential election 2016
+
+ANES 2016 pre-election survey (2,946 respondents with a two-party vote
+intention), certified state results 2012-2016, and a post-stratification
+table of eligible adults by state, sex, age, race and education from the
+2016 American Community Survey. Used for multilevel logistic models and
+multilevel regression and post-stratification (MRP).
+
+- **Raw data:** `raw/anes2016_mrp.csv`, `raw/us_pres_2012_2016_state.csv`,
+  `raw/poststrat_acs2016.csv`; see the
+  [codebook](codebooks/us_election_2016_codebook.md).
+- **The IPUMS USA microdata used to build the post-stratification table are
+  not in the repository**: to rebuild it, download the 2016 ACS extract from
+  <https://usa.ipums.org> (free registration) into `external/` and follow
+  `analysis/14-us-election-data/00-prepare-from-ipums-anes.R`.
+- **Processed data:** `processed/election2016_clean.rds`, created by
+  `analysis/14-us-election-data/01-import.R`.
+
+---
+
+## US presidential election 2024
+
+ANES 2024 pre-election survey (preliminary release: 2,490 respondents with a
+two-party vote) and state results 2020-2024. Used for James-Stein and
+multilevel estimates of the Harris share by state.
+
+- **Raw data:** `raw/anes2024_state.csv` (an extract of the ANES file, which
+  is not in the repository) and `raw/us_pres_2020_2024_state.csv`; see the
+  [codebook](codebooks/us_election_2024_codebook.md).
+- **Processed data:** `processed/election2024_clean.rds`, created by
+  `analysis/19-us-election-2024-data/01-import.R`.
+
+---
+
+## Veneto municipalities, mortality 2018
+
+Deaths and population by municipality (563) and age class, Veneto 2018. Used
+for small area estimation of mortality: Poisson and negative binomial GLMMs
+and the spatial BYM2 model.
+
+- **Raw data:** `raw/Mortality_mun_Veneto_2018.csv` (latin-1); see the
+  [codebook](codebooks/veneto_mortality_codebook.md). **The population
+  counts are not consistent with the resident population** (see "Known
+  problems" in the codebook).
+- **Processed data:** `processed/veneto_mortality_clean.rds` and
+  `processed/veneto_municipalities_clean.rds`, created by
+  `analysis/16-veneto-data/01-import.R`.
+- **External:** the spatial model needs the ISTAT municipal boundaries at
+  1 January 2018 (<https://www.istat.it/it/archivio/222527>), to be saved in
+  `external/`.
+
+---
+
+## ESS Round 11: attitudes towards immigrants in European regions
+
+European Social Survey, Round 11 (2023/24): 36,957 native-born respondents
+aged 18+ in 291 regions of 26 countries, with the share of foreign citizens
+in the regional labour force (Eurostat). Used in Lab 4 for linear
+hierarchical models: shrinkage, random slopes, group-level predictors and
+cross-level interactions.
+
+- **ESS data: not in the repository.** Download *ESS11 - integrated file,
+  edition 4.2* (doi:10.21338/ess11e04_2) from the ESS Data Portal,
+  <https://ess.sikt.no/en/datafile/242aaa39-3bbb-40f5-98bf-bfb1ce53d8ef>
+  (free registration), and save the 35-variable subset as
+  `external/ESS11e04_2-subset.csv` (see [`external/README.md`](external/README.md)
+  and `analysis/21-ess-data/00-prepare-ess-subset.R`).
+- **Raw data in the repository:** `raw/eurostat_foreigners.csv`, Eurostat
+  LFS 2023 (table `lfst_r_lfsd2pwn`), labour force 15-74 by citizenship and
+  NUTS region.
+- **Codebooks:** [`codebooks/ess11_codebook.md`](codebooks/ess11_codebook.md)
+  (variables used, derived variables, Eurostat file and matching of the
+  regions), the full ESS codebook of the subset
+  [`codebooks/ESS11e04_2-subset_codebook.html`](codebooks/ESS11e04_2-subset_codebook.html)
+  and the region names [`codebooks/ess11_region_names.csv`](codebooks/ess11_region_names.csv).
+- **Processed data:** `processed/ess_attitudes_clean.rds` (list: `d`,
+  respondents; `regions`, one row per region), created by
+  `analysis/21-ess-data/01-import.R`. It is ignored by git, because it
+  contains ESS microdata.
+
+---
+
+## VAERS: adverse events after COVID-19 vaccination (2021)
+
+Reports to the Vaccine Adverse Event Reporting System (CDC/FDA) of adverse
+events after a COVID-19 vaccine, 2021: 62,616 reports. Used in Lab 1
+(second example) for Kaplan-Meier estimates and Logrank tests of the time
+from vaccination to a life-threatening event, by manufacturer.
+
+- **Data: not in the repository** (66 MB). The course file
+  `external/VAERS_SUBSET.csv` is a subset of the 2021 VAERS data
+  (<https://vaers.hhs.gov/data/datasets.html>); a similar file can be built
+  with `analysis/23-vaers-data/00-prepare-vaers-subset.R`.
+- **Codebook:** [`codebooks/vaers_codebook.md`](codebooks/vaers_codebook.md),
+  with the construction of `time`, `Event`, `Event2`, `Covid`.
+- **Processed data:** `processed/vaers_clean.rds`, created by
+  `analysis/23-vaers-data/01-import.R` (ignored by git).
+
+---
+
+## Contraceptive use dynamics, Indonesia DHS 1997
+
+Sub-sample of the contraceptive histories of the 1997 Indonesia Demographic
+and Health Survey analysed by Steele, Goldstein and Browne (2004), in
+discrete-time format: 33,278 six-month intervals of 11,745 episodes of use
+and non-use of 4,422 women. Used in Lab 5 for the multilevel multistate
+competing risks model.
+
+- **Data: not in the repository.** DHS data are distributed only by The DHS
+  Program (<https://dhsprogram.com>, free registration) and cannot be
+  redistributed. Save the file as `external/contracept.csv`.
+- **Codebook:** [`codebooks/contracept_codebook.md`](codebooks/contracept_codebook.md).
+- **Processed data:** `processed/contracept_clean.rds`, created by
+  `analysis/25-contracept-data/01-import.R` (ignored by git).
